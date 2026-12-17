@@ -1,20 +1,18 @@
-
 :root {
-  --green: #087b32;
-  --deep: #063f24;
-  --dark: #10291d;
-  --lime: #b7df91;
-  --gold: #c5a45c;
-  --grey: #f2f4f0;
+  --green: #174632;
+  --green-dark: #102f22;
+  --gold: #9b804c;
+  --cream: #f3f2ed;
   --white: #ffffff;
-  --text: #26362d;
-  --muted: #78847b;
+  --ink: #26332b;
+  --muted: #69716a;
+  --line: #d8ded6;
 }
 
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 html {
@@ -22,335 +20,326 @@ html {
 }
 
 body {
-  background: var(--grey);
-  color: var(--text);
-  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
   line-height: 1.6;
 }
 
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1120px, 90%);
+  margin: 0 auto;
+}
+
+/* HEADER */
+
 .site-header {
-  min-height: 90px;
-  padding: 14px 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   background: var(--white);
-  border-bottom: 1px solid #e6ebe5;
+  border-bottom: 1px solid var(--line);
+}
+
+.header-content {
+  min-height: 88px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
 }
 
 .brand img {
   display: block;
-  width: 190px;
-  height: auto;
+  width: 180px;
+  max-height: 62px;
+  object-fit: contain;
 }
 
-.header-label {
-  color: var(--deep);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-main {
-  max-width: 1250px;
-  margin: auto;
-  padding: 0 5%;
-}
-
-.hero {
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
+.main-nav {
+  display: flex;
   align-items: center;
-  gap: 65px;
-  padding: 85px 0 100px;
+  gap: 32px;
+}
+
+.main-nav a {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  color: var(--green);
+}
+
+/* INTRODUCTION */
+
+.intro-section {
+  padding: 104px 0 110px;
+  background: var(--cream);
+}
+
+.intro-content {
+  max-width: 760px;
 }
 
 .eyebrow {
-  color: var(--green);
+  color: var(--gold);
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 3px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
 }
 
-.hero h1 {
-  margin: 20px 0;
-  color: var(--deep);
-  font-size: clamp(48px, 6vw, 76px);
-  line-height: 1.04;
-  letter-spacing: -3px;
-}
-
-.hero h1 span,
-.section-heading h2 span {
+.intro-content h1 {
+  max-width: 700px;
+  margin-top: 18px;
   color: var(--green);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(42px, 7vw, 76px);
+  font-weight: 500;
+  letter-spacing: -2.5px;
+  line-height: 1.08;
 }
 
-.hero-description {
-  max-width: 450px;
-  margin-bottom: 30px;
+.intro-description {
+  max-width: 570px;
+  margin-top: 24px;
   color: var(--muted);
   font-size: 16px;
+  line-height: 1.9;
 }
 
 .primary-button {
   display: inline-flex;
   align-items: center;
-  gap: 25px;
-  padding: 15px 24px;
-  border-radius: 5px;
-  background: var(--deep);
+  gap: 18px;
+  margin-top: 32px;
+  padding: 15px 22px;
+  background: var(--green);
   color: var(--white);
   font-size: 13px;
   font-weight: 700;
-  text-decoration: none;
-  transition: .25s;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .primary-button:hover {
-  background: var(--green);
-  transform: translateY(-3px);
+  background: var(--green-dark);
+  transform: translateY(-2px);
 }
 
-.founder-card {
-  position: relative;
-  min-height: 440px;
-  overflow: hidden;
-  border-radius: 12px;
-  background: var(--deep);
-  box-shadow: 0 25px 55px #063f2426;
-}
+/* ACADEMIC PROGRAMMES */
 
-.founder-card img {
-  display: block;
-  width: 100%;
-  height: 440px;
-  object-fit: cover;
-  object-position: center 35%;
-}
-
-.founder-quote {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  padding: 30px;
-  color: var(--white);
-  background: linear-gradient(transparent, #061c12e8);
-}
-
-.founder-quote span {
-  color: var(--lime);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.founder-quote h2 {
-  margin-top: 8px;
-  font-size: 26px;
-}
-
-.learning-section {
-  padding: 75px 0 100px;
-  border-top: 1px solid #dfe5dd;
+.programmes-section {
+  padding: 82px 0 100px;
+  background: var(--white);
 }
 
 .section-heading {
-  margin-bottom: 40px;
-  text-align: center;
+  max-width: 650px;
+  margin-bottom: 42px;
 }
 
 .section-heading h2 {
-  margin: 12px 0;
-  color: var(--deep);
-  font-size: clamp(30px, 4vw, 45px);
+  margin-top: 12px;
+  color: var(--green);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 5vw, 46px);
+  font-weight: 500;
   letter-spacing: -1px;
 }
 
-.section-heading p {
+.section-heading > p:last-child {
+  margin-top: 12px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .grade-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 25px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
 }
 
 .grade-card {
-  padding: 35px;
-  border: 1px solid #e2e8e0;
-  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
   background: var(--white);
-  box-shadow: 0 12px 35px #14251a0b;
-  transition: .3s;
 }
 
-.grade-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 45px #14251a16;
+.grade-card-top {
+  position: relative;
+  min-height: 225px;
+  padding: 32px;
+  background: var(--cream);
 }
 
-.grade-card.featured {
-  border-top: 4px solid var(--green);
-  background: #fafff8;
+.featured-card .grade-card-top {
+  background: var(--green);
 }
 
-.grade-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 25px;
-}
-
-.grade-number {
-  color: var(--green);
-  font-size: 30px;
-  font-weight: 900;
-}
-
-.grade-tag {
-  padding: 6px 10px;
-  border-radius: 3px;
-  background: #eaf3e9;
-  color: var(--deep);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.grade-card h3 {
-  color: var(--deep);
-  font-size: 32px;
-  letter-spacing: -1px;
-}
-
-.grade-card > p {
-  margin: 5px 0 25px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.term-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.term-grid a {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px;
-  border: 1px solid #e1e8df;
-  border-radius: 5px;
-  color: var(--deep);
-  background: #f7f9f6;
-  font-size: 12px;
-  font-weight: 800;
-  text-decoration: none;
-  transition: .2s;
-}
-
-.term-grid a:hover {
-  border-color: var(--green);
-  background: var(--deep);
-  color: var(--white);
-}
-
-.site-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 30px 7%;
-  background: var(--deep);
-  color: var(--white);
-}
-
-.site-footer strong {
-  font-size: 17px;
-  letter-spacing: 2px;
-}
-
-.site-footer span {
-  color: var(--lime);
+.grade-label {
+  color: var(--gold);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
 }
 
-@media (max-width: 750px) {
-  .site-header {
-    min-height: 75px;
-    padding: 12px 5%;
+.featured-card .grade-label {
+  color: #d8c49b;
+}
+
+.grade-number {
+  display: block;
+  margin-top: 15px;
+  color: var(--green);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 64px;
+  line-height: 1;
+}
+
+.featured-card .grade-number {
+  color: var(--white);
+}
+
+.grade-card h3 {
+  margin-top: 10px;
+  color: var(--green);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.featured-card h3 {
+  color: var(--white);
+}
+
+.grade-card-top p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.featured-card .grade-card-top p {
+  color: #e0e8e2;
+}
+
+/* TERM LINKS */
+
+.term-list {
+  padding: 8px 30px 20px;
+}
+
+.term-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 2px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13px;
+  transition: color 0.2s ease, padding 0.2s ease;
+}
+
+.term-list a:last-child {
+  border-bottom: none;
+}
+
+.term-list a span:first-child {
+  font-weight: 700;
+}
+
+.term-list a span:last-child {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.term-list a:hover {
+  padding-left: 8px;
+  color: var(--gold);
+}
+
+/* FOOTER */
+
+.site-footer {
+  padding: 30px 0;
+  background: var(--green-dark);
+  color: var(--white);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer-content p:first-child {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.footer-content p:last-child {
+  color: #d8c49b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .header-content {
+    min-height: 76px;
   }
 
   .brand img {
-    width: 145px;
+    width: 135px;
+    max-height: 52px;
   }
 
-  .header-label {
-    max-width: 110px;
-    text-align: right;
-    font-size: 8px;
-    letter-spacing: 1px;
+  .main-nav {
+    gap: 14px;
   }
 
-  main {
-    padding: 0 5%;
+  .main-nav a {
+    font-size: 11px;
   }
 
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 35px;
-    padding: 55px 0 65px;
+  .intro-section {
+    padding: 76px 0 82px;
   }
 
-  .hero h1 {
-    font-size: 54px;
+  .intro-content h1 {
+    letter-spacing: -1.5px;
   }
 
-  .founder-card,
-  .founder-card img {
-    min-height: 360px;
-    height: 360px;
+  .intro-description {
+    font-size: 14px;
   }
 
-  .learning-section {
-    padding: 55px 0 65px;
+  .programmes-section {
+    padding: 65px 0 75px;
   }
 
   .grade-grid {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 20px;
   }
 
-  .grade-card {
-    padding: 25px;
+  .grade-card-top {
+    min-height: 205px;
   }
 
-  .site-footer {
-    gap: 12px;
-    padding: 25px 5%;
-  }
-
-  .site-footer span {
-    font-size: 8px;
-    text-align: right;
-  }
-}
-
-@media (max-width: 380px) {
-  .hero h1 {
-    font-size: 45px;
-  }
-
-  .grade-card {
-    padding: 20px;
-  }
-
-  .term-grid {
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
     gap: 8px;
   }
 }
