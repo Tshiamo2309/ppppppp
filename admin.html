@@ -1,1 +1,413 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerPlay | Administrator</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --green: #176b45;
+  --dark: #17352a;
+  --light: #f3f5f4;
+  --border: #e1e7e3;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--light);
+  color: #26352e;
+  font-family: Arial, sans-serif;
+}
+header {
+  background: var(--dark);
+  color: white;
+  padding: 22px;
+}
+header h1 { margin: 0; font-size: 23px; }
+header p { margin: 7px 0 0; color: #d4e5dc; }
+main { max-width: 1050px; margin: 25px auto; padding: 0 15px; }
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+}
+h2 { margin-top: 0; font-size: 19px; }
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 7px;
+  border: 1px solid #ccd7d0;
+  font-size: 15px;
+  margin: 6px 0 14px;
+}
+button {
+  background: var(--green);
+  color: white;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:disabled { opacity: .6; }
+button.secondary { background: #52645a; }
+button.danger { background: #a33c3c; width: auto; padding: 8px 12px; }
+label { font-size: 13px; font-weight: bold; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.hidden { display: none !important; }
+#message, #codeResult {
+  padding: 13px;
+  border-radius: 7px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+#message { background: #edf4ef; }
+#codeResult { background: #e9f4ec; border: 1px solid #b9d7c2; }
+.code {
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: var(--green);
+  overflow-wrap: anywhere;
+}
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 650px; }
+th, td {
+  text-align: left;
+  padding: 12px 9px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+th { background: #f5f7f5; }
+.status-active { color: #176b45; font-weight: bold; }
+.status-inactive { color: #a33c3c; font-weight: bold; }
+.small { color: #68766e; font-size: 13px; }
+</style>
+</head>
+
+<body>
+<header>
+  <h1>PowerPlay Education</h1>
+  <p>Administrator Dashboard | Learn. Practice. Excel.</p>
+</header>
+
+<main>
+
+<section id="loginSection" class="card">
+  <h2>Administrator Sign In</h2>
+  <p class="small">Sign in using your registered administrator email and password.</p>
+
+  <form id="loginForm">
+    <label>Email address</label>
+    <input id="email" type="email" required autocomplete="username">
+
+    <label>Password</label>
+    <input id="password" type="password" required autocomplete="current-password">
+
+    <button id="loginButton" type="submit">Sign In</button>
+  </form>
+</section>
+
+<section id="dashboard" class="hidden">
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>
+        <h2>Administrator Dashboard</h2>
+        <p class="small">Manage PowerPlay learner accounts.</p>
+      </div>
+      <button id="logoutButton" class="secondary" style="width:auto">Sign Out</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Register a Learner</h2>
+
+    <form id="learnerForm">
+      <div class="grid">
+        <div>
+          <label>Learner Full Name</label>
+          <input id="learnerName" required maxlength="150">
+        </div>
+
+        <div>
+          <label>Learner ID</label>
+          <input id="learnerId" required maxlength="100">
+        </div>
+
+        <div>
+          <label>Academic Grade</label>
+          <select id="grade" required>
+            <option value="Grade 11">Grade 11</option>
+            <option value="Grade 12">Grade 12</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Access Expiry (optional)</label>
+          <input id="expiry" type="date">
+        </div>
+      </div>
+
+      <button id="createButton" type="submit">Generate Learner Access</button>
+    </form>
+
+    <div id="codeResult" class="hidden">
+      <strong>Learner successfully registered.</strong>
+      <p class="small">Copy this access code and give it privately to the learner. It will not be displayed again.</p>
+      <div id="generatedCode" class="code"></div>
+      <button id="copyButton" type="button">Copy Access Code</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2>Learner Records</h2>
+      <button id="refreshButton" class="secondary" style="width:auto">Refresh Records</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Learner</th>
+            <th>Learner ID</th>
+            <th>Grade</th>
+            <th>Status</th>
+            <th>Expiry</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="learnerRows">
+          <tr><td colspan="6">Loading records...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+
+<div id="message" class="hidden" role="status"></div>
+</main>
+
+<script>
+const SUPABASE_URL = "https://rdhovwwtrxtutbwucfqy.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_K4lnENZ22gqDzOpqQc-8gA_JScDXQ1J";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const $ = (id) => document.getElementById(id);
+
+function showMessage(text) {
+  $("message").textContent = text;
+  $("message").classList.remove("hidden");
+}
+
+function hideMessage() {
+  $("message").classList.add("hidden");
+}
+
+function showDashboard(show) {
+  $("loginSection").classList.toggle("hidden", show);
+  $("dashboard").classList.toggle("hidden", !show);
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+async function checkSession() {
+  const { data } = await db.auth.getSession();
+
+  if (data.session) {
+    showDashboard(true);
+    await loadLearners();
+  } else {
+    showDashboard(false);
+  }
+}
+
+db.auth.onAuthStateChange((_event, session) => {
+  showDashboard(!!session);
+});
+
+$("loginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  hideMessage();
+  $("loginButton").disabled = true;
+
+  const { error } = await db.auth.signInWithPassword({
+    email: $("email").value.trim(),
+    password: $("password").value
+  });
+
+  $("loginButton").disabled = false;
+
+  if (error) {
+    showMessage("Sign-in failed: " + error.message);
+    return;
+  }
+
+  showDashboard(true);
+  showMessage("Signed in. Loading learner records...");
+  await loadLearners();
+});
+
+$("logoutButton").addEventListener("click", async () => {
+  await db.auth.signOut();
+  showDashboard(false);
+  showMessage("You have signed out.");
+});
+
+async function callManager(action, details = {}) {
+  const { data, error } = await db.functions.invoke(
+    "manage-learner-access",
+    { body: { action, ...details } }
+  );
+
+  if (error) {
+    throw new Error(error.message || "Unable to contact the server.");
+  }
+
+  if (!data || data.error) {
+    throw new Error(data?.error || "The request could not be completed.");
+  }
+
+  return data;
+}
+
+$("learnerForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  hideMessage();
+
+  $("createButton").disabled = true;
+  $("codeResult").classList.add("hidden");
+
+  try {
+    const expiryValue = $("expiry").value;
+
+    const expiry = expiryValue
+      ? new Date(expiryValue + "T23:59:59").toISOString()
+      : null;
+
+    const result = await callManager("create", {
+      learner_name: $("learnerName").value.trim(),
+      learner_id: $("learnerId").value.trim(),
+      grade: $("grade").value,
+      expires_at: expiry
+    });
+
+    $("generatedCode").textContent = result.access_code;
+    $("codeResult").classList.remove("hidden");
+    $("learnerForm").reset();
+
+    showMessage("Learner registered successfully.");
+    await loadLearners();
+
+  } catch (error) {
+    showMessage(error.message);
+  } finally {
+    $("createButton").disabled = false;
+  }
+});
+
+$("copyButton").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("generatedCode").textContent);
+    showMessage("Access code copied.");
+  } catch {
+    showMessage("Copy unavailable. Please select and copy the code manually.");
+  }
+});
+
+async function loadLearners() {
+  $("learnerRows").innerHTML =
+    '<tr><td colspan="6">Loading records...</td></tr>';
+
+  try {
+    const result = await callManager("list");
+
+    if (!result.learners || result.learners.length === 0) {
+      $("learnerRows").innerHTML =
+        '<tr><td colspan="6">No learners registered yet.</td></tr>';
+      return;
+    }
+
+    $("learnerRows").innerHTML = result.learners.map(learner => {
+      const active = learner.is_active;
+
+      const expiry = learner.expires_at
+        ? new Date(learner.expires_at).toLocaleDateString()
+        : "No expiry";
+
+      return `
+        <tr>
+          <td>${escapeHTML(learner.learner_name)}</td>
+          <td>${escapeHTML(learner.learner_id)}</td>
+          <td>${escapeHTML(learner.grade)}</td>
+          <td class="${active ? "status-active" : "status-inactive"}">
+            ${active ? "Active" : "Inactive"}
+          </td>
+          <td>${escapeHTML(expiry)}</td>
+          <td>
+            ${active
+              ? `<button class="danger" data-deactivate="${escapeHTML(learner.learner_id)}">Deactivate</button>`
+              : "—"}
+          </td>
+        </tr>`;
+    }).join("");
+
+  } catch (error) {
+    $("learnerRows").innerHTML =
+      '<tr><td colspan="6">Could not load learner records.</td></tr>';
+
+    showMessage(error.message);
+  }
+}
+
+$("learnerRows").addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-deactivate]");
+  if (!button) return;
+
+  const learnerId = button.dataset.deactivate;
+
+  if (!confirm("Deactivate access for learner " + learnerId + "?")) {
+    return;
+  }
+
+  button.disabled = true;
+
+  try {
+    await callManager("deactivate", { learner_id: learnerId });
+    showMessage("Learner access deactivated.");
+    await loadLearners();
+  } catch (error) {
+    showMessage(error.message);
+    button.disabled = false;
+  }
+});
+
+$("refreshButton").addEventListener("click", loadLearners);
+
+checkSession();
+</script>
+</body>
+</html>
+ 
