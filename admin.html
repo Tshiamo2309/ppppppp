@@ -52,7 +52,7 @@ button {
   font-weight: bold;
   cursor: pointer;
 }
-button:disabled { opacity: .6; }
+button:disabled { opacity: .6; cursor: wait; }
 button.secondary { background: #52645a; }
 button.danger { background: #a33c3c; width: auto; padding: 8px 12px; }
 label { font-size: 13px; font-weight: bold; }
@@ -93,6 +93,7 @@ th { background: #f5f7f5; }
 </head>
 
 <body>
+
 <header>
   <h1>PowerPlay Education</h1>
   <p>Administrator Dashboard | Learn. Practice. Excel.</p>
@@ -156,7 +157,9 @@ th { background: #f5f7f5; }
         </div>
       </div>
 
-      <button id="createButton" type="submit">Generate Learner Access</button>
+      <button id="createButton" type="submit">
+        Generate Learner Access
+      </button>
     </form>
 
     <div id="codeResult" class="hidden">
@@ -170,7 +173,9 @@ th { background: #f5f7f5; }
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
       <h2>Learner Records</h2>
-      <button id="refreshButton" class="secondary" style="width:auto">Refresh Records</button>
+      <button id="refreshButton" class="secondary" style="width:auto">
+        Refresh Records
+      </button>
     </div>
 
     <div class="table-wrap">
@@ -195,12 +200,18 @@ th { background: #f5f7f5; }
 </section>
 
 <div id="message" class="hidden" role="status"></div>
+
 </main>
 
 <script>
-const SUPABASE_URL = "https://rdhovwwtrxtutbwucfqy.supabase.co";
+"use strict";
 
-const SUPABASE_KEY = "sb_publishable_K4lnENZ22gqDzOpqQc-8gA_JScDXQ1J";
+// SUPABASE CONNECTION
+const SUPABASE_URL =
+  "https://rdhovwwtrxtutbwucfqy.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_K4lnENZ22gqDzOpqQc-8gA_JScDXQ1J";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
@@ -209,8 +220,11 @@ const db = window.supabase.createClient(
 
 const $ = (id) => document.getElementById(id);
 
-function showMessage(text) {
-  $("message").textContent = text;
+let loadingRecords = false;
+
+// MESSAGES
+function showMessage(message) {
+  $("message").textContent = message;
   $("message").classList.remove("hidden");
 }
 
@@ -223,6 +237,7 @@ function showDashboard(show) {
   $("dashboard").classList.toggle("hidden", !show);
 }
 
+// SAFE HTML
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;",
@@ -233,68 +248,122 @@ function escapeHTML(value) {
   })[char]);
 }
 
+// SESSION CHECK
 async function checkSession() {
-  const { data } = await db.auth.getSession();
+  try {
+    const { data, error } = await db.auth.getSession();
 
-  if (data.session) {
-    showDashboard(true);
-    await loadLearners();
-  } else {
+    if (error) throw error;
+
+    if (data.session) {
+      showDashboard(true);
+      await loadLearners();
+    } else {
+      showDashboard(false);
+    }
+  } catch (error) {
     showDashboard(false);
+    showMessage("Session error: " + error.message);
   }
 }
 
-db.auth.onAuthStateChange((_event, session) => {
-  showDashboard(!!session);
-});
-
+// ADMIN LOGIN
 $("loginForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   hideMessage();
+
   $("loginButton").disabled = true;
 
-  const { error } = await db.auth.signInWithPassword({
-    email: $("email").value.trim(),
-    password: $("password").value
-  });
+  try {
+    const { data, error } = await db.auth.signInWithPassword({
+      email: $("email").value.trim(),
+      password: $("password").value
+    });
 
-  $("loginButton").disabled = false;
+    if (error) throw error;
 
-  if (error) {
+    if (!data.session) {
+      throw new Error("No administrator session was returned.");
+    }
+
+    showDashboard(true);
+    showMessage("Administrator signed in successfully.");
+
+    await loadLearners();
+
+  } catch (error) {
     showMessage("Sign-in failed: " + error.message);
-    return;
+  } finally {
+    $("loginButton").disabled = false;
   }
-
-  showDashboard(true);
-  showMessage("Signed in. Loading learner records...");
-  await loadLearners();
 });
 
+// LOGOUT
 $("logoutButton").addEventListener("click", async () => {
-  await db.auth.signOut();
-  showDashboard(false);
-  showMessage("You have signed out.");
+  try {
+    const { error } = await db.auth.signOut();
+
+    if (error) throw error;
+
+    showDashboard(false);
+    showMessage("You have signed out.");
+
+  } catch (error) {
+    showMessage("Sign-out failed: " + error.message);
+  }
 });
 
+// IMPROVED SUPABASE EDGE FUNCTION CONNECTION
 async function callManager(action, details = {}) {
+
   const { data, error } = await db.functions.invoke(
     "manage-learner-access",
-    { body: { action, ...details } }
+    {
+      body: {
+        action,
+        ...details
+      }
+    }
   );
 
   if (error) {
-    throw new Error(error.message || "Unable to contact the server.");
+    let message = error.message || "Server request failed.";
+
+    try {
+      if (error.context) {
+        const response = await error.context.clone().json();
+
+        if (response.error) {
+          message = response.error;
+        }
+      }
+    } catch (_) {
+      // Preserve original error.
+    }
+
+    console.error("PowerPlay function error:", error);
+    throw new Error(message);
   }
 
-  if (!data || data.error) {
-    throw new Error(data?.error || "The request could not be completed.");
+  if (!data) {
+    throw new Error("The server returned an empty response.");
+  }
+
+  if (data.error) {
+    throw new Error(data.error);
+  }
+
+  if (data.success !== true) {
+    throw new Error("The server did not confirm the operation.");
   }
 
   return data;
 }
 
+// REGISTER LEARNER
 $("learnerForm").addEventListener("submit", async (event) => {
   event.preventDefault();
+
   hideMessage();
 
   $("createButton").disabled = true;
@@ -314,44 +383,71 @@ $("learnerForm").addEventListener("submit", async (event) => {
       expires_at: expiry
     });
 
+    if (!result.access_code) {
+      throw new Error("Registration succeeded but no access code was returned.");
+    }
+
     $("generatedCode").textContent = result.access_code;
+
     $("codeResult").classList.remove("hidden");
+
     $("learnerForm").reset();
 
-    showMessage("Learner registered successfully.");
+    showMessage("Learner registered successfully. Save the access code.");
+
     await loadLearners();
 
   } catch (error) {
-    showMessage(error.message);
+    console.error("Registration error:", error);
+    showMessage("Registration failed: " + error.message);
+
   } finally {
     $("createButton").disabled = false;
   }
 });
 
+// COPY ACCESS CODE
 $("copyButton").addEventListener("click", async () => {
+  const code = $("generatedCode").textContent;
+
   try {
-    await navigator.clipboard.writeText($("generatedCode").textContent);
-    showMessage("Access code copied.");
-  } catch {
+    await navigator.clipboard.writeText(code);
+    showMessage("Access code copied successfully.");
+
+  } catch (_) {
     showMessage("Copy unavailable. Please select and copy the code manually.");
   }
 });
 
+// LOAD LEARNER RECORDS
 async function loadLearners() {
+
+  if (loadingRecords) return;
+
+  loadingRecords = true;
+
+  $("refreshButton").disabled = true;
+
   $("learnerRows").innerHTML =
     '<tr><td colspan="6">Loading records...</td></tr>';
 
   try {
     const result = await callManager("list");
 
-    if (!result.learners || result.learners.length === 0) {
+    if (!Array.isArray(result.learners)) {
+      throw new Error("The server returned an invalid learner records list.");
+    }
+
+    if (result.learners.length === 0) {
       $("learnerRows").innerHTML =
         '<tr><td colspan="6">No learners registered yet.</td></tr>';
+
       return;
     }
 
     $("learnerRows").innerHTML = result.learners.map(learner => {
-      const active = learner.is_active;
+
+      const active = learner.is_active === true;
 
       const expiry = learner.expires_at
         ? new Date(learner.expires_at).toLocaleDateString()
@@ -368,46 +464,80 @@ async function loadLearners() {
           <td>${escapeHTML(expiry)}</td>
           <td>
             ${active
-              ? `<button class="danger" data-deactivate="${escapeHTML(learner.learner_id)}">Deactivate</button>`
+              ? `<button class="danger"
+                  data-deactivate="${escapeHTML(learner.learner_id)}">
+                  Deactivate
+                </button>`
               : "—"}
           </td>
-        </tr>`;
+        </tr>
+      `;
+
     }).join("");
 
   } catch (error) {
+
+    console.error("Learner records error:", error);
+
     $("learnerRows").innerHTML =
       '<tr><td colspan="6">Could not load learner records.</td></tr>';
 
-    showMessage(error.message);
+    showMessage("Could not load learner records: " + error.message);
+
+  } finally {
+    loadingRecords = false;
+    $("refreshButton").disabled = false;
   }
 }
 
+// MANUAL DEACTIVATION
 $("learnerRows").addEventListener("click", async (event) => {
+
   const button = event.target.closest("[data-deactivate]");
+
   if (!button) return;
 
   const learnerId = button.dataset.deactivate;
 
-  if (!confirm("Deactivate access for learner " + learnerId + "?")) {
+  if (!confirm(
+    "Deactivate access for learner " + learnerId + "?"
+  )) {
     return;
   }
 
   button.disabled = true;
 
   try {
-    await callManager("deactivate", { learner_id: learnerId });
-    showMessage("Learner access deactivated.");
+    await callManager("deactivate", {
+      learner_id: learnerId
+    });
+
+    showMessage("Learner access deactivated successfully.");
+
     await loadLearners();
+
   } catch (error) {
-    showMessage(error.message);
+    showMessage("Deactivation failed: " + error.message);
     button.disabled = false;
   }
 });
 
-$("refreshButton").addEventListener("click", loadLearners);
+// REFRESH RECORDS
+$("refreshButton").addEventListener("click", async () => {
+  hideMessage();
+  await loadLearners();
+});
 
+// AUTHENTICATION STATE
+db.auth.onAuthStateChange((_event, session) => {
+  showDashboard(!!session);
+});
+
+// INITIALISE DASHBOARD
 checkSession();
+
 </script>
+
 </body>
 </html>
  
