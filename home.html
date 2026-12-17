@@ -7,6 +7,61 @@
 <meta name="theme-color" content="#174b35">
 <title>PowerPlay | Accounting Education</title>
 
+<!-- SUPABASE LEARNER AUTHENTICATION -->
+<style>
+html {
+  visibility: hidden;
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+(async function () {
+
+  const SUPABASE_URL = "https://rdhovwwtrxtutbwucfqy.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_K4lnENZ22gqDzOpqQc-8gA_JScDXQ1J";
+
+  const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY,
+    {
+      auth: {
+        storageKey: "powerplay-learner-auth",
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: false
+      }
+    }
+  );
+
+  try {
+    const { data: { session }, error: sessionError } =
+      await db.auth.getSession();
+
+    if (sessionError || !session) {
+      window.location.replace("index.html");
+      return;
+    }
+
+    const { data: { user }, error: userError } =
+      await db.auth.getUser();
+
+    if (userError || !user) {
+      await db.auth.signOut();
+      window.location.replace("index.html");
+      return;
+    }
+
+    document.documentElement.style.visibility = "visible";
+
+  } catch (error) {
+    window.location.replace("index.html");
+  }
+
+})();
+</script>
+
 <style>
 :root {
   --green:#174b35;
@@ -118,14 +173,14 @@ nav {
 .secondary {border:1px solid #dce3da;color:var(--green)}
 .hero-photo {position:relative;text-align:center}
 .hero-photo img {
-  width: 100%;
-  max-width: 320px;
-  height: 380px;
-  display: block;
-  margin: auto;
-  object-fit: cover;
-  object-position: center 25%;
-  border-radius: 8px;
+  width:100%;
+  max-width:320px;
+  height:380px;
+  display:block;
+  margin:auto;
+  object-fit:cover;
+  object-position:center 25%;
+  border-radius:8px;
 }
 .photo-caption {
   position:absolute;
@@ -360,7 +415,7 @@ through structured learning, purposeful practice and academic excellence.
 </div>
 
 <div class="hero-photo">
-<img src="assets/founder.jpg" alt="PowerPlay founder"> 
+<img src="assets/founder.jpg" alt="PowerPlay founder">
 <div class="photo-caption">
 <strong>Committed to Academic Excellence</strong>
 <small>PowerPlay Accounting Education</small>
