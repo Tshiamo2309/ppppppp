@@ -360,140 +360,6 @@ th{
   font-weight:bold;
   overflow-wrap:anywhere;
 }
-
-.document-date{
-  font-size:11px;
-  color:var(--muted);
-  margin-top:5px;
-}
-
-.document-actions{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-}
-
-.document-actions button{
-  padding:9px 12px;
-  font-size:12px;
-}
-
-.document-actions .view-button{
-  background:#edf3ef;
-  color:var(--deep);
-}
-
-.document-actions .delete-button{
-  background:#fff0f0;
-  color:var(--red);
-}
-
-.upload-info{
-  background:var(--mint);
-  border:1px solid #c9e3d2;
-  padding:14px;
-  border-radius:10px;
-  font-size:12px;
-  color:var(--deep);
-  line-height:1.6;
-  margin-bottom:17px;
-}
-
-.resource-status{
-  display:inline-block;
-  padding:5px 9px;
-  border-radius:20px;
-  font-size:10px;
-  font-weight:bold;
-}
-
-.resource-published{
-  background:#e5f5e9;
-  color:#176b45;
-}
-
-.resource-unpublished{
-  background:#fff3df;
-  color:#946000;
-}
-
-.resource-meta{
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.6;
-  margin-top:6px;
-}
-
-.resource-actions{
-  display:flex;
-  gap:7px;
-  flex-wrap:wrap;
-  margin-top:12px;
-}
-
-.resource-actions button{
-  padding:9px 12px;
-  font-size:11px;
-}
-
-.resource-actions .resource-delete{
-  background:#fff0f0;
-  color:var(--red);
-}
-
-.resource-actions .resource-toggle{
-  background:#edf3ef;
-  color:var(--deep);
-}
-
-.resource-actions .resource-view{
-  background:var(--green);
-  color:white;
-}
-
-footer{
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
-  font-size:12px;
-}
-
-@media(max-width:600px){
-  header{
-    min-height:58px;
-    padding:4px 15px;
-  }
-
-  header .logo{
-    width:85px;
-    height:48px;
-  }
-
-  .header-label{
-    font-size:9px;
-    letter-spacing:1px;
-  }
-
-  main{margin-top:20px}
-
-  #loginSection{
-    margin:30px auto;
-    padding:20px;
-  }
-
-  .login-card .logo{
-    width:190px;
-    height:125px;
-  }
-
-  .welcome{padding:27px 22px}
-  .welcome h1{font-size:24px}
-  .card{padding:19px}
-
-  .document-item{
-    align-items:flex-start;
-  }
-}
 </style>
 </head>
 
@@ -510,12 +376,8 @@ footer{
 
 <main>
 
-<!-- ADMINISTRATOR LOGIN -->
-
 <section id="loginSection" class="hidden">
-
   <div class="login-card">
-
     <img
       src="assets/powerplay-logo.png"
       alt="PowerPlay Logo"
@@ -530,7 +392,6 @@ footer{
     </p>
 
     <form id="loginForm">
-
       <label>Email Address</label>
       <input id="email" type="email" required
         autocomplete="username"
@@ -544,14 +405,9 @@ footer{
       <button id="loginButton" class="primary-button" type="submit">
         Sign In
       </button>
-
     </form>
-
   </div>
-
 </section>
-
-<!-- ADMINISTRATOR DASHBOARD -->
 
 <section id="dashboard" class="hidden">
 
@@ -563,10 +419,7 @@ footer{
     </p>
   </div>
 
-  <!-- STATISTICS -->
-
   <div class="stats">
-
     <div class="stat">
       <div class="stat-label">Registered Learners</div>
       <div class="stat-number" id="totalLearners">—</div>
@@ -581,15 +434,10 @@ footer{
       <div class="stat-label">Inactive Learners</div>
       <div class="stat-number" id="inactiveLearners">—</div>
     </div>
-
   </div>
 
-  <!-- ADMINISTRATOR CONTROLS -->
-
   <div class="card">
-
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-
       <div>
         <h2>Administrator Controls</h2>
         <p class="small">Manage your PowerPlay platform.</p>
@@ -598,15 +446,10 @@ footer{
       <button id="logoutButton" class="logout">
         Sign Out
       </button>
-
     </div>
-
   </div>
 
-  <!-- REGISTER LEARNER -->
-
   <div class="card">
-
     <h2>Register a New Learner</h2>
 
     <p class="small">
@@ -614,9 +457,7 @@ footer{
     </p>
 
     <form id="learnerForm">
-
       <div class="grid">
-
         <div>
           <label>Learner Full Name</label>
           <input id="learnerName" required maxlength="150"
@@ -641,17 +482,14 @@ footer{
           <label>Access Expiry (Optional)</label>
           <input id="expiry" type="date">
         </div>
-
       </div>
 
       <button id="createButton" class="primary-button" type="submit">
         Generate Learner Access Code
       </button>
-
     </form>
 
     <div id="codeResult" class="hidden">
-
       <strong>Learner successfully registered!</strong>
 
       <p class="small">
@@ -664,17 +502,11 @@ footer{
       <button id="copyButton" type="button">
         Copy Access Code
       </button>
-
     </div>
-
   </div>
 
-  <!-- LEARNER RECORDS -->
-
   <div class="card">
-
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px">
-
       <div>
         <h2>Learner Records</h2>
         <p class="small">View and manage registered learners.</p>
@@ -683,13 +515,10 @@ footer{
       <button id="refreshButton" class="secondary">
         Refresh Records
       </button>
-
     </div>
 
     <div class="table-wrap">
-
       <table>
-
         <thead>
           <tr>
             <th>Learner</th>
@@ -706,17 +535,11 @@ footer{
             <td colspan="6">Loading learner records...</td>
           </tr>
         </tbody>
-
       </table>
-
     </div>
-
   </div>
 
-  <!-- INDIVIDUAL LEARNER SPACES -->
-
   <div class="card" id="learnerSpaceSection">
-
     <h2>Individual Learner Spaces</h2>
 
     <p class="small">
@@ -737,9 +560,7 @@ footer{
     </select>
 
     <div id="documentUploadArea" class="hidden">
-
       <div class="document-panel">
-
         <h3>Upload Learner Checklist</h3>
 
         <p class="small" id="selectedLearnerLabel"></p>
@@ -755,11 +576,9 @@ footer{
         <button id="uploadDocumentButton" class="primary-button" type="button">
           Upload Checklist
         </button>
-
       </div>
 
       <div class="document-panel">
-
         <h3>Uploaded Documents</h3>
 
         <p class="small">
@@ -769,17 +588,86 @@ footer{
         <div id="documentList">
           <p class="small">Select a learner to view documents.</p>
         </div>
-
       </div>
-
     </div>
-
   </div>
 
-  <!-- POWERPLAY LEARNING LIBRARY -->
+  <!-- ASSESSMENT AND MARKS MANAGER -->
+  <div class="card" id="assessmentManagerSection">
+    <h2>Class Tests, Activities & Marks</h2>
+
+    <p class="small">
+      Upload a learner's scanned script, attach the marking guideline,
+      record marks and provide feedback. The learner's marks percentage
+      is calculated automatically.
+    </p>
+
+    <div class="document-panel">
+      <h3>Publish an Assessment for a Learner</h3>
+
+      <label>Select Learner</label>
+      <select id="assessmentLearner">
+        <option value="">Select a registered learner</option>
+      </select>
+
+      <label>Assessment Type</label>
+      <select id="assessmentType">
+        <option value="test">Class Test</option>
+        <option value="activity">Class Activity</option>
+      </select>
+
+      <label>Assessment / Test Name</label>
+      <input id="assessmentTitle" maxlength="200"
+        placeholder="e.g. Term 1 Test 1 — Inventory Valuation">
+
+      <label>Topic</label>
+      <input id="assessmentTopic" maxlength="200"
+        placeholder="Enter the Accounting topic">
+
+      <label>Total Marks</label>
+      <input id="assessmentTotal" type="number" min="1"
+        step="0.5" placeholder="e.g. 30">
+
+      <label>Marks Obtained</label>
+      <input id="assessmentObtained" type="number" min="0"
+        step="0.5" placeholder="e.g. 20">
+
+      <label>Upload Scanned Learner Script (PDF or image)</label>
+      <input id="assessmentScript" type="file"
+        accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg">
+
+      <label>Upload Marking Guidelines (PDF, DOC or DOCX)</label>
+      <input id="assessmentGuideline" type="file"
+        accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+
+      <label>Individual Teacher Feedback</label>
+      <textarea id="assessmentFeedback" rows="4" maxlength="3000"
+        placeholder="Write feedback for this learner..."></textarea>
+
+      <button id="saveAssessmentButton" class="primary-button" type="button">
+        Save Assessment & Publish to Learner
+      </button>
+
+      <p class="small" id="assessmentPercentagePreview">
+        Percentage: —
+      </p>
+    </div>
+
+    <div class="document-panel">
+      <h3>Existing Assessment Records</h3>
+
+      <label>Choose Learner</label>
+      <select id="assessmentFilterLearner">
+        <option value="">Select a learner to view records</option>
+      </select>
+
+      <div id="assessmentRecordList">
+        <p class="small">Select a learner to view their assessments.</p>
+      </div>
+    </div>
+  </div>
 
   <div class="card" id="learningLibrarySection">
-
     <h2>PowerPlay Learning Library</h2>
 
     <p class="small">
@@ -794,7 +682,6 @@ footer{
     </div>
 
     <div class="document-panel">
-
       <h3>Add Learning Resource</h3>
 
       <label>Academic Grade</label>
@@ -829,20 +716,12 @@ footer{
       </select>
 
       <label>Resource Title</label>
-      <input
-        id="resourceTitle"
-        type="text"
-        maxlength="200"
-        placeholder="Enter resource title"
-      >
+      <input id="resourceTitle" type="text" maxlength="200"
+        placeholder="Enter resource title">
 
       <label>Description (Optional)</label>
-      <input
-        id="resourceDescription"
-        type="text"
-        maxlength="500"
-        placeholder="Brief description"
-      >
+      <input id="resourceDescription" type="text" maxlength="500"
+        placeholder="Brief description">
 
       <label>Resource Source</label>
       <select id="resourceSource">
@@ -851,59 +730,33 @@ footer{
       </select>
 
       <div id="resourceUploadArea">
-
         <label>Select File</label>
-
-        <input
-          id="resourceFile"
-          type="file"
-          accept="video/mp4,video/webm,.pdf,.doc,.docx,.xlsx,.pptx"
-        >
-
+        <input id="resourceFile" type="file"
+          accept="video/mp4,video/webm,.pdf,.doc,.docx,.xlsx,.pptx">
       </div>
 
       <div id="resourceDriveArea" class="hidden">
-
         <label>Google Drive URL</label>
-
-        <input
-          id="resourceDriveUrl"
-          type="url"
-          placeholder="https://drive.google.com/..."
-        >
+        <input id="resourceDriveUrl" type="url"
+          placeholder="https://drive.google.com/...">
 
         <p class="small">
           Ensure the Google Drive file is shared with the intended learners.
         </p>
-
       </div>
 
       <label>Display Order</label>
-      <input
-        id="resourceOrder"
-        type="number"
-        value="0"
-        min="0"
-      >
+      <input id="resourceOrder" type="number" value="0" min="0">
 
-      <button
-        id="saveResourceButton"
-        class="primary-button"
-        type="button"
-      >
+      <button id="saveResourceButton" class="primary-button" type="button">
         Save Learning Resource
       </button>
-
     </div>
 
-    <!-- EXISTING RESOURCES -->
-
     <div class="document-panel">
-
       <h3>Manage Existing Resources</h3>
 
       <div class="grid">
-
         <div>
           <label>Filter by Grade</label>
           <select id="filterResourceGrade">
@@ -928,15 +781,12 @@ footer{
             <option value="worksheet">Worksheets</option>
           </select>
         </div>
-
       </div>
 
       <div id="learningResourceList">
         <p class="small">Learning resources will appear here.</p>
       </div>
-
     </div>
-
   </div>
 
 </section>
@@ -1033,7 +883,6 @@ function escapeHTML(value) {
 /* SESSION CHECK */
 
 async function checkSession() {
-
   const {data,error} = await db.auth.getSession();
 
   if(error) {
@@ -1049,9 +898,7 @@ async function checkSession() {
   } else {
     showDashboard(false);
   }
-
 }
-
 
 /* AUTHENTICATION */
 
@@ -1061,7 +908,6 @@ db.auth.onAuthStateChange((_event,session) => {
 
 
 $("loginForm").addEventListener("submit",async event => {
-
   event.preventDefault();
   hideMessage();
 
@@ -1084,14 +930,12 @@ $("loginForm").addEventListener("submit",async event => {
 
   await loadLearners();
   await loadLearningResources();
-
 });
 
 
 /* SIGN OUT */
 
 $("logoutButton").addEventListener("click",async () => {
-
   const {error} = await db.auth.signOut();
 
   if(error) {
@@ -1101,14 +945,12 @@ $("logoutButton").addEventListener("click",async () => {
 
   showDashboard(false);
   showMessage("You have successfully signed out.");
-
 });
 
 
 /* LEARNER MANAGEMENT FUNCTION */
 
 async function callManager(action,details = {}) {
-
   const {data,error} = await db.functions.invoke(
     "manage-learner-access",
     {
@@ -1132,14 +974,12 @@ async function callManager(action,details = {}) {
   }
 
   return data;
-
 }
 
 
 /* REGISTER LEARNER */
 
 $("learnerForm").addEventListener("submit",async event => {
-
   event.preventDefault();
   hideMessage();
 
@@ -1147,7 +987,6 @@ $("learnerForm").addEventListener("submit",async event => {
   $("codeResult").classList.add("hidden");
 
   try {
-
     const expiryValue = $("expiry").value;
 
     const expiry = expiryValue
@@ -1155,21 +994,14 @@ $("learnerForm").addEventListener("submit",async event => {
       : null;
 
     const result = await callManager("create",{
-
       learner_name:$("learnerName").value.trim(),
-
       learner_id:$("learnerId").value.trim(),
-
       grade:$("grade").value,
-
       expires_at:expiry
-
     });
 
     $("generatedCode").textContent = result.access_code;
-
     $("codeResult").classList.remove("hidden");
-
     $("learnerForm").reset();
 
     showMessage("Learner registered successfully.");
@@ -1177,24 +1009,17 @@ $("learnerForm").addEventListener("submit",async event => {
     await loadLearners();
 
   } catch(error) {
-
     showMessage(error.message);
-
   } finally {
-
     $("createButton").disabled = false;
-
   }
-
 });
 
 
 /* COPY ACCESS CODE */
 
 $("copyButton").addEventListener("click",async () => {
-
   try {
-
     await navigator.clipboard.writeText(
       $("generatedCode").textContent
     );
@@ -1202,48 +1027,39 @@ $("copyButton").addEventListener("click",async () => {
     showMessage("Access code copied successfully.");
 
   } catch {
-
     showMessage(
       "Copy unavailable. Please select and copy the code manually."
     );
-
   }
-
 });
 
 
 /* LOAD LEARNER RECORDS */
 
 async function loadLearners() {
-
   $("learnerRows").innerHTML =
     '<tr><td colspan="6">Loading records...</td></tr>';
 
   try {
-
     const result = await callManager("list");
-
     const learners = result.learners || [];
 
     learnerCache = learners;
 
     populateDocumentLearners(learners);
+    populateAssessmentLearners();
 
     if(learners.length === 0) {
-
       $("learnerRows").innerHTML =
         '<tr><td colspan="6">No learners registered yet.</td></tr>';
 
       updateStatistics([]);
-
       return;
-
     }
 
     updateStatistics(learners);
 
     $("learnerRows").innerHTML = learners.map(learner => {
-
       const active = learner.is_active;
 
       const expiry = learner.expires_at
@@ -1268,34 +1084,27 @@ async function loadLearners() {
           </td>
         </tr>
       `;
-
     }).join("");
 
   } catch(error) {
-
     $("learnerRows").innerHTML =
       '<tr><td colspan="6">Could not load learner records.</td></tr>';
 
     showMessage(error.message);
-
   }
-
 }
 
 
 /* POPULATE LEARNER DOCUMENT SELECTOR */
 
 function populateDocumentLearners(learners) {
-
   const select = $("documentLearner");
-
   const previous = select.value;
 
   select.innerHTML =
     '<option value="">Select a registered learner</option>';
 
   learners.forEach(learner => {
-
     const option = document.createElement("option");
 
     option.value = learner.learner_id;
@@ -1306,20 +1115,17 @@ function populateDocumentLearners(learners) {
       learner.grade + ")";
 
     select.appendChild(option);
-
   });
 
   if(learners.some(l => l.learner_id === previous)) {
     select.value = previous;
   }
-
 }
 
 
 /* DASHBOARD STATISTICS */
 
 function updateStatistics(learners) {
-
   const total = learners.length;
 
   const active = learners.filter(
@@ -1329,14 +1135,12 @@ function updateStatistics(learners) {
   $("totalLearners").textContent = total;
   $("activeLearners").textContent = active;
   $("inactiveLearners").textContent = total - active;
-
 }
 
 
 /* DEACTIVATE LEARNER */
 
 $("learnerRows").addEventListener("click",async event => {
-
   const button = event.target.closest("[data-deactivate]");
 
   if(!button) return;
@@ -1350,7 +1154,6 @@ $("learnerRows").addEventListener("click",async event => {
   button.disabled = true;
 
   try {
-
     await callManager("deactivate",{
       learner_id:learnerId
     });
@@ -1360,20 +1163,15 @@ $("learnerRows").addEventListener("click",async event => {
     await loadLearners();
 
   } catch(error) {
-
     showMessage(error.message);
-
     button.disabled = false;
-
   }
-
 });
 
 
 /* SELECT LEARNER DOCUMENT SPACE */
 
 $("documentLearner").addEventListener("change",async () => {
-
   const learnerId = $("documentLearner").value;
 
   if(!learnerId) {
@@ -1397,21 +1195,17 @@ $("documentLearner").addEventListener("change",async () => {
   $("checklistFile").value = "";
 
   await loadLearnerDocuments(learnerId);
-
 });
-
 
 /* LOAD INDIVIDUAL LEARNER DOCUMENTS */
 
 async function loadLearnerDocuments(learnerId) {
-
   const list = $("documentList");
 
   list.innerHTML =
     '<p class="small">Loading documents...</p>';
 
   try {
-
     const {data,error} = await db
       .from("learner_space_documents")
       .select("*")
@@ -1421,82 +1215,61 @@ async function loadLearnerDocuments(learnerId) {
     if(error) throw error;
 
     if(!data || data.length === 0) {
-
       list.innerHTML = `
         <p class="small">
           No checklist has been uploaded for this learner yet.
         </p>
       `;
-
       return;
-
     }
 
     list.innerHTML = data.map(doc => {
-
       const date = new Date(doc.uploaded_at)
         .toLocaleDateString();
 
       return `
         <div class="document-item">
-
           <div class="document-info">
-
             <div class="document-icon">📄</div>
-
             <div>
               <div class="document-name">
                 ${escapeHTML(doc.file_name)}
               </div>
-
               <div class="document-date">
                 Uploaded: ${escapeHTML(date)}
               </div>
             </div>
-
           </div>
 
           <div class="document-actions">
-
             <button
               class="view-button"
               data-view-document="${escapeHTML(doc.id)}"
               data-path="${escapeHTML(doc.storage_path)}"
-            >
-              View
-            </button>
+            >View</button>
 
             <button
               class="delete-button"
               data-delete-document="${escapeHTML(doc.id)}"
               data-path="${escapeHTML(doc.storage_path)}"
-            >
-              Delete
-            </button>
-
+            >Delete</button>
           </div>
-
         </div>
       `;
-
     }).join("");
 
   } catch(error) {
-
     list.innerHTML =
       '<p class="small">Could not load documents.</p>';
 
     showMessage("Document loading failed: " + error.message);
-
   }
-
 }
 
 
 /* VALIDATE CHECKLIST */
 
 function validateDocument(file) {
-
   if(!file) {
     throw new Error("Please select a document first.");
   }
@@ -1514,14 +1287,12 @@ function validateDocument(file) {
   if(file.size === 0) {
     throw new Error("The selected document is empty.");
   }
-
 }
 
 
 /* UPLOAD LEARNER DOCUMENT */
 
 $("uploadDocumentButton").addEventListener("click",async () => {
-
   hideMessage();
 
   const learnerId = $("documentLearner").value;
@@ -1533,7 +1304,6 @@ $("uploadDocumentButton").addEventListener("click",async () => {
   }
 
   try {
-
     validateDocument(file);
 
     const learner = learnerCache.find(
@@ -1545,7 +1315,6 @@ $("uploadDocumentButton").addEventListener("click",async () => {
     }
 
     $("uploadDocumentButton").disabled = true;
-
     showMessage("Uploading checklist...");
 
     const safeName = file.name
@@ -1578,13 +1347,11 @@ $("uploadDocumentButton").addEventListener("click",async () => {
       });
 
     if(recordError) {
-
       await db.storage
         .from(STORAGE_BUCKET)
         .remove([storagePath]);
 
       throw recordError;
-
     }
 
     $("checklistFile").value = "";
@@ -1597,32 +1364,24 @@ $("uploadDocumentButton").addEventListener("click",async () => {
     await loadLearnerDocuments(learnerId);
 
   } catch(error) {
-
     showMessage("Upload failed: " + error.message);
-
   } finally {
-
     $("uploadDocumentButton").disabled = false;
-
   }
-
 });
 
 
 /* VIEW DOCUMENT */
 
 $("documentList").addEventListener("click",async event => {
-
   const button = event.target.closest("[data-view-document]");
 
   if(!button) return;
 
   const path = button.dataset.path;
-
   button.disabled = true;
 
   try {
-
     const {data,error} = await db.storage
       .from(STORAGE_BUCKET)
       .createSignedUrl(path,300);
@@ -1636,22 +1395,16 @@ $("documentList").addEventListener("click",async event => {
     window.open(data.signedUrl,"_blank","noopener,noreferrer");
 
   } catch(error) {
-
     showMessage("Unable to open document: " + error.message);
-
   } finally {
-
     button.disabled = false;
-
   }
-
 });
 
 
 /* DELETE DOCUMENT */
 
 $("documentList").addEventListener("click",async event => {
-
   const button = event.target.closest("[data-delete-document]");
 
   if(!button) return;
@@ -1667,7 +1420,6 @@ $("documentList").addEventListener("click",async event => {
   button.disabled = true;
 
   try {
-
     const {error:storageError} = await db.storage
       .from(STORAGE_BUCKET)
       .remove([path]);
@@ -1680,16 +1432,13 @@ $("documentList").addEventListener("click",async event => {
       .eq("id",documentId);
 
     if(recordError) {
-
       showMessage(
         "The file was deleted, but its database record could not be removed. " +
         recordError.message
       );
 
       await loadLearnerDocuments(learnerId);
-
       return;
-
     }
 
     showMessage("Checklist successfully deleted.");
@@ -1697,31 +1446,359 @@ $("documentList").addEventListener("click",async event => {
     await loadLearnerDocuments(learnerId);
 
   } catch(error) {
-
     showMessage("Delete failed: " + error.message);
-
     button.disabled = false;
+  }
+});
 
+/* ASSESSMENT MANAGER */
+
+function populateAssessmentLearners(){
+  const selects=[
+    $("assessmentLearner"),
+    $("assessmentFilterLearner")
+  ];
+
+  selects.forEach(select=>{
+    if(!select)return;
+
+    const previous=select.value;
+
+    const first=select.id==="assessmentLearner"
+      ?"Select a registered learner"
+      :"Select a learner to view records";
+
+    select.innerHTML=
+      `<option value="">${first}</option>`+
+      learnerCache.map(l=>
+        `<option value="${escapeHTML(l.learner_id)}">${escapeHTML(l.learner_name)} — ${escapeHTML(l.grade)}</option>`
+      ).join("");
+
+    if(learnerCache.some(l=>l.learner_id===previous)){
+      select.value=previous;
+    }
+  });
+}
+
+
+function assessmentPercentage(){
+  const total=Number($("assessmentTotal").value);
+  const obtained=Number($("assessmentObtained").value);
+  const preview=$("assessmentPercentagePreview");
+
+  if(total>0 && obtained>=0 && obtained<=total){
+    const pct=(obtained/total*100);
+
+    preview.textContent=`Percentage: ${pct.toFixed(1)}%`;
+
+    preview.style.color=
+      pct<40?"#b83e45":
+      pct<50?"#c46a22":
+      pct<60?"#9a8500":
+      pct<70?"#658b24":
+      "#176b45";
+
+  }else{
+    preview.textContent="Percentage: —";
+    preview.style.color="var(--muted)";
+  }
+}
+
+$("assessmentTotal").addEventListener("input",assessmentPercentage);
+$("assessmentObtained").addEventListener("input",assessmentPercentage);
+
+
+async function loadAssessmentRecords(learnerId){
+  const list=$("assessmentRecordList");
+
+  if(!learnerId){
+    list.innerHTML=
+      '<p class="small">Select a learner to view records.</p>';
+    return;
   }
 
+  list.innerHTML=
+    '<p class="small">Loading assessment records...</p>';
+
+  try{
+    const {data,error}=await db
+      .from("learner_assessment_results")
+      .select("id,learner_id,assessment_id,script_path,marks_obtained,total_marks,feedback,created_at,assessments(id,title,assessment_type,topic,guideline_path,grade)")
+      .eq("learner_id",learnerId)
+      .order("created_at",{ascending:false});
+
+    if(error)throw error;
+
+    if(!data||!data.length){
+      list.innerHTML=
+        '<p class="small">No assessment records have been uploaded for this learner.</p>';
+      return;
+    }
+
+    list.innerHTML=data.map(row=>{
+      const a=row.assessments||{};
+      const total=Number(row.total_marks||0);
+      const mark=Number(row.marks_obtained||0);
+      const pct=total>0?mark/total*100:0;
+
+      return `
+        <div class="document-item">
+          <div class="document-info">
+            <div class="document-icon">📊</div>
+
+            <div>
+              <div class="document-name">
+                ${escapeHTML(a.title||"Assessment")}
+              </div>
+
+              <div class="document-date">
+                ${escapeHTML(a.assessment_type||"")} ·
+                ${escapeHTML(a.topic||"")} ·
+                ${mark}/${total} (${pct.toFixed(1)}%)
+              </div>
+
+              <div class="document-date">
+                ${escapeHTML(row.feedback||"No feedback added")}
+              </div>
+            </div>
+          </div>
+
+          <div class="document-actions">
+            <button
+              class="view-button"
+              data-assessment-view="${escapeHTML(row.id)}"
+              data-script="${escapeHTML(row.script_path||"")}"
+              data-guideline="${escapeHTML(a.guideline_path||"")}"
+            >View Files</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+  }catch(error){
+    list.innerHTML=
+      '<p class="small">Could not load assessment records.</p>';
+
+    showMessage("Assessment loading failed: "+error.message);
+  }
+}
+
+
+$("assessmentFilterLearner").addEventListener(
+  "change",
+  e=>loadAssessmentRecords(e.target.value)
+);
+
+
+$("saveAssessmentButton").addEventListener("click",async()=>{
+  hideMessage();
+
+  const learnerId=$("assessmentLearner").value;
+  const learner=learnerCache.find(l=>l.learner_id===learnerId);
+
+  const type=$("assessmentType").value;
+  const title=$("assessmentTitle").value.trim();
+  const topic=$("assessmentTopic").value.trim();
+
+  const total=Number($("assessmentTotal").value);
+  const obtained=Number($("assessmentObtained").value);
+
+  const script=$("assessmentScript").files[0];
+  const guideline=$("assessmentGuideline").files[0];
+  const feedback=$("assessmentFeedback").value.trim();
+
+  const button=$("saveAssessmentButton");
+  let uploadedPaths=[];
+
+  try{
+    if(!learner)throw new Error("Please select a learner.");
+
+    if(!title||!topic){
+      throw new Error("Please enter the assessment name and topic.");
+    }
+
+    if(!(total>0)||obtained<0||obtained>total){
+      throw new Error("Enter valid marks. Marks obtained cannot exceed total marks.");
+    }
+
+    if(!script){
+      throw new Error("Please upload the scanned learner script.");
+    }
+
+    if(script.size>15*1024*1024){
+      throw new Error("The learner script exceeds 15 MB.");
+    }
+
+    if(guideline&&guideline.size>15*1024*1024){
+      throw new Error("The marking guideline exceeds 15 MB.");
+    }
+
+    const allowedScript=["pdf","png","jpg","jpeg"];
+    const se=script.name.split(".").pop().toLowerCase();
+
+    if(!allowedScript.includes(se)){
+      throw new Error("The script must be PDF, PNG or JPG.");
+    }
+
+    if(guideline&&!(
+      ["pdf","doc","docx"].includes(
+        guideline.name.split(".").pop().toLowerCase()
+      )
+    )){
+      throw new Error("Guidelines must be PDF, DOC or DOCX.");
+    }
+
+    button.disabled=true;
+    showMessage("Uploading assessment files...");
+
+    async function uploadAssessmentFile(file){
+      if(!file)return null;
+
+      const safe=file.name
+        .normalize("NFKD")
+        .replace(/[^a-zA-Z0-9._-]/g,"_")
+        .slice(-100);
+
+      const path=
+        `assessments/${learnerId}/${crypto.randomUUID()}-${safe}`;
+
+      const {error}=await db.storage
+        .from(STORAGE_BUCKET)
+        .upload(path,file,{
+          contentType:file.type||"application/octet-stream",
+          upsert:false
+        });
+
+      if(error)throw error;
+
+      uploadedPaths.push(path);
+      return path;
+    }
+
+    const scriptPath=await uploadAssessmentFile(script);
+    const guidelinePath=await uploadAssessmentFile(guideline);
+
+    const {data:assessment,error:assessmentError}=await db
+      .from("assessments")
+      .insert({
+        title,
+        assessment_type:type,
+        topic,
+        grade:learner.grade,
+        total_marks:total,
+        guideline_path:guidelinePath,
+        is_published:true
+      })
+      .select("id")
+      .single();
+
+    if(assessmentError)throw assessmentError;
+
+    const {error:resultError}=await db
+      .from("learner_assessment_results")
+      .insert({
+        learner_id:learnerId,
+        assessment_id:assessment.id,
+        script_path:scriptPath,
+        marks_obtained:obtained,
+        total_marks:total,
+        feedback
+      });
+
+    if(resultError){
+      await db.from("assessments")
+        .delete()
+        .eq("id",assessment.id);
+
+      throw resultError;
+    }
+
+    $("assessmentTitle").value="";
+    $("assessmentTopic").value="";
+    $("assessmentTotal").value="";
+    $("assessmentObtained").value="";
+    $("assessmentScript").value="";
+    $("assessmentGuideline").value="";
+    $("assessmentFeedback").value="";
+
+    assessmentPercentage();
+
+    showMessage(
+      `Assessment published for ${learner.learner_name}. Mark: ${obtained}/${total} (${(obtained/total*100).toFixed(1)}%).`
+    );
+
+    $("assessmentFilterLearner").value=learnerId;
+
+    await loadAssessmentRecords(learnerId);
+
+  }catch(error){
+    if(uploadedPaths.length){
+      await db.storage
+        .from(STORAGE_BUCKET)
+        .remove(uploadedPaths);
+    }
+
+    showMessage("Assessment upload failed: "+error.message);
+
+  }finally{
+    button.disabled=false;
+  }
 });
 
 
-/* =====================================================
-   LEARNING LIBRARY MANAGER
-===================================================== */
+$("assessmentRecordList").addEventListener("click",async event=>{
+  const button=event.target.closest("[data-assessment-view]");
+
+  if(!button)return;
+
+  const paths=[
+    button.dataset.script,
+    button.dataset.guideline
+  ].filter(Boolean);
+
+  if(!paths.length){
+    showMessage("No files are attached to this assessment.");
+    return;
+  }
+
+  button.disabled=true;
+
+  try{
+    for(const path of paths){
+      const {data,error}=await db.storage
+        .from(STORAGE_BUCKET)
+        .createSignedUrl(path,300);
+
+      if(error)throw error;
+
+      if(data?.signedUrl){
+        window.open(
+          data.signedUrl,
+          "_blank",
+          "noopener,noreferrer"
+        );
+      }
+    }
+
+  }catch(error){
+    showMessage("Unable to open assessment files: "+error.message);
+
+  }finally{
+    button.disabled=false;
+  }
+});
+
+/* LEARNING LIBRARY MANAGER */
 
 
 /* TOPIC SELECTOR */
 
 function updateResourceTopics() {
-
   const grade = $("resourceGrade").value;
   const select = $("resourceTopic");
   const custom = $("resourceCustomTopic");
 
   if(grade === "Grade 12") {
-
     select.classList.remove("hidden");
     custom.classList.add("hidden");
 
@@ -1735,15 +1812,12 @@ function updateResourceTopics() {
       "Choose one of the 12 Grade 12 learning sections.";
 
   } else {
-
     select.classList.add("hidden");
     custom.classList.remove("hidden");
 
     $("topicHelp").textContent =
       "Enter the Grade 11 topic name. Use the same topic name consistently.";
-
   }
-
 }
 
 
@@ -1756,7 +1830,6 @@ $("resourceGrade").addEventListener(
 /* SOURCE SELECTOR */
 
 $("resourceSource").addEventListener("change",() => {
-
   const source = $("resourceSource").value;
 
   $("resourceUploadArea").classList.toggle(
@@ -1768,14 +1841,12 @@ $("resourceSource").addEventListener("change",() => {
     "hidden",
     source !== "drive"
   );
-
 });
 
 
 /* FILE MIME TYPES */
 
 function getResourceMimeType(file) {
-
   const extension = file.name.split(".").pop().toLowerCase();
 
   const mimeTypes = {
@@ -1789,14 +1860,12 @@ function getResourceMimeType(file) {
   };
 
   return mimeTypes[extension] || file.type;
-
 }
 
 
 /* VALIDATE RESOURCE FILE */
 
 function validateResourceFile(file) {
-
   if(!file) {
     throw new Error("Please select a file to upload.");
   }
@@ -1828,14 +1897,12 @@ function validateResourceFile(file) {
   }
 
   return mime;
-
 }
 
 
 /* VALIDATE GOOGLE DRIVE LINK */
 
 function validateDriveUrl(value) {
-
   let url;
 
   try {
@@ -1859,22 +1926,18 @@ function validateDriveUrl(value) {
   }
 
   return url.toString();
-
 }
 
 
 /* SAVE LEARNING RESOURCE */
 
 $("saveResourceButton").addEventListener("click",async () => {
-
   hideMessage();
 
   const button = $("saveResourceButton");
-
   let uploadedPath = null;
 
   try {
-
     const grade = $("resourceGrade").value;
 
     const topic = grade === "Grade 12"
@@ -1905,10 +1968,7 @@ $("saveResourceButton").addEventListener("click",async () => {
     let storagePath = null;
     let externalUrl = null;
 
-    /* DIRECT FILE UPLOAD */
-
     if(sourceType === "upload") {
-
       const file = $("resourceFile").files[0];
       const mimeType = validateResourceFile(file);
 
@@ -1933,23 +1993,14 @@ $("saveResourceButton").addEventListener("click",async () => {
 
       uploadedPath = storagePath;
 
-    }
-
-    /* GOOGLE DRIVE LINK */
-
-    else if(sourceType === "drive") {
-
+    } else if(sourceType === "drive") {
       externalUrl = validateDriveUrl(
         $("resourceDriveUrl").value.trim()
       );
 
     } else {
-
       throw new Error("Please select a valid resource source.");
-
     }
-
-    /* SAVE RESOURCE RECORD */
 
     const resourceRecord = {
       id:crypto.randomUUID(),
@@ -1970,7 +2021,6 @@ $("saveResourceButton").addEventListener("click",async () => {
       .insert(resourceRecord);
 
     if(recordError) {
-
       if(uploadedPath) {
         await db.storage
           .from(LEARNING_BUCKET)
@@ -1978,7 +2028,6 @@ $("saveResourceButton").addEventListener("click",async () => {
       }
 
       throw recordError;
-
     }
 
     $("resourceTitle").value = "";
@@ -1994,28 +2043,22 @@ $("saveResourceButton").addEventListener("click",async () => {
     await loadLearningResources();
 
   } catch(error) {
-
     showMessage("Resource save failed: " + error.message);
 
   } finally {
-
     button.disabled = false;
     button.textContent = "Save Learning Resource";
-
   }
-
 });
 
 
 /* LOAD LEARNING RESOURCES */
 
 async function loadLearningResources() {
-
   $("learningResourceList").innerHTML =
     '<p class="small">Loading learning resources...</p>';
 
   try {
-
     const {data,error} = await db
       .from("learning_resources")
       .select("*")
@@ -2032,23 +2075,19 @@ async function loadLearningResources() {
     renderLearningResources();
 
   } catch(error) {
-
     $("learningResourceList").innerHTML =
       '<p class="small">Could not load learning resources.</p>';
 
     showMessage(
       "Learning library loading failed: " + error.message
     );
-
   }
-
 }
 
 
 /* UPDATE TOPIC FILTER */
 
 function updateResourceTopicFilter() {
-
   const grade = $("filterResourceGrade").value;
   const filter = $("filterResourceTopic");
   const previous = filter.value;
@@ -2070,40 +2109,32 @@ function updateResourceTopicFilter() {
   if(topics.includes(previous)) {
     filter.value = previous;
   }
-
 }
 
 
 /* RENDER RESOURCE LIST */
 
 function renderLearningResources() {
-
   const grade = $("filterResourceGrade").value;
   const topic = $("filterResourceTopic").value;
   const type = $("filterResourceType").value;
 
   const filtered = resourceCache.filter(resource => {
-
     return resource.grade === grade &&
       (!topic || resource.topic === topic) &&
       (!type || resource.content_type === type);
-
   });
 
   if(filtered.length === 0) {
-
     $("learningResourceList").innerHTML = `
       <p class="small">
         No learning resources found for these filters.
       </p>
     `;
-
     return;
-
   }
 
   $("learningResourceList").innerHTML = filtered.map(resource => {
-
     const category = {
       video:"VIDEO",
       note:"NOTE",
@@ -2117,11 +2148,8 @@ function renderLearningResources() {
       : "Google Drive";
 
     return `
-
       <div class="document-item">
-
         <div class="document-info">
-
           <div class="document-icon">
             ${
               resource.content_type === "video"
@@ -2133,7 +2161,6 @@ function renderLearningResources() {
           </div>
 
           <div>
-
             <div class="document-name">
               ${escapeHTML(resource.title)}
             </div>
@@ -2160,19 +2187,14 @@ function renderLearningResources() {
                 ${published ? "PUBLISHED" : "UNPUBLISHED"}
               </span>
             </div>
-
           </div>
-
         </div>
 
         <div class="resource-actions">
-
           <button
             class="resource-view"
             data-resource-view="${escapeHTML(resource.id)}"
-          >
-            View
-          </button>
+          >View</button>
 
           <button
             class="resource-toggle"
@@ -2185,18 +2207,11 @@ function renderLearningResources() {
           <button
             class="resource-delete"
             data-resource-delete="${escapeHTML(resource.id)}"
-          >
-            Delete
-          </button>
-
+          >Delete</button>
         </div>
-
       </div>
-
     `;
-
   }).join("");
-
 }
 
 
@@ -2207,23 +2222,25 @@ $("filterResourceGrade").addEventListener("change",() => {
   renderLearningResources();
 });
 
-$("filterResourceTopic").addEventListener("change",renderLearningResources);
+$("filterResourceTopic").addEventListener(
+  "change",
+  renderLearningResources
+);
 
-$("filterResourceType").addEventListener("change",renderLearningResources);
+$("filterResourceType").addEventListener(
+  "change",
+  renderLearningResources
+);
 
 
 /* RESOURCE ACTIONS */
 
 $("learningResourceList").addEventListener("click",async event => {
-
   const viewButton = event.target.closest("[data-resource-view]");
   const toggleButton = event.target.closest("[data-resource-toggle]");
   const deleteButton = event.target.closest("[data-resource-delete]");
 
-  /* VIEW RESOURCE */
-
   if(viewButton) {
-
     const resource = resourceCache.find(
       item => item.id === viewButton.dataset.resourceView
     );
@@ -2231,9 +2248,7 @@ $("learningResourceList").addEventListener("click",async event => {
     if(!resource) return;
 
     try {
-
       if(resource.source_type === "drive") {
-
         window.open(
           resource.external_url,
           "_blank",
@@ -2241,7 +2256,6 @@ $("learningResourceList").addEventListener("click",async event => {
         );
 
       } else {
-
         const {data,error} = await db.storage
           .from(LEARNING_BUCKET)
           .createSignedUrl(resource.storage_path,300);
@@ -2257,24 +2271,16 @@ $("learningResourceList").addEventListener("click",async event => {
           "_blank",
           "noopener,noreferrer"
         );
-
       }
 
     } catch(error) {
-
       showMessage("Unable to open resource: " + error.message);
-
     }
 
     return;
-
   }
 
-
-  /* PUBLISH OR UNPUBLISH */
-
   if(toggleButton) {
-
     const id = toggleButton.dataset.resourceToggle;
 
     const resource = resourceCache.find(
@@ -2288,7 +2294,6 @@ $("learningResourceList").addEventListener("click",async event => {
     toggleButton.disabled = true;
 
     try {
-
       const {error} = await db
         .from("learning_resources")
         .update({is_published:newStatus})
@@ -2305,21 +2310,14 @@ $("learningResourceList").addEventListener("click",async event => {
       await loadLearningResources();
 
     } catch(error) {
-
       showMessage("Unable to update resource: " + error.message);
       toggleButton.disabled = false;
-
     }
 
     return;
-
   }
 
-
-  /* DELETE RESOURCE */
-
   if(deleteButton) {
-
     const id = deleteButton.dataset.resourceDelete;
 
     const resource = resourceCache.find(
@@ -2335,23 +2333,16 @@ $("learningResourceList").addEventListener("click",async event => {
     deleteButton.disabled = true;
 
     try {
-
-      /* REMOVE UPLOADED FILE FIRST */
-
       if(
         resource.source_type === "upload" &&
         resource.storage_path
       ) {
-
         const {error:storageError} = await db.storage
           .from(LEARNING_BUCKET)
           .remove([resource.storage_path]);
 
         if(storageError) throw storageError;
-
       }
-
-      /* REMOVE DATABASE RECORD */
 
       const {error:recordError} = await db
         .from("learning_resources")
@@ -2365,20 +2356,19 @@ $("learningResourceList").addEventListener("click",async event => {
       await loadLearningResources();
 
     } catch(error) {
-
       showMessage("Resource deletion failed: " + error.message);
       deleteButton.disabled = false;
-
     }
-
   }
-
 });
 
 
 /* REFRESH LEARNER RECORDS */
 
-$("refreshButton").addEventListener("click",loadLearners);
+$("refreshButton").addEventListener("click",async()=>{
+  await loadLearners();
+  populateAssessmentLearners();
+});
 
 
 /* INITIALISE TOPIC SELECTOR */
@@ -2394,4 +2384,3 @@ checkSession();
 
 </body>
 </html>
- 
