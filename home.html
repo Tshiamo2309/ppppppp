@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -48,9 +49,44 @@ button {
   display:flex;
   align-items:center;
   justify-content:center;
+  flex-direction:column;
+  padding:25px;
+  text-align:center;
   font-family:'Syne',sans-serif;
   font-size:22px;
   font-weight:800;
+}
+
+#page-loading .diagnostic {
+  margin-top:20px;
+  max-width:600px;
+  width:100%;
+  padding:18px;
+  background:white;
+  border:1px solid var(--ink);
+  text-align:left;
+  font-family:'DM Mono',monospace;
+  font-size:12px;
+  font-weight:400;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+
+#page-loading .diagnostic strong {
+  display:block;
+  margin-bottom:8px;
+  font-family:'Syne',sans-serif;
+  font-size:15px;
+}
+
+#page-loading .diagnostic button {
+  margin-top:15px;
+  padding:10px 15px;
+  background:var(--ink);
+  color:white;
+  border:0;
+  font-family:'DM Mono',monospace;
+  font-size:11px;
 }
 
 header {
@@ -485,8 +521,6 @@ footer small {
 
 <main>
 
-  <!-- TOPIC DASHBOARD -->
-
   <section id="dashboard-view">
 
     <div class="page-heading">
@@ -515,8 +549,6 @@ footer small {
 
   </section>
 
-  <!-- SELECTED TOPIC -->
-
   <section id="topic-view">
 
     <button class="back-button" id="back-to-topics">
@@ -540,8 +572,6 @@ footer small {
 
   </section>
 
-  <!-- MY SPACE -->
-
   <section id="my-space-view">
 
     <div class="eyebrow">YOUR PERSONAL LEARNING AREA</div>
@@ -564,6 +594,7 @@ footer small {
 </footer>
 
 <script>
+
 /* =========================================
    POWERPLAY CONFIGURATION
 ========================================= */
@@ -656,6 +687,37 @@ function showLoading(message) {
   loading.style.display = "flex";
 }
 
+function showDiagnostic(title, details, userId) {
+  const loading = document.getElementById("page-loading");
+
+  loading.innerHTML = `
+    <div>${escapeHTML(title)}</div>
+    <div class="diagnostic">
+      <strong>POWERPLAY DIAGNOSTIC INFORMATION</strong>
+      <div>${escapeHTML(details)}</div>
+      <br>
+      <strong>AUTHENTICATED USER ID</strong>
+      <div>${escapeHTML(userId || "Not available")}</div>
+      <button onclick="copyDiagnosticId()">COPY USER ID</button>
+    </div>
+  `;
+
+  loading.style.display = "flex";
+}
+
+function copyDiagnosticId() {
+  const id = currentUser?.id || "";
+
+  if (!id) {
+    alert("No authenticated user ID is available.");
+    return;
+  }
+
+  navigator.clipboard.writeText(id)
+    .then(() => alert("User ID copied."))
+    .catch(() => alert("Please select and copy the ID displayed above."));
+}
+
 function hideLoading() {
   document.getElementById("page-loading").style.display = "none";
 }
@@ -695,10 +757,20 @@ function formatGrade(grade) {
 
 async function initialiseLearner() {
   try {
+
     const { data: sessionData, error: sessionError } =
       await db.auth.getSession();
 
-    if (sessionError || !sessionData.session) {
+    if (sessionError) {
+      showDiagnostic(
+        "SESSION ERROR",
+        sessionError.message,
+        ""
+      );
+      return;
+    }
+
+    if (!sessionData.session) {
       window.location.replace("index.html");
       return;
     }
@@ -707,12 +779,17 @@ async function initialiseLearner() {
       await db.auth.getUser();
 
     if (userError || !userData.user) {
-      await db.auth.signOut();
-      window.location.replace("index.html");
+      showDiagnostic(
+        "AUTHENTICATION ERROR",
+        userError?.message || "No authenticated user was returned.",
+        ""
+      );
       return;
     }
 
     currentUser = userData.user;
+
+    console.log("AUTHENTICATED USER ID:", currentUser.id);
 
     const { data: learnerData, error: learnerError } =
       await db
@@ -723,18 +800,32 @@ async function initialiseLearner() {
 
     if (learnerError) {
       console.error("Learner record error:", learnerError);
-      showLoading("UNABLE TO LOAD LEARNER PROFILE");
+
+      showDiagnostic(
+        "LEARNER DATABASE ERROR",
+        learnerError.message,
+        currentUser.id
+      );
+
       return;
     }
 
     if (!learnerData) {
-      showLoading("LEARNER PROFILE NOT FOUND");
+      showDiagnostic(
+        "LEARNER PROFILE NOT FOUND",
+        "Supabase could not find a learner_access record matching this authenticated user ID. This may be caused by an incorrect account link or a Row Level Security (RLS) policy.",
+        currentUser.id
+      );
+
       return;
     }
 
     if (!learnerData.is_active) {
-      await db.auth.signOut();
-      window.location.replace("index.html");
+      showDiagnostic(
+        "LEARNER ACCOUNT INACTIVE",
+        "This learner account is currently inactive. Please contact your administrator.",
+        currentUser.id
+      );
       return;
     }
 
@@ -742,8 +833,11 @@ async function initialiseLearner() {
       learnerData.expires_at &&
       new Date(learnerData.expires_at) < new Date()
     ) {
-      await db.auth.signOut();
-      window.location.replace("index.html");
+      showDiagnostic(
+        "LEARNER ACCESS EXPIRED",
+        "This learner account has expired. Please contact your administrator.",
+        currentUser.id
+      );
       return;
     }
 
@@ -763,8 +857,15 @@ async function initialiseLearner() {
     hideLoading();
 
   } catch (error) {
+
     console.error("Initialisation error:", error);
-    showLoading("UNABLE TO LOAD POWERPLAY");
+
+    showDiagnostic(
+      "UNABLE TO LOAD POWERPLAY",
+      error.message || "An unexpected error occurred.",
+      currentUser?.id || ""
+    );
+
   }
 }
 
@@ -1039,11 +1140,12 @@ async function loadLearnerDocuments() {
     return;
   }
 
-  for (const document of data) {
+  for (const doc of data) {
+
     const { data: signedData, error: signedError } =
       await db.storage
         .from(DOCUMENT_BUCKET)
-        .createSignedUrl(document.storage_path, 3600);
+        .createSignedUrl(doc.storage_path, 3600);
 
     const card = document.createElement("div");
     card.className = "document-card";
@@ -1065,7 +1167,7 @@ async function loadLearnerDocuments() {
 
     card.innerHTML = `
       <div>
-        <strong>${escapeHTML(document.file_name)}</strong>
+        <strong>${escapeHTML(doc.file_name)}</strong>
         <small>Personal learning document</small>
       </div>
       ${action}
@@ -1136,4 +1238,5 @@ initialiseLearner();
 </script>
 
 </body>
-</html> 
+</html>
+ 
