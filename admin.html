@@ -3079,7 +3079,35 @@ footer strong {
   }
 }
 </style>
+<script>
+(function () {
+  function updateSignOutVisibility() {
+    const dashboard = document.getElementById("dashboard");
+    const logoutButton = document.getElementById("logoutButton");
 
+    if (!dashboard || !logoutButton) return;
+
+    const dashboardVisible =
+      dashboard.getClientRects().length > 0 &&
+      getComputedStyle(dashboard).display !== "none" &&
+      getComputedStyle(dashboard).visibility !== "hidden";
+
+    logoutButton.style.display = dashboardVisible ? "inline-block" : "none";
+  }
+
+  const observer = new MutationObserver(updateSignOutVisibility);
+
+  observer.observe(document.body, {
+    attributes: true,
+    childList: true,
+    subtree: true,
+    attributeFilter: ["style", "class", "hidden"]
+  });
+
+  updateSignOutVisibility();
+  document.addEventListener("DOMContentLoaded", updateSignOutVisibility);
+})();
+</script>
 </body>
 </html>
 
