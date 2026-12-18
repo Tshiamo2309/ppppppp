@@ -4,29 +4,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#DCE8D5">
+<meta name="theme-color" content="#F7F5EF">
 
-<title>PowerPlay — Accounting Education</title>
+<title>PowerPlay | Accounting Education</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap');
-
 :root {
-  --sage: #DCE8D5;
-  --forest: #315B49;
-  --terracotta: #E9B9A6;
-  --ivory: #F5F3EC;
-  --charcoal: #252A26;
-  --white: #FFFFFF;
-  --line: rgba(37,42,38,.16);
+  --blue: #4B55E8;
+  --coral: #FF735E;
+  --yellow: #FFD166;
+  --ink: #25263A;
+  --white: #F7F5EF;
+  --muted: #77788A;
+  --line: rgba(37,38,58,.16);
 }
 
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 html {
@@ -34,170 +36,156 @@ html {
 }
 
 body {
+  background: var(--white);
+  color: var(--ink);
   font-family: 'Space Grotesk', sans-serif;
-  background: var(--ivory);
-  color: var(--charcoal);
   overflow-x: hidden;
 }
 
 a {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
 }
 
 button {
   font: inherit;
 }
 
-#page-loading {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: var(--sage);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Syne', sans-serif;
-  font-size: 24px;
-  font-weight: 800;
-  color: var(--forest);
+.topline {
+  height: 7px;
+  background: linear-gradient(
+    90deg,
+    var(--blue) 0 35%,
+    var(--coral) 35% 68%,
+    var(--yellow) 68% 100%
+  );
 }
 
 /* NAVIGATION */
 
-.topbar {
-  position: relative;
-  z-index: 50;
+nav {
+  min-height: 84px;
+  padding: 18px 6%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 19px 5%;
+  gap: 20px;
   border-bottom: 1px solid var(--line);
-  background: var(--ivory);
 }
 
-.logo {
+.brand {
   display: flex;
   align-items: center;
-  gap: 11px;
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  letter-spacing: -1px;
-  font-size: 21px;
-  color: var(--forest);
+  gap: 12px;
 }
 
-.logo img {
-  width: 43px;
-  height: 43px;
+.brand img {
+  width: 48px;
+  height: 48px;
   object-fit: contain;
+}
+
+.brand-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.brand-name span {
+  color: var(--blue);
 }
 
 .nav-right {
   display: flex;
   align-items: center;
-  gap: 27px;
+  gap: 26px;
 }
 
-.nav-right a {
+.nav-label {
   font-family: 'DM Mono', monospace;
-  font-size: 11px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  color: var(--muted);
 }
 
-.nav-right a:hover {
-  color: var(--forest);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-}
-
-.logout {
-  background: var(--forest);
-  color: white;
-  border: 0;
-  padding: 12px 19px;
+.signout {
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  padding: 11px 18px;
   cursor: pointer;
-  font-size: 11px;
-  font-family: 'DM Mono', monospace;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  transform: rotate(-2deg);
-  transition: .2s;
+  font-size: 12px;
+  font-weight: 700;
+  transition: .25s;
 }
 
-.logout:hover {
-  background: var(--terracotta);
-  color: var(--charcoal);
-  transform: rotate(2deg) scale(1.04);
+.signout:hover {
+  background: var(--ink);
+  color: var(--white);
 }
 
 /* HERO */
 
 .hero {
+  min-height: 620px;
+  padding: 90px 8% 80px;
+  background: var(--yellow);
   position: relative;
-  min-height: 650px;
-  padding: 85px 7% 75px;
   overflow: hidden;
-  background: var(--sage);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .hero::after {
   content: "PP";
   position: absolute;
-  right: -25px;
-  bottom: -115px;
+  right: -30px;
+  bottom: -150px;
   font-family: 'Syne', sans-serif;
-  font-size: clamp(220px, 34vw, 490px);
+  font-size: clamp(280px, 43vw, 650px);
+  line-height: .8;
   font-weight: 800;
-  letter-spacing: -40px;
-  line-height: 1;
-  color: var(--forest);
-  opacity: .055;
+  color: rgba(37,38,58,.055);
   pointer-events: none;
 }
 
-.hero-content {
-  position: relative;
-  z-index: 2;
-  max-width: 1200px;
-  margin: auto;
-}
-
-.kicker {
+.hero-topline {
   font-family: 'DM Mono', monospace;
-  font-size: 12px;
-  text-transform: uppercase;
+  font-size: 11px;
   letter-spacing: 2px;
-  margin-bottom: 25px;
-  color: var(--forest);
+  text-transform: uppercase;
+  margin-bottom: 34px;
+  position: relative;
+  z-index: 1;
 }
 
 .hero h1 {
   font-family: 'Syne', sans-serif;
-  font-size: clamp(64px, 10vw, 135px);
-  font-weight: 800;
+  font-size: clamp(65px, 11vw, 150px);
   line-height: .83;
-  letter-spacing: -8px;
-  max-width: 900px;
-}
-
-.hero h1 span {
-  display: block;
+  letter-spacing: -9px;
+  font-weight: 800;
+  max-width: 1000px;
+  position: relative;
+  z-index: 1;
 }
 
 .hero h1 .outline {
   color: transparent;
-  -webkit-text-stroke: 2px var(--forest);
-  margin-left: 10%;
+  -webkit-text-stroke: 2px var(--ink);
 }
 
 .hero-bottom {
+  margin-top: 45px;
   display: flex;
-  justify-content: space-between;
   align-items: flex-end;
-  gap: 35px;
-  margin-top: 65px;
+  justify-content: space-between;
+  gap: 30px;
+  position: relative;
+  z-index: 1;
 }
 
 .hero-description {
@@ -206,37 +194,22 @@ button {
   line-height: 1.7;
 }
 
-.hero-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 18px;
-  background: var(--forest);
-  color: white;
-  padding: 17px 23px;
+.hero-mark {
   font-family: 'DM Mono', monospace;
   font-size: 11px;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  transition: .2s;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 8px;
 }
 
-.hero-action:hover {
-  background: var(--terracotta);
-  color: var(--charcoal);
-  transform: translateY(-4px);
-}
-
-.hero-action b {
-  font-size: 20px;
-}
-
-/* MOVING STRIP */
+/* MARQUEE */
 
 .marquee {
-  background: var(--forest);
-  color: var(--ivory);
+  background: var(--ink);
+  color: var(--white);
   overflow: hidden;
-  padding: 15px 0;
+  padding: 17px 0;
   white-space: nowrap;
 }
 
@@ -244,14 +217,17 @@ button {
   display: inline-block;
   animation: move 28s linear infinite;
   font-family: 'Syne', sans-serif;
-  font-weight: 800;
   font-size: 17px;
+  font-weight: 700;
   letter-spacing: 2px;
 }
 
 .marquee-track span {
-  margin: 0 30px;
-  color: var(--sage);
+  padding: 0 35px;
+}
+
+.marquee-track .dot {
+  color: var(--coral);
 }
 
 @keyframes move {
@@ -262,346 +238,386 @@ button {
 /* INTRO */
 
 .intro {
-  padding: 105px 8%;
+  padding: 110px 8%;
   display: grid;
-  grid-template-columns: .8fr 1.2fr;
-  gap: 60px;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
   align-items: center;
-  background: var(--ivory);
 }
 
-.intro-label {
+.section-tag {
   font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--forest);
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--blue);
+  margin-bottom: 22px;
 }
 
 .intro h2 {
   font-family: 'Syne', sans-serif;
-  font-size: clamp(38px, 5vw, 67px);
+  font-size: clamp(42px, 6vw, 78px);
   line-height: .98;
-  letter-spacing: -3px;
-  margin-top: 17px;
+  letter-spacing: -4px;
+}
+
+.intro h2 span {
+  color: var(--blue);
 }
 
 .intro-copy {
-  font-size: 18px;
-  line-height: 1.8;
-  max-width: 620px;
+  font-size: 17px;
+  line-height: 1.85;
+  color: #5C5D6E;
+  max-width: 510px;
 }
 
 .intro-copy strong {
-  background: var(--sage);
-  padding: 1px 5px;
+  color: var(--ink);
 }
 
-/* FOUNDER */
-
-.founder {
-  background: var(--terracotta);
-  padding: 70px 8%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 60px;
-}
-
-.founder-photo {
-  position: relative;
-  max-width: 420px;
-  margin: auto;
-}
-
-.founder-photo img {
-  display: block;
-  width: 100%;
-  height: 420px;
-  object-fit: cover;
-  filter: grayscale(100%);
-  border: 2px solid var(--charcoal);
-  box-shadow: 15px 15px 0 var(--sage);
-}
-
-.founder-tag {
-  display: inline-block;
-  background: var(--forest);
-  color: white;
-  padding: 9px 14px;
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  text-transform: uppercase;
-  margin-bottom: 20px;
-}
-
-.founder h2 {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(42px, 6vw, 75px);
-  line-height: .95;
-  letter-spacing: -4px;
-  margin-bottom: 22px;
-}
-
-.founder p {
-  max-width: 460px;
-  line-height: 1.8;
-  font-size: 16px;
-}
-
-/* PROGRAMMES */
+/* GRADE SECTIONS */
 
 .learning {
-  padding: 100px 7%;
-  background: var(--ivory);
+  padding: 30px 6% 110px;
 }
 
 .learning-heading {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 30px;
-  margin-bottom: 65px;
-}
-
-.learning-heading small {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--forest);
+  gap: 25px;
+  padding: 30px 2%;
 }
 
 .learning-heading h2 {
   font-family: 'Syne', sans-serif;
-  font-size: clamp(45px, 7vw, 85px);
-  line-height: .9;
-  letter-spacing: -5px;
-  margin-top: 15px;
+  font-size: clamp(35px, 5vw, 65px);
+  letter-spacing: -3px;
 }
 
 .learning-heading p {
-  max-width: 260px;
-  font-size: 14px;
-  line-height: 1.7;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
 }
-
-/* GRADE SECTIONS */
 
 .grade {
   position: relative;
-  padding: 48px 5%;
-  margin-bottom: 35px;
+  min-height: 400px;
+  padding: 55px 7%;
   overflow: hidden;
+  margin-bottom: 25px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 35px;
 }
 
 .grade-11 {
-  background: var(--sage);
-  transform: rotate(-.6deg);
+  background: var(--blue);
+  color: white;
 }
 
 .grade-12 {
-  background: var(--terracotta);
-  transform: rotate(.5deg);
-}
-
-.grade-inner {
-  transform: rotate(0deg);
-}
-
-.grade-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 25px;
+  background: var(--coral);
+  color: var(--ink);
 }
 
 .grade-number {
   font-family: 'Syne', sans-serif;
+  font-size: clamp(100px, 19vw, 230px);
   font-weight: 800;
-  font-size: clamp(90px, 16vw, 190px);
-  line-height: .8;
+  line-height: .75;
   letter-spacing: -13px;
-  color: var(--forest);
-}
-
-.grade-12 .grade-number {
-  color: #895441;
+  opacity: .17;
+  position: absolute;
+  left: 45%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
 .grade-info {
-  max-width: 300px;
-  padding-top: 12px;
+  position: relative;
+  z-index: 1;
 }
 
-.grade-info small {
+.grade-kicker {
   font-family: 'DM Mono', monospace;
-  text-transform: uppercase;
-  letter-spacing: 2px;
   font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
 }
 
-.grade-info h3 {
+.grade h3 {
   font-family: 'Syne', sans-serif;
-  font-size: 30px;
-  margin: 9px 0;
+  font-size: clamp(45px, 7vw, 85px);
+  line-height: .9;
+  letter-spacing: -5px;
 }
 
 .grade-info p {
-  font-size: 14px;
-  line-height: 1.6;
+  margin-top: 24px;
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 340px;
 }
 
-/* TERM LINKS */
-
-.term-links {
+.term-area {
+  position: relative;
+  z-index: 2;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: 1fr 1fr;
   gap: 12px;
-  margin-top: 55px;
 }
 
-.term {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 120px;
+.term-link {
+  min-height: 75px;
   padding: 17px;
-  background: var(--forest);
-  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,.13);
+  border: 1px solid rgba(255,255,255,.48);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
   transition: .25s;
 }
 
-.term:hover {
-  background: var(--ivory);
-  color: var(--forest);
-  transform: translateY(-8px) rotate(-2deg);
+.grade-12 .term-link {
+  background: rgba(255,255,255,.23);
+  border-color: rgba(37,38,58,.3);
 }
 
-.term span {
-  font-family: 'DM Mono', monospace;
-  text-transform: uppercase;
-  font-size: 10px;
-  letter-spacing: 1px;
+.term-link:hover {
+  background: var(--white);
+  color: var(--ink);
+  transform: translate(-4px, -4px);
 }
 
-.term strong {
-  font-family: 'Syne', sans-serif;
-  font-size: 24px;
-}
-
-.term b {
+.term-link span:last-child {
   font-size: 20px;
-  align-self: flex-end;
 }
 
 /* PHILOSOPHY */
 
 .philosophy {
-  background: var(--charcoal);
-  color: var(--ivory);
-  padding: 95px 8%;
-  text-align: center;
-}
-
-.philosophy small {
-  font-family: 'DM Mono', monospace;
-  color: var(--sage);
-  letter-spacing: 3px;
-  font-size: 11px;
+  background: var(--ink);
+  color: var(--white);
+  padding: 110px 8%;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 70px;
+  align-items: center;
 }
 
 .philosophy h2 {
   font-family: 'Syne', sans-serif;
-  font-size: clamp(44px, 8vw, 100px);
+  font-size: clamp(45px, 7vw, 85px);
   line-height: .95;
   letter-spacing: -5px;
-  margin: 25px auto;
-  max-width: 950px;
 }
 
 .philosophy h2 span {
-  color: var(--sage);
+  color: var(--yellow);
 }
 
-.philosophy p {
-  max-width: 550px;
-  margin: auto;
-  line-height: 1.8;
-  color: #d0d2ca;
+.philosophy-copy {
+  font-size: 16px;
+  line-height: 1.9;
+  color: rgba(255,255,255,.7);
+}
+
+.philosophy-copy p + p {
+  margin-top: 20px;
+}
+
+/* FOUNDER */
+
+.founder {
+  padding: 110px 8%;
+  background: var(--blue);
+  color: white;
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 75px;
+  align-items: center;
+}
+
+.founder-image {
+  position: relative;
+  max-width: 390px;
+}
+
+.founder-image::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--yellow);
+  left: 15px;
+  top: 15px;
+  z-index: 0;
+}
+
+.founder-image img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+  background: rgba(255,255,255,.1);
+}
+
+.founder h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(45px, 6vw, 75px);
+  line-height: .95;
+  letter-spacing: -4px;
+  margin-bottom: 28px;
+}
+
+.founder h2 span {
+  color: var(--yellow);
+}
+
+.founder-copy {
+  font-size: 16px;
+  line-height: 1.9;
+  max-width: 540px;
+  color: rgba(255,255,255,.85);
+}
+
+.founder-name {
+  margin-top: 35px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 /* FOOTER */
 
-.footer {
-  padding: 45px 7%;
-  background: var(--sage);
+footer {
+  background: var(--yellow);
+  color: var(--ink);
+  padding: 55px 8% 30px;
+}
+
+.footer-top {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 25px;
-  color: var(--forest);
+  align-items: flex-start;
+  gap: 30px;
+  padding-bottom: 55px;
 }
 
-.footer-logo {
+.footer-brand {
   font-family: 'Syne', sans-serif;
-  font-size: 34px;
+  font-size: clamp(45px, 8vw, 90px);
+  line-height: .8;
   font-weight: 800;
-  letter-spacing: -2px;
+  letter-spacing: -6px;
 }
 
-.footer small {
+.footer-brand span {
+  color: var(--blue);
+}
+
+.footer-contact {
   font-family: 'DM Mono', monospace;
-  font-size: 10px;
+  font-size: 11px;
+  line-height: 2.2;
+  text-align: right;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(37,38,58,.3);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
   text-transform: uppercase;
+}
+
+/* LOADING / ACCESS */
+
+#access-message {
+  position: fixed;
+  inset: 0;
+  background: var(--white);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-align: center;
+  padding: 25px;
+}
+
+#access-message.hidden {
+  display: none;
 }
 
 /* RESPONSIVE */
 
-@media(max-width: 760px) {
-
-  .topbar {
+@media (max-width: 760px) {
+  nav {
     padding: 15px 5%;
-    flex-wrap: wrap;
-    gap: 15px;
+    min-height: 70px;
+  }
+
+  .brand img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-name {
+    font-size: 18px;
+  }
+
+  .nav-label {
+    display: none;
   }
 
   .nav-right {
-    width: 100%;
-    justify-content: space-between;
-    gap: 8px;
+    gap: 10px;
   }
 
-  .nav-right a {
-    font-size: 9px;
-  }
-
-  .logout {
-    padding: 10px 12px;
-    font-size: 9px;
+  .signout {
+    padding: 9px 12px;
+    font-size: 10px;
   }
 
   .hero {
-    padding: 75px 7% 60px;
-    min-height: auto;
+    min-height: 520px;
+    padding: 75px 7%;
   }
 
   .hero h1 {
-    font-size: clamp(57px, 14vw, 95px);
+    font-size: clamp(65px, 17vw, 105px);
     letter-spacing: -5px;
   }
 
-  .hero h1 .outline {
-    margin-left: 4%;
-  }
-
   .hero-bottom {
-    display: block;
-    margin-top: 45px;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .hero-description {
-    margin-bottom: 25px;
+  .hero-mark {
+    margin-top: 5px;
   }
 
   .intro {
@@ -610,80 +626,89 @@ button {
     gap: 30px;
   }
 
-  .founder {
-    padding: 65px 7%;
-    grid-template-columns: 1fr;
-    gap: 45px;
-  }
-
-  .founder-photo img {
-    height: 330px;
+  .intro h2 {
+    letter-spacing: -2px;
   }
 
   .learning {
-    padding: 75px 6%;
+    padding: 10px 4% 70px;
   }
 
   .learning-heading {
-    display: block;
-    margin-bottom: 45px;
-  }
-
-  .learning-heading p {
-    margin-top: 20px;
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 30px 2%;
   }
 
   .grade {
-    padding: 35px 6%;
-  }
-
-  .grade-top {
-    display: block;
+    padding: 45px 7%;
+    grid-template-columns: 1fr;
+    gap: 35px;
   }
 
   .grade-number {
-    font-size: 125px;
-    margin-bottom: 30px;
+    left: 60%;
+    font-size: 170px;
   }
 
-  .grade-info {
-    max-width: 100%;
+  .term-area {
+    gap: 9px;
   }
 
-  .term-links {
-    grid-template-columns: repeat(2, 1fr);
-    margin-top: 35px;
-  }
-
-  .term {
-    min-height: 105px;
+  .term-link {
+    min-height: 65px;
+    padding: 13px;
+    font-size: 9px;
   }
 
   .philosophy {
     padding: 75px 7%;
+    grid-template-columns: 1fr;
+    gap: 30px;
   }
 
-  .footer {
-    display: block;
-    text-align: center;
+  .philosophy h2 {
+    letter-spacing: -3px;
   }
 
-  .footer small {
-    display: block;
-    margin-top: 10px;
+  .founder {
+    padding: 75px 7%;
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .founder-image {
+    max-width: 280px;
+  }
+
+  .founder h2 {
+    letter-spacing: -3px;
+  }
+
+  footer {
+    padding: 50px 7% 25px;
+  }
+
+  .footer-top {
+    flex-direction: column;
+  }
+
+  .footer-contact {
+    text-align: left;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
   }
 }
 
-@media(prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .marquee-track {
-    animation: none;
-  }
-
-  * {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
     transition-duration: .01ms !important;
   }
 }
@@ -692,262 +717,231 @@ button {
 
 <body>
 
-<div id="page-loading">POWERPLAY IS LOADING...</div>
+<div id="access-message">VERIFYING LEARNER ACCESS...</div>
 
-<header class="topbar">
+<div id="website-content" style="display:none;">
 
-  <a href="home.html" class="logo">
-    <img src="assets/powerplay-logo.png" alt="PowerPlay">
-    <span>POWERPLAY</span>
+<div class="topline"></div>
+
+<nav>
+  <a href="home.html" class="brand">
+    <img src="assets/powerplay-logo.png" alt="PowerPlay logo">
+    <div class="brand-name">POWER<span>PLAY</span></div>
   </a>
 
-  <nav class="nav-right">
-    <a href="#home">Home</a>
-    <a href="#programmes">Learning</a>
-    <a href="#about">About</a>
-    <button class="logout" id="logoutButton">Sign Out ↗</button>
-  </nav>
+  <div class="nav-right">
+    <div class="nav-label">ACCOUNTING EDUCATION</div>
+    <button class="signout" id="signout-button">SIGN OUT ↗</button>
+  </div>
+</nav>
 
-</header>
+<section class="hero">
+  <div class="hero-topline">A different way to learn Accounting / 2026</div>
 
-<main>
+  <h1>
+    THINK<br>
+    <span class="outline">BEYOND</span><br>
+    THE NUMBERS.
+  </h1>
 
-<section class="hero" id="home">
-  <div class="hero-content">
+  <div class="hero-bottom">
+    <p class="hero-description">
+      Accounting is more than figures. It's understanding,
+      problem-solving and seeing the bigger picture.
+      Welcome to a different learning experience.
+    </p>
 
-    <div class="kicker">POWERPLAY / ACCOUNTING EDUCATION / EST. 2026</div>
-
-    <h1>
-      THINK
-      <span class="outline">BEYOND</span>
-      NUMBERS.
-    </h1>
-
-    <div class="hero-bottom">
-
-      <p class="hero-description">
-        Accounting is more than numbers on a page.
-        It's logic, decisions, creativity and possibility.
-        Welcome to a different way of learning.
-      </p>
-
-      <a href="#programmes" class="hero-action">
-        ENTER THE LEARNING SPACE <b>↘</b>
-      </a>
-
-    </div>
+    <div class="hero-mark">POWERPLAY / LEARNING LIBRARY</div>
   </div>
 </section>
 
 <div class="marquee">
   <div class="marquee-track">
-    <span>LEARN DIFFERENTLY ✳</span>
-    <span>THINK BIGGER ✳</span>
-    <span>MASTER ACCOUNTING ✳</span>
-    <span>MAKE YOUR MOVE ✳</span>
-    <span>LEARN DIFFERENTLY ✳</span>
-    <span>THINK BIGGER ✳</span>
-    <span>MASTER ACCOUNTING ✳</span>
-    <span>MAKE YOUR MOVE ✳</span>
+    <span>UNDERSTAND THE NUMBERS</span>
+    <span class="dot">✳</span>
+    <span>MASTER THE CONCEPTS</span>
+    <span class="dot">✳</span>
+    <span>THINK BEYOND</span>
+    <span class="dot">✳</span>
+    <span>UNDERSTAND THE NUMBERS</span>
+    <span class="dot">✳</span>
+    <span>MASTER THE CONCEPTS</span>
+    <span class="dot">✳</span>
+    <span>THINK BEYOND</span>
+    <span class="dot">✳</span>
   </div>
 </div>
 
-<section class="intro" id="about">
-
+<section class="intro">
   <div>
-    <div class="intro-label">01 / The idea</div>
-    <h2>NOT JUST ANOTHER CLASSROOM.</h2>
+    <div class="section-tag">01 / The PowerPlay approach</div>
+    <h2>LEARN IT.<br><span>GET IT.</span><br>OWN IT.</h2>
   </div>
 
   <div class="intro-copy">
-    We believe every learner can develop a strong understanding
-    of Accounting when learning is structured, engaging and
-    practical.
-
-    <br><br>
-
-    PowerPlay brings together <strong>clear explanations,
-    focused practice and purposeful learning</strong> to help
-    you move forward with confidence.
-  </div>
-
-</section>
-
-<section class="founder">
-
-  <div class="founder-photo">
-    <img src="assets/founder.jpg" alt="PowerPlay founder">
-  </div>
-
-  <div>
-    <div class="founder-tag">THE PERSON BEHIND POWERPLAY</div>
-
-    <h2>BUILT ON A PASSION FOR ACCOUNTING.</h2>
-
     <p>
-      PowerPlay was created with one goal: to make Accounting
-      easier to understand and more accessible to learners.
-
-      <br><br>
-
-      Every resource is designed to encourage understanding,
-      independent thinking and academic progress.
+      Welcome to <strong>PowerPlay</strong>, an Accounting learning
+      space designed to help learners move beyond memorising
+      procedures and develop a deeper understanding of the subject.
+    </p>
+    <br>
+    <p>
+      Explore learning materials, strengthen your knowledge and
+      approach every Accounting challenge with greater confidence.
+      Your learning journey starts here.
     </p>
   </div>
-
 </section>
 
-<section class="learning" id="programmes">
-
+<section class="learning" id="learning">
   <div class="learning-heading">
     <div>
-      <small>02 / Your learning journey</small>
-      <h2>PICK YOUR<br>PLAYGROUND.</h2>
+      <div class="section-tag">02 / Your learning space</div>
+      <h2>CHOOSE YOUR LEVEL.</h2>
     </div>
-
-    <p>
-      Two grades. Four terms each.
-      One place to build your Accounting confidence.
-    </p>
+    <p>SELECT A GRADE TO BEGIN ↘</p>
   </div>
 
   <div class="grade grade-11">
-    <div class="grade-inner">
+    <div class="grade-number">11</div>
 
-      <div class="grade-top">
+    <div class="grade-info">
+      <div class="grade-kicker">POWERPLAY / FOUNDATION</div>
+      <h3>GRADE<br>ELEVEN.</h3>
+      <p>
+        Build strong Accounting foundations.
+        Understand the concepts and sharpen your skills.
+      </p>
+    </div>
 
-        <div class="grade-number">11</div>
-
-        <div class="grade-info">
-          <small>THE FOUNDATION YEAR</small>
-          <h3>GRADE ELEVEN.</h3>
-          <p>
-            Build your knowledge. Sharpen your skills.
-            Get comfortable with the language of Accounting.
-          </p>
-        </div>
-
-      </div>
-
-      <div class="term-links">
-
-        <a class="term" href="grade11/term1.html">
-          <span>01 / Begin</span>
-          <strong>TERM 01</strong>
-          <b>↗</b>
-        </a>
-
-        <a class="term" href="grade11/term2.html">
-          <span>02 / Develop</span>
-          <strong>TERM 02</strong>
-          <b>↗</b>
-        </a>
-
-        <a class="term" href="grade11/term3.html">
-          <span>03 / Apply</span>
-          <strong>TERM 03</strong>
-          <b>↗</b>
-        </a>
-
-        <a class="term" href="grade11/term4.html">
-          <span>04 / Progress</span>
-          <strong>TERM 04</strong>
-          <b>↗</b>
-        </a>
-
-      </div>
+    <div class="term-area">
+      <a class="term-link" href="grade11/term1.html">
+        <span>TERM 01</span><span>↗</span>
+      </a>
+      <a class="term-link" href="grade11/term2.html">
+        <span>TERM 02</span><span>↗</span>
+      </a>
+      <a class="term-link" href="grade11/term3.html">
+        <span>TERM 03</span><span>↗</span>
+      </a>
+      <a class="term-link" href="grade11/term4.html">
+        <span>TERM 04</span><span>↗</span>
+      </a>
     </div>
   </div>
 
   <div class="grade grade-12">
-    <div class="grade-inner">
+    <div class="grade-number">12</div>
 
-      <div class="grade-top">
+    <div class="grade-info">
+      <div class="grade-kicker">POWERPLAY / EXCELLENCE</div>
+      <h3>GRADE<br>TWELVE.</h3>
+      <p>
+        Take your Accounting knowledge further.
+        Prepare, practise and work towards excellence.
+      </p>
+    </div>
 
-        <div class="grade-number">12</div>
-
-        <div class="grade-info">
-          <small>THE FINAL CHAPTER</small>
-          <h3>GRADE TWELVE.</h3>
-          <p>
-            Go deeper. Think critically. Prepare to take
-            your Accounting knowledge to the next level.
-          </p>
-        </div>
-
-      </div>
-
-      <div class="term-links">
-
-        <a class="term" href="grade12/term1.html">
-          <span>01 / Begin</span>
-          <strong>TERM 01</strong>
-          <b>↗</b>
-        </a>
-
-        <a class="term" href="grade12/term2.html">
-          <span>02 / Develop</span>
-          <strong>TERM 02</strong>
-          <b>↗</b>
-        </a>
-
-        <a class="term" href="grade12/term3.html">
-          <span>03 / Apply</span>
-          <strong>TERM 03</strong>
-          <b>↗</b>
-        </a>
-
-        <a class="term" href="grade12/term4.html">
-          <span>04 / Finish strong</span>
-          <strong>TERM 04</strong>
-          <b>↗</b>
-        </a>
-
-      </div>
+    <div class="term-area">
+      <a class="term-link" href="grade12/term1.html">
+        <span>TERM 01</span><span>↗</span>
+      </a>
+      <a class="term-link" href="grade12/term2.html">
+        <span>TERM 02</span><span>↗</span>
+      </a>
+      <a class="term-link" href="grade12/term3.html">
+        <span>TERM 03</span><span>↗</span>
+      </a>
+      <a class="term-link" href="grade12/term4.html">
+        <span>TERM 04</span><span>↗</span>
+      </a>
     </div>
   </div>
-
 </section>
 
 <section class="philosophy">
+  <div>
+    <div class="section-tag" style="color:var(--yellow);">
+      03 / What we believe
+    </div>
+    <h2>NOT JUST<br>LEARNING.<br><span>UNDERSTANDING.</span></h2>
+  </div>
 
-  <small>03 / THE POWERPLAY MINDSET</small>
-
-  <h2>
-    DON'T JUST<br>
-    MEMORISE IT.<br>
-    <span>UNDERSTAND IT.</span>
-  </h2>
-
-  <p>
-    Real progress happens when you understand why the numbers
-    work, not just where to write them.
-    Learn with purpose. Practise with confidence.
-    Make every lesson count.
-  </p>
-
+  <div class="philosophy-copy">
+    <p>
+      At PowerPlay, we believe that every learner can develop
+      the ability to understand and apply Accounting concepts.
+    </p>
+    <p>
+      The goal is not simply to get through a question.
+      It is to understand why a particular treatment is used,
+      how figures connect and what the numbers communicate.
+    </p>
+    <p>
+      Every topic is another opportunity to think differently
+      and grow academically.
+    </p>
+  </div>
 </section>
 
-</main>
+<section class="founder">
+  <div class="founder-image">
+    <img src="assets/founder.jpg" alt="PowerPlay founder">
+  </div>
 
-<footer class="footer">
+  <div>
+    <div class="section-tag" style="color:var(--yellow);">
+      04 / Behind PowerPlay
+    </div>
 
-  <div class="footer-logo">POWERPLAY.</div>
+    <h2>BUILT ON<br><span>PASSION.</span><br>DRIVEN BY PURPOSE.</h2>
 
-  <small>ACCOUNTING EDUCATION · LEARN DIFFERENTLY · © 2026</small>
+    <div class="founder-copy">
+      <p>
+        PowerPlay was created from a passion for Accounting
+        education and a commitment to making learning more
+        accessible, engaging and meaningful.
+      </p>
+      <br>
+      <p>
+        The vision is simple: create an environment where
+        learners can develop confidence, improve their
+        understanding and realise their academic potential.
+      </p>
+    </div>
 
+    <div class="founder-name">MR. T.A. RABENG / FOUNDER</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">POWER<span>PLAY</span></div>
+
+    <div class="footer-contact">
+      ACCOUNTING EDUCATION<br>
+      POWERPLAY LEARNING LIBRARY<br>
+      LEARN DIFFERENTLY. THINK BEYOND.
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 POWERPLAY</span>
+    <span>ACCOUNTING / GRADES 11 & 12</span>
+    <span>BUILT FOR BETTER UNDERSTANDING.</span>
+  </div>
 </footer>
 
-<script>
-const SUPABASE_URL =
-  "https://rdhovwwtrxtutbwucfqy.supabase.co";
+</div>
 
-const SUPABASE_ANON_KEY =
-  "sb_publishable_K4lnENZ22gqDzOpqQc-8gA_JScDXQ1J";
+<script>
+const SUPABASE_URL = "https://rdhovwwtrxtutbwucfqy.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_K4lnENZ22gqDzOpqQc-8gA_JScDXQ1J";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
-  SUPABASE_ANON_KEY,
+  SUPABASE_KEY,
   {
     auth: {
       storageKey: "powerplay-learner-auth",
@@ -958,12 +952,15 @@ const supabaseClient = window.supabase.createClient(
   }
 );
 
-async function checkLearnerAccess() {
+async function verifyLearnerAccess() {
+  const message = document.getElementById("access-message");
+  const website = document.getElementById("website-content");
+
   try {
-    const { data, error } =
+    const { data: sessionData, error: sessionError } =
       await supabaseClient.auth.getSession();
 
-    if (error || !data.session) {
+    if (sessionError || !sessionData.session) {
       window.location.replace("index.html");
       return;
     }
@@ -977,46 +974,42 @@ async function checkLearnerAccess() {
       return;
     }
 
-    document.getElementById("page-loading").style.display = "none";
+    message.classList.add("hidden");
+    website.style.display = "block";
 
   } catch (error) {
-    console.error("Authentication error:", error);
-    window.location.replace("index.html");
+    console.error("Access verification failed:", error);
+    message.textContent =
+      "Unable to verify access. Please refresh the page.";
   }
 }
 
-document.getElementById("logoutButton").addEventListener(
+document.getElementById("signout-button").addEventListener(
   "click",
   async function () {
-
     const button = this;
-
     button.disabled = true;
     button.textContent = "SIGNING OUT...";
 
-    const { error } = await supabaseClient.auth.signOut();
+    try {
+      const { error } = await supabaseClient.auth.signOut();
 
-    if (error) {
+      if (error) {
+        throw error;
+      }
+
+      window.location.replace("index.html");
+
+    } catch (error) {
       console.error("Sign out failed:", error);
-
       button.disabled = false;
-      button.textContent = "Sign Out ↗";
-
+      button.textContent = "SIGN OUT ↗";
       alert("Unable to sign out. Please try again.");
-      return;
     }
-
-    window.location.replace("index.html");
   }
 );
 
-supabaseClient.auth.onAuthStateChange((event) => {
-  if (event === "SIGNED_OUT") {
-    window.location.replace("index.html");
-  }
-});
-
-checkLearnerAccess();
+verifyLearnerAccess();
 </script>
 
 </body>
