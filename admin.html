@@ -11,397 +11,434 @@
 
 <style>
 :root {
-  --green: #176b45;
-  --deep: #123d2c;
-  --mint: #e8f4ed;
-  --background: #f5f8f6;
-  --white: #ffffff;
-  --text: #263a30;
-  --muted: #78877e;
-  --border: #e3ebe5;
-  --red: #b83e45;
-  --logo-grey: #d0d0d0;
+  --green:#176b45;
+  --deep:#123d2c;
+  --mint:#e8f4ed;
+  --background:#f5f8f6;
+  --white:#fff;
+  --text:#263a30;
+  --muted:#78877e;
+  --border:#e3ebe5;
+  --red:#b83e45;
+  --logo-grey:#d0d0d0;
 }
 
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:var(--background);
+  color:var(--text);
+  font-family:Arial,sans-serif;
 }
 
-body {
-  margin: 0;
-  background: var(--background);
-  color: var(--text);
-  font-family: Arial, sans-serif;
+.hidden{display:none!important}
+
+header{
+  background:var(--logo-grey);
+  padding:4px 6%;
+  min-height:65px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  border-bottom:1px solid #c5c5c5;
 }
 
-.hidden {
-  display: none !important;
+.logo{
+  width:105px;
+  height:55px;
+  object-fit:contain;
+  display:block;
 }
 
-/* TOP HEADER */
-
-header {
-  background: var(--logo-grey);
-  padding: 4px 6%;
-  min-height: 65px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  border-bottom: 1px solid #c5c5c5;
+.header-label{
+  color:var(--green);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:2px;
+  text-transform:uppercase;
 }
 
-.logo {
-  width: 105px;
-  height: 55px;
-  object-fit: contain;
-  display: block;
+main{
+  max-width:1150px;
+  margin:35px auto;
+  padding:0 18px;
 }
 
-.header-label {
-  color: var(--green);
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:25px;
+  margin-bottom:22px;
+  box-shadow:0 5px 20px rgba(20,60,40,.035);
 }
 
-/* MAIN LAYOUT */
+h1,h2,h3,p{margin-top:0}
 
-main {
-  max-width: 1150px;
-  margin: 35px auto;
-  padding: 0 18px;
+h2{font-size:19px;margin-bottom:8px}
+
+.small{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
 }
 
-.card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 17px;
-  padding: 25px;
-  margin-bottom: 22px;
-  box-shadow: 0 5px 20px rgba(20, 60, 40, 0.035);
+#loginSection{
+  max-width:460px;
+  margin:55px auto;
+  background:var(--logo-grey);
+  border:1px solid #c5c5c5;
+  border-radius:17px;
+  padding:30px;
+  box-shadow:0 5px 20px rgba(0,0,0,.04);
 }
 
-h1, h2, h3, p {
-  margin-top: 0;
+.login-card{
+  text-align:center;
+  background:var(--logo-grey);
+  border:none;
+  box-shadow:none;
+  padding:5px;
+  margin:0;
 }
 
-h2 {
-  font-size: 19px;
-  margin-bottom: 8px;
+.login-card .logo{
+  width:210px;
+  height:140px;
+  object-fit:contain;
+  background:var(--logo-grey);
+  border-radius:8px;
+  margin:0 auto 20px;
 }
 
-.small {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
+.login-card h2{
+  font-size:23px;
+  color:var(--deep);
 }
 
-/* LOGIN SCREEN */
+.login-card .small{color:#52645a}
 
-#loginSection {
-  max-width: 460px;
-  margin: 55px auto;
-  background: var(--logo-grey);
-  border: 1px solid #c5c5c5;
-  border-radius: 17px;
-  padding: 30px;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+.welcome{
+  background:linear-gradient(120deg,#123d2c,#1c704b);
+  color:white;
+  padding:35px;
+  border-radius:20px;
+  margin-bottom:24px;
+  position:relative;
+  overflow:hidden;
 }
 
-.login-card {
-  text-align: center;
-  background: var(--logo-grey);
-  border: none;
-  box-shadow: none;
-  padding: 5px;
-  margin: 0;
+.welcome::after{
+  content:"";
+  position:absolute;
+  width:230px;
+  height:230px;
+  border:35px solid rgba(255,255,255,.07);
+  border-radius:50%;
+  right:-75px;
+  top:-90px;
 }
 
-.login-card .logo {
-  width: 210px;
-  height: 140px;
-  object-fit: contain;
-  background: var(--logo-grey);
-  border-radius: 8px;
-  margin: 0 auto 20px;
+.welcome h1{
+  font-size:29px;
+  margin-bottom:10px;
+  position:relative;
+  z-index:1;
 }
 
-.login-card h2 {
-  font-size: 23px;
-  color: var(--deep);
+.welcome p{
+  color:#d9eee2;
+  font-size:14px;
+  margin-bottom:0;
+  position:relative;
+  z-index:1;
 }
 
-.login-card .small {
-  color: #52645a;
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;
+  margin-bottom:22px;
 }
 
-/* WELCOME AREA */
-
-.welcome {
-  background: linear-gradient(120deg, #123d2c, #1c704b);
-  color: white;
-  padding: 35px;
-  border-radius: 20px;
-  margin-bottom: 24px;
-  position: relative;
-  overflow: hidden;
+.stat{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:21px;
 }
 
-.welcome::after {
-  content: "";
-  position: absolute;
-  width: 230px;
-  height: 230px;
-  border: 35px solid rgba(255,255,255,0.07);
-  border-radius: 50%;
-  right: -75px;
-  top: -90px;
+.stat-label{
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:10px;
 }
 
-.welcome h1 {
-  font-size: 29px;
-  margin-bottom: 10px;
-  position: relative;
-  z-index: 1;
+.stat-number{
+  font-size:27px;
+  font-weight:bold;
+  color:var(--green);
 }
 
-.welcome p {
-  color: #d9eee2;
-  font-size: 14px;
-  margin-bottom: 0;
-  position: relative;
-  z-index: 1;
+label{
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:7px;
 }
 
-/* DASHBOARD STATISTICS */
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 15px;
-  margin-bottom: 22px;
+input,select{
+  width:100%;
+  padding:13px;
+  border:1px solid #dce5de;
+  background:#fbfdfb;
+  border-radius:9px;
+  font-size:15px;
+  margin-bottom:17px;
+  outline:none;
 }
 
-.stat {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  padding: 21px;
+input:focus,select:focus{
+  border-color:var(--green);
+  box-shadow:0 0 0 3px rgba(23,107,69,.08);
 }
 
-.stat-label {
-  font-size: 12px;
-  color: var(--muted);
-  margin-bottom: 10px;
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:12px;
 }
 
-.stat-number {
-  font-size: 27px;
-  font-weight: bold;
-  color: var(--green);
+button{
+  border:none;
+  border-radius:9px;
+  padding:13px 19px;
+  background:var(--green);
+  color:white;
+  font-size:14px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
 }
 
-/* FORMS */
-
-label {
-  display: block;
-  font-size: 13px;
-  font-weight: bold;
-  margin-bottom: 7px;
+button:hover{
+  filter:brightness(1.08);
+  transform:translateY(-1px);
 }
 
-input, select {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #dce5de;
-  background: #fbfdfb;
-  border-radius: 9px;
-  font-size: 15px;
-  margin-bottom: 17px;
-  outline: none;
+button:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+  transform:none;
 }
 
-input:focus, select:focus {
-  border-color: var(--green);
-  box-shadow: 0 0 0 3px rgba(23,107,69,0.08);
+.primary-button{width:100%}
+
+.secondary{
+  background:#edf3ef;
+  color:var(--deep);
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 12px;
+.logout{
+  background:white;
+  border:1px solid #d9e5dc;
+  color:var(--deep);
 }
 
-/* BUTTONS */
-
-button {
-  border: none;
-  border-radius: 9px;
-  padding: 13px 19px;
-  background: var(--green);
-  color: white;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.2s;
+.danger{
+  background:#fff0f0;
+  color:var(--red);
+  padding:9px 12px;
+  font-size:12px;
 }
 
-button:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
+#codeResult{
+  background:var(--mint);
+  border:1px solid #c9e3d2;
+  border-radius:12px;
+  padding:20px;
+  margin-top:18px;
 }
 
-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-  transform: none;
+.code{
+  font-size:23px;
+  font-weight:bold;
+  letter-spacing:2px;
+  color:var(--green);
+  overflow-wrap:anywhere;
+  margin:15px 0;
 }
 
-.primary-button {
-  width: 100%;
+.table-wrap{overflow-x:auto}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:650px;
 }
 
-.secondary {
-  background: #edf3ef;
-  color: var(--deep);
+th,td{
+  padding:14px 11px;
+  text-align:left;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
 }
 
-.logout {
-  background: white;
-  border: 1px solid #d9e5dc;
-  color: var(--deep);
+th{
+  color:var(--muted);
+  background:#f8faf8;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.5px;
 }
 
-.danger {
-  background: #fff0f0;
-  color: var(--red);
-  padding: 9px 12px;
-  font-size: 12px;
+.status-active{
+  color:var(--green);
+  font-weight:bold;
 }
 
-/* ACCESS CODE */
-
-#codeResult {
-  background: var(--mint);
-  border: 1px solid #c9e3d2;
-  border-radius: 12px;
-  padding: 20px;
-  margin-top: 18px;
+.status-inactive{
+  color:var(--red);
+  font-weight:bold;
 }
 
-.code {
-  font-size: 23px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  color: var(--green);
-  overflow-wrap: anywhere;
-  margin: 15px 0;
+#message{
+  background:#eaf4ed;
+  border:1px solid #d1e6d7;
+  color:var(--deep);
+  border-radius:10px;
+  padding:14px;
+  margin-bottom:20px;
+  font-size:13px;
+  overflow-wrap:anywhere;
 }
 
-/* LEARNER TABLE */
-
-.table-wrap {
-  overflow-x: auto;
+.document-panel{
+  background:#f8faf8;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:18px;
+  margin-top:17px;
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 650px;
+.document-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:15px;
+  margin-top:12px;
 }
 
-th, td {
-  padding: 14px 11px;
-  text-align: left;
-  border-bottom: 1px solid var(--border);
-  font-size: 13px;
+.document-info{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
 }
 
-th {
-  color: var(--muted);
-  background: #f8faf8;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: .5px;
+.document-icon{
+  width:42px;
+  height:42px;
+  background:var(--mint);
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:20px;
 }
 
-.status-active {
-  color: var(--green);
-  font-weight: bold;
+.document-name{
+  font-size:13px;
+  font-weight:bold;
+  overflow-wrap:anywhere;
 }
 
-.status-inactive {
-  color: var(--red);
-  font-weight: bold;
+.document-date{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:5px;
 }
 
-/* NOTIFICATIONS */
-
-#message {
-  background: #eaf4ed;
-  border: 1px solid #d1e6d7;
-  color: var(--deep);
-  border-radius: 10px;
-  padding: 14px;
-  margin-bottom: 20px;
-  font-size: 13px;
-  overflow-wrap: anywhere;
+.document-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
 }
 
-/* FOOTER */
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: var(--muted);
-  font-size: 12px;
+.document-actions button{
+  padding:9px 12px;
+  font-size:12px;
 }
 
-/* MOBILE */
+.document-actions .view-button{
+  background:#edf3ef;
+  color:var(--deep);
+}
 
-@media(max-width: 600px) {
+.document-actions .delete-button{
+  background:#fff0f0;
+  color:var(--red);
+}
 
-  header {
-    min-height: 58px;
-    padding: 4px 15px;
+.upload-info{
+  background:var(--mint);
+  border:1px solid #c9e3d2;
+  padding:14px;
+  border-radius:10px;
+  font-size:12px;
+  color:var(--deep);
+  line-height:1.6;
+  margin-bottom:17px;
+}
+
+footer{
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+@media(max-width:600px){
+  header{
+    min-height:58px;
+    padding:4px 15px;
   }
 
-  header .logo {
-    width: 85px;
-    height: 48px;
+  header .logo{
+    width:85px;
+    height:48px;
   }
 
-  .header-label {
-    font-size: 9px;
-    letter-spacing: 1px;
+  .header-label{
+    font-size:9px;
+    letter-spacing:1px;
   }
 
-  main {
-    margin-top: 20px;
+  main{margin-top:20px}
+
+  #loginSection{
+    margin:30px auto;
+    padding:20px;
   }
 
-  #loginSection {
-    margin: 30px auto;
-    padding: 20px;
+  .login-card .logo{
+    width:190px;
+    height:125px;
   }
 
-  .login-card .logo {
-    width: 190px;
-    height: 125px;
-  }
+  .welcome{padding:27px 22px}
+  .welcome h1{font-size:24px}
+  .card{padding:19px}
 
-  .welcome {
-    padding: 27px 22px;
-  }
-
-  .welcome h1 {
-    font-size: 24px;
-  }
-
-  .card {
-    padding: 19px;
+  .document-item{
+    align-items:flex-start;
   }
 }
 </style>
@@ -415,10 +452,7 @@ footer {
     alt="PowerPlay Education"
     class="logo"
   >
-
-  <div class="header-label">
-    Administration Portal
-  </div>
+  <div class="header-label">Administration Portal</div>
 </header>
 
 <main>
@@ -462,11 +496,7 @@ footer {
         placeholder="Your password"
       >
 
-      <button
-        id="loginButton"
-        class="primary-button"
-        type="submit"
-      >
+      <button id="loginButton" class="primary-button" type="submit">
         Sign In
       </button>
 
@@ -482,7 +512,6 @@ footer {
 
   <div class="welcome">
     <h1>Welcome, Mr Tshiamo Sole.</h1>
-
     <p>
       Your PowerPlay administration space.
       Manage learners, access codes and platform access from here.
@@ -545,22 +574,14 @@ footer {
 
         <div>
           <label>Learner Full Name</label>
-          <input
-            id="learnerName"
-            required
-            maxlength="150"
-            placeholder="Enter learner name"
-          >
+          <input id="learnerName" required maxlength="150"
+            placeholder="Enter learner name">
         </div>
 
         <div>
           <label>Learner ID</label>
-          <input
-            id="learnerId"
-            required
-            maxlength="100"
-            placeholder="Enter learner ID"
-          >
+          <input id="learnerId" required maxlength="100"
+            placeholder="Enter learner ID">
         </div>
 
         <div>
@@ -578,11 +599,7 @@ footer {
 
       </div>
 
-      <button
-        id="createButton"
-        class="primary-button"
-        type="submit"
-      >
+      <button id="createButton" class="primary-button" type="submit">
         Generate Learner Access Code
       </button>
 
@@ -651,6 +668,73 @@ footer {
 
   </div>
 
+  <!-- INDIVIDUAL LEARNER SPACES -->
+
+  <div class="card" id="learnerSpaceSection">
+
+    <h2>Individual Learner Spaces</h2>
+
+    <p class="small">
+      Upload and manage personal academic checklists for individual learners.
+      Each document will only be accessible to its assigned learner and authorised administrators.
+    </p>
+
+    <div class="upload-info">
+      <strong>Private document storage</strong><br>
+      Upload PDF, DOC or DOCX files. Maximum file size: 15 MB.
+      Documents are stored in the private PowerPlay learner-space bucket.
+    </div>
+
+    <label>Select Learner</label>
+
+    <select id="documentLearner">
+      <option value="">Select a registered learner</option>
+    </select>
+
+    <div id="documentUploadArea" class="hidden">
+
+      <div class="document-panel">
+
+        <h3>Upload Learner Checklist</h3>
+
+        <p class="small" id="selectedLearnerLabel"></p>
+
+        <label>Select Checklist Document</label>
+
+        <input
+          type="file"
+          id="checklistFile"
+          accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        >
+
+        <button
+          id="uploadDocumentButton"
+          class="primary-button"
+          type="button"
+        >
+          Upload Checklist
+        </button>
+
+      </div>
+
+      <div class="document-panel">
+
+        <h3>Uploaded Documents</h3>
+
+        <p class="small">
+          Documents currently assigned to this learner.
+        </p>
+
+        <div id="documentList">
+          <p class="small">Select a learner to view documents.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
 </section>
 
 <div id="message" class="hidden" role="status"></div>
@@ -679,6 +763,10 @@ const db = window.supabase.createClient(
 );
 
 const $ = id => document.getElementById(id);
+
+const STORAGE_BUCKET = "learner-space";
+
+let learnerCache = [];
 
 
 /* NOTIFICATIONS */
@@ -718,14 +806,14 @@ function escapeHTML(value) {
 
 async function checkSession() {
 
-  const { data, error } = await db.auth.getSession();
+  const {data,error} = await db.auth.getSession();
 
-  if (error) {
+  if(error) {
     showMessage(error.message);
     return;
   }
 
-  if (data.session) {
+  if(data.session) {
     showDashboard(true);
     await loadLearners();
   } else {
@@ -737,26 +825,26 @@ async function checkSession() {
 
 /* AUTHENTICATION */
 
-db.auth.onAuthStateChange((_event, session) => {
+db.auth.onAuthStateChange((_event,session) => {
   showDashboard(!!session);
 });
 
 
-$("loginForm").addEventListener("submit", async event => {
+$("loginForm").addEventListener("submit",async event => {
 
   event.preventDefault();
   hideMessage();
 
   $("loginButton").disabled = true;
 
-  const { error } = await db.auth.signInWithPassword({
-    email: $("email").value.trim(),
-    password: $("password").value
+  const {error} = await db.auth.signInWithPassword({
+    email:$("email").value.trim(),
+    password:$("password").value
   });
 
   $("loginButton").disabled = false;
 
-  if (error) {
+  if(error) {
     showMessage("Sign-in failed: " + error.message);
     return;
   }
@@ -771,11 +859,11 @@ $("loginForm").addEventListener("submit", async event => {
 
 /* SIGN OUT */
 
-$("logoutButton").addEventListener("click", async () => {
+$("logoutButton").addEventListener("click",async () => {
 
-  const { error } = await db.auth.signOut();
+  const {error} = await db.auth.signOut();
 
-  if (error) {
+  if(error) {
     showMessage("Sign-out failed: " + error.message);
     return;
   }
@@ -788,25 +876,25 @@ $("logoutButton").addEventListener("click", async () => {
 
 /* LEARNER MANAGEMENT FUNCTION */
 
-async function callManager(action, details = {}) {
+async function callManager(action,details = {}) {
 
-  const { data, error } = await db.functions.invoke(
+  const {data,error} = await db.functions.invoke(
     "manage-learner-access",
     {
-      body: {
+      body:{
         action,
         ...details
       }
     }
   );
 
-  if (error) {
+  if(error) {
     throw new Error(
       error.message || "Unable to contact the server."
     );
   }
 
-  if (!data || data.error) {
+  if(!data || data.error) {
     throw new Error(
       data?.error || "The request could not be completed."
     );
@@ -819,7 +907,7 @@ async function callManager(action, details = {}) {
 
 /* REGISTER LEARNER */
 
-$("learnerForm").addEventListener("submit", async event => {
+$("learnerForm").addEventListener("submit",async event => {
 
   event.preventDefault();
   hideMessage();
@@ -832,25 +920,22 @@ $("learnerForm").addEventListener("submit", async event => {
     const expiryValue = $("expiry").value;
 
     const expiry = expiryValue
-      ? new Date(
-          expiryValue + "T23:59:59"
-        ).toISOString()
+      ? new Date(expiryValue + "T23:59:59").toISOString()
       : null;
 
-    const result = await callManager("create", {
+    const result = await callManager("create",{
 
-      learner_name: $("learnerName").value.trim(),
+      learner_name:$("learnerName").value.trim(),
 
-      learner_id: $("learnerId").value.trim(),
+      learner_id:$("learnerId").value.trim(),
 
-      grade: $("grade").value,
+      grade:$("grade").value,
 
-      expires_at: expiry
+      expires_at:expiry
 
     });
 
-    $("generatedCode").textContent =
-      result.access_code;
+    $("generatedCode").textContent = result.access_code;
 
     $("codeResult").classList.remove("hidden");
 
@@ -860,7 +945,7 @@ $("learnerForm").addEventListener("submit", async event => {
 
     await loadLearners();
 
-  } catch (error) {
+  } catch(error) {
 
     showMessage(error.message);
 
@@ -875,7 +960,7 @@ $("learnerForm").addEventListener("submit", async event => {
 
 /* COPY ACCESS CODE */
 
-$("copyButton").addEventListener("click", async () => {
+$("copyButton").addEventListener("click",async () => {
 
   try {
 
@@ -909,7 +994,11 @@ async function loadLearners() {
 
     const learners = result.learners || [];
 
-    if (learners.length === 0) {
+    learnerCache = learners;
+
+    populateDocumentLearners(learners);
+
+    if(learners.length === 0) {
 
       $("learnerRows").innerHTML =
         '<tr><td colspan="6">No learners registered yet.</td></tr>';
@@ -951,13 +1040,46 @@ async function loadLearners() {
 
     }).join("");
 
-  } catch (error) {
+  } catch(error) {
 
     $("learnerRows").innerHTML =
       '<tr><td colspan="6">Could not load learner records.</td></tr>';
 
     showMessage(error.message);
 
+  }
+
+}
+
+
+/* POPULATE LEARNER DOCUMENT SELECTOR */
+
+function populateDocumentLearners(learners) {
+
+  const select = $("documentLearner");
+
+  const previous = select.value;
+
+  select.innerHTML =
+    '<option value="">Select a registered learner</option>';
+
+  learners.forEach(learner => {
+
+    const option = document.createElement("option");
+
+    option.value = learner.learner_id;
+
+    option.textContent =
+      learner.learner_name + " — " +
+      learner.learner_id + " (" +
+      learner.grade + ")";
+
+    select.appendChild(option);
+
+  });
+
+  if(learners.some(l => l.learner_id === previous)) {
+    select.value = previous;
   }
 
 }
@@ -973,44 +1095,40 @@ function updateStatistics(learners) {
     learner => learner.is_active
   ).length;
 
-  const inactive = total - active;
-
   $("totalLearners").textContent = total;
   $("activeLearners").textContent = active;
-  $("inactiveLearners").textContent = inactive;
+  $("inactiveLearners").textContent = total - active;
 
 }
 
 
 /* DEACTIVATE LEARNER */
 
-$("learnerRows").addEventListener("click", async event => {
+$("learnerRows").addEventListener("click",async event => {
 
   const button = event.target.closest("[data-deactivate]");
 
-  if (!button) return;
+  if(!button) return;
 
   const learnerId = button.dataset.deactivate;
 
-  if (!confirm(
+  if(!confirm(
     "Deactivate access for learner " + learnerId + "?"
-  )) {
-    return;
-  }
+  )) return;
 
   button.disabled = true;
 
   try {
 
-    await callManager("deactivate", {
-      learner_id: learnerId
+    await callManager("deactivate",{
+      learner_id:learnerId
     });
 
     showMessage("Learner access successfully deactivated.");
 
     await loadLearners();
 
-  } catch (error) {
+  } catch(error) {
 
     showMessage(error.message);
 
@@ -1021,9 +1139,367 @@ $("learnerRows").addEventListener("click", async event => {
 });
 
 
+/* SELECT LEARNER DOCUMENT SPACE */
+
+$("documentLearner").addEventListener("change",async () => {
+
+  const learnerId = $("documentLearner").value;
+
+  if(!learnerId) {
+
+    $("documentUploadArea").classList.add("hidden");
+
+    return;
+
+  }
+
+  const learner = learnerCache.find(
+    l => l.learner_id === learnerId
+  );
+
+  if(!learner) return;
+
+  $("documentUploadArea").classList.remove("hidden");
+
+  $("selectedLearnerLabel").textContent =
+    learner.learner_name + " · " +
+    learner.grade + " · ID: " +
+    learner.learner_id;
+
+  $("checklistFile").value = "";
+
+  await loadLearnerDocuments(learnerId);
+
+});
+
+
+/* LOAD INDIVIDUAL LEARNER DOCUMENTS */
+
+async function loadLearnerDocuments(learnerId) {
+
+  const list = $("documentList");
+
+  list.innerHTML =
+    '<p class="small">Loading documents...</p>';
+
+  try {
+
+    const {data,error} = await db
+      .from("learner_space_documents")
+      .select("*")
+      .eq("learner_id",learnerId)
+      .order("uploaded_at",{ascending:false});
+
+    if(error) throw error;
+
+    if(!data || data.length === 0) {
+
+      list.innerHTML = `
+        <p class="small">
+          No checklist has been uploaded for this learner yet.
+        </p>
+      `;
+
+      return;
+
+    }
+
+    list.innerHTML = data.map(doc => {
+
+      const date = new Date(doc.uploaded_at)
+        .toLocaleDateString();
+
+      return `
+        <div class="document-item">
+
+          <div class="document-info">
+
+            <div class="document-icon">📄</div>
+
+            <div>
+              <div class="document-name">
+                ${escapeHTML(doc.file_name)}
+              </div>
+
+              <div class="document-date">
+                Uploaded: ${escapeHTML(date)}
+              </div>
+            </div>
+
+          </div>
+
+          <div class="document-actions">
+
+            <button
+              class="view-button"
+              data-view-document="${escapeHTML(doc.id)}"
+              data-path="${escapeHTML(doc.storage_path)}"
+            >
+              View
+            </button>
+
+            <button
+              class="delete-button"
+              data-delete-document="${escapeHTML(doc.id)}"
+              data-path="${escapeHTML(doc.storage_path)}"
+            >
+              Delete
+            </button>
+
+          </div>
+
+        </div>
+      `;
+
+    }).join("");
+
+  } catch(error) {
+
+    list.innerHTML =
+      '<p class="small">Could not load documents.</p>';
+
+    showMessage("Document loading failed: " + error.message);
+
+  }
+
+}
+
+
+/* VALIDATE DOCUMENT */
+
+function validateDocument(file) {
+
+  if(!file) {
+    throw new Error("Please select a document first.");
+  }
+
+  const allowedTypes = [
+    "application/pdf",
+    "application/msword",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  ];
+
+  const extension = file.name.split(".").pop().toLowerCase();
+
+  if(!["pdf","doc","docx"].includes(extension)) {
+    throw new Error("Only PDF, DOC and DOCX files are allowed.");
+  }
+
+  if(file.size > 15 * 1024 * 1024) {
+    throw new Error("The document exceeds the 15 MB limit.");
+  }
+
+  if(file.size === 0) {
+    throw new Error("The selected document is empty.");
+  }
+
+}
+
+
+/* UPLOAD LEARNER DOCUMENT */
+
+$("uploadDocumentButton").addEventListener("click",async () => {
+
+  hideMessage();
+
+  const learnerId = $("documentLearner").value;
+  const file = $("checklistFile").files[0];
+
+  if(!learnerId) {
+    showMessage("Please select a learner.");
+    return;
+  }
+
+  try {
+
+    validateDocument(file);
+
+    const learner = learnerCache.find(
+      l => l.learner_id === learnerId
+    );
+
+    if(!learner) {
+      throw new Error("The selected learner could not be found.");
+    }
+
+    $("uploadDocumentButton").disabled = true;
+
+    showMessage("Uploading checklist...");
+
+    const safeName = file.name
+      .normalize("NFKD")
+      .replace(/[^a-zA-Z0-9._-]/g,"_")
+      .slice(-120);
+
+    const storagePath =
+      learnerId + "/" +
+      crypto.randomUUID() + "-" +
+      safeName;
+
+    /* UPLOAD TO PRIVATE STORAGE */
+
+    const {error:uploadError} = await db.storage
+      .from(STORAGE_BUCKET)
+      .upload(storagePath,file,{
+        contentType:file.type || "application/octet-stream",
+        upsert:false
+      });
+
+    if(uploadError) throw uploadError;
+
+    /* SAVE DOCUMENT INFORMATION */
+
+    const {error:recordError} = await db
+      .from("learner_space_documents")
+      .insert({
+        learner_id:learnerId,
+        file_name:file.name,
+        storage_path:storagePath,
+        content_type:file.type,
+        file_size:file.size
+      });
+
+    if(recordError) {
+
+      await db.storage
+        .from(STORAGE_BUCKET)
+        .remove([storagePath]);
+
+      throw recordError;
+
+    }
+
+    $("checklistFile").value = "";
+
+    showMessage(
+      "Checklist successfully uploaded for " +
+      learner.learner_name + "."
+    );
+
+    await loadLearnerDocuments(learnerId);
+
+  } catch(error) {
+
+    showMessage("Upload failed: " + error.message);
+
+  } finally {
+
+    $("uploadDocumentButton").disabled = false;
+
+  }
+
+});
+
+
+/* VIEW DOCUMENT */
+
+$("documentList").addEventListener("click",async event => {
+
+  const button = event.target.closest("[data-view-document]");
+
+  if(!button) return;
+
+  const path = button.dataset.path;
+
+  button.disabled = true;
+
+  try {
+
+    const {data,error} = await db.storage
+      .from(STORAGE_BUCKET)
+      .createSignedUrl(path,300);
+
+    if(error) throw error;
+
+    if(!data?.signedUrl) {
+      throw new Error("Unable to generate document link.");
+    }
+
+    window.open(
+      data.signedUrl,
+      "_blank",
+      "noopener,noreferrer"
+    );
+
+  } catch(error) {
+
+    showMessage("Unable to open document: " + error.message);
+
+  } finally {
+
+    button.disabled = false;
+
+  }
+
+});
+
+
+/* DELETE DOCUMENT */
+
+$("documentList").addEventListener("click",async event => {
+
+  const button = event.target.closest("[data-delete-document]");
+
+  if(!button) return;
+
+  const documentId = button.dataset.deleteDocument;
+  const path = button.dataset.path;
+  const learnerId = $("documentLearner").value;
+
+  if(!confirm(
+    "Are you sure you want to permanently delete this checklist?"
+  )) return;
+
+  button.disabled = true;
+
+  try {
+
+    /* DELETE STORAGE OBJECT FIRST */
+
+    const {error:storageError} = await db.storage
+      .from(STORAGE_BUCKET)
+      .remove([path]);
+
+    if(storageError) throw storageError;
+
+    /* DELETE DOCUMENT RECORD */
+
+    const {error:recordError} = await db
+      .from("learner_space_documents")
+      .delete()
+      .eq("id",documentId);
+
+    if(recordError) {
+
+      showMessage(
+        "The file was deleted, but its database record could not be removed. " +
+        recordError.message
+      );
+
+      await loadLearnerDocuments(learnerId);
+
+      return;
+
+    }
+
+    showMessage("Checklist successfully deleted.");
+
+    await loadLearnerDocuments(learnerId);
+
+  } catch(error) {
+
+    showMessage("Delete failed: " + error.message);
+
+    button.disabled = false;
+
+  }
+
+});
+
+
 /* REFRESH RECORDS */
 
-$("refreshButton").addEventListener("click", loadLearners);
+$("refreshButton").addEventListener("click",loadLearners);
 
 
 /* START APPLICATION */
