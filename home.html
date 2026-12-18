@@ -1,678 +1,467 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#d9ff38">
-
-<title>PowerPlay — Accounting Without Limits</title>
+<title>PowerPlay — Learner Space</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap');
 
 :root {
-  --lime: #d9ff38;
-  --orange: #ff6338;
-  --purple: #9c79ff;
-  --ink: #171914;
-  --paper: #f5f3e9;
-  --white: #ffffff;
-  --line: rgba(23,25,20,.18);
+  --lime:#d9ff38;
+  --orange:#ff6338;
+  --purple:#9c79ff;
+  --ink:#171914;
+  --paper:#f5f3e9;
+  --white:#fff;
+  --line:rgba(23,25,20,.15);
+  --green:#176b45;
 }
 
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
 body {
-  font-family: 'Space Grotesk', sans-serif;
-  background: var(--paper);
-  color: var(--ink);
-  overflow-x: hidden;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
+  font-family:'Space Grotesk',sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  min-height:100vh;
 }
 
 button {
-  font: inherit;
+  font:inherit;
+  cursor:pointer;
 }
-
-/* LOADING */
 
 #page-loading {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: var(--lime);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Syne', sans-serif;
-  font-size: 24px;
-  font-weight: 800;
-}
-
-/* NAVIGATION */
-
-.topbar {
-  position: relative;
-  z-index: 50;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 19px 5%;
-  border-bottom: 1px solid var(--line);
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  letter-spacing: -1px;
-  font-size: 21px;
-}
-
-.logo img {
-  width: 43px;
-  height: 43px;
-  object-fit: contain;
-}
-
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 27px;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:var(--lime);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Syne',sans-serif;
+  font-size:22px;
+  font-weight:800;
 }
-
-.nav-right a {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.nav-right a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-}
-
-.logout {
-  background: var(--ink);
-  color: white;
-  border: 0;
-  padding: 12px 19px;
-  cursor: pointer;
-  font-size: 11px;
-  font-family: 'DM Mono', monospace;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  transform: rotate(-2deg);
-  transition: .2s;
-}
-
-.logout:hover {
-  background: var(--orange);
-  color: var(--ink);
-  transform: rotate(2deg) scale(1.04);
-}
-
-/* HERO */
-
-.hero {
-  position: relative;
-  min-height: 650px;
-  padding: 85px 7% 75px;
-  overflow: hidden;
-  background: var(--lime);
-}
-
-.hero::after {
-  content: "PP";
-  position: absolute;
-  right: -25px;
-  bottom: -115px;
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(220px, 34vw, 490px);
-  font-weight: 800;
-  letter-spacing: -40px;
-  line-height: 1;
-  opacity: .055;
-  pointer-events: none;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  max-width: 1200px;
-  margin: auto;
-}
 
-.kicker {
-  font-family: 'DM Mono', monospace;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  margin-bottom: 25px;
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 5%;
+  background:var(--lime);
+  border-bottom:1px solid var(--line);
+  gap:15px;
 }
 
-.hero h1 {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(64px, 10vw, 135px);
-  font-weight: 800;
-  line-height: .83;
-  letter-spacing: -8px;
-  max-width: 900px;
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:'Syne',sans-serif;
+  font-size:21px;
+  font-weight:800;
 }
 
-.hero h1 span {
-  display: block;
+.brand img {
+  width:42px;
+  height:42px;
+  object-fit:contain;
 }
 
-.hero h1 .outline {
-  color: transparent;
-  -webkit-text-stroke: 2px var(--ink);
-  margin-left: 10%;
+.header-right {
+  display:flex;
+  align-items:center;
+  gap:10px;
 }
 
-.hero-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 35px;
-  margin-top: 65px;
+.header-right button {
+  border:0;
+  background:var(--ink);
+  color:white;
+  padding:11px 15px;
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  text-transform:uppercase;
 }
 
-.hero-description {
-  max-width: 390px;
-  font-size: 16px;
-  line-height: 1.7;
+.header-right button:hover {
+  background:var(--orange);
+  color:var(--ink);
 }
 
-.hero-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 18px;
-  background: var(--ink);
-  color: white;
-  padding: 17px 23px;
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  transition: .2s;
+#learner-name {
+  font-size:12px;
+  font-weight:700;
 }
 
-.hero-action:hover {
-  background: var(--orange);
-  color: var(--ink);
-  transform: translateY(-4px);
+main {
+  max-width:1250px;
+  margin:auto;
+  padding:45px 6% 80px;
 }
 
-.hero-action b {
-  font-size: 20px;
+.eyebrow {
+  font-family:'DM Mono',monospace;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:10px;
+  color:#777;
 }
 
-/* MOVING STRIP */
-
-.marquee {
-  background: var(--ink);
-  color: var(--lime);
-  overflow: hidden;
-  padding: 15px 0;
-  white-space: nowrap;
-}
-
-.marquee-track {
-  display: inline-block;
-  animation: move 28s linear infinite;
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 17px;
-  letter-spacing: 2px;
+.page-heading {
+  margin-bottom:35px;
 }
 
-.marquee-track span {
-  margin: 0 30px;
+.page-heading h1 {
+  font-family:'Syne',sans-serif;
+  font-size:clamp(38px,7vw,76px);
+  line-height:.95;
+  letter-spacing:-3px;
+  margin:12px 0;
 }
 
-@keyframes move {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+.page-heading p {
+  font-size:14px;
+  line-height:1.7;
+  max-width:550px;
+  color:#555;
 }
 
-/* INTRO */
-
-.intro {
-  padding: 105px 8%;
-  display: grid;
-  grid-template-columns: .8fr 1.2fr;
-  gap: 60px;
-  align-items: center;
+.navigation {
+  display:flex;
+  gap:10px;
+  margin-bottom:35px;
+  flex-wrap:wrap;
 }
 
-.intro-label {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--orange);
+.navigation button {
+  border:1px solid var(--ink);
+  padding:12px 18px;
+  background:transparent;
+  color:var(--ink);
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  text-transform:uppercase;
 }
 
-.intro h2 {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(38px, 5vw, 67px);
-  line-height: .98;
-  letter-spacing: -3px;
-  margin-top: 17px;
+.navigation button.active {
+  background:var(--ink);
+  color:var(--lime);
 }
 
-.intro-copy {
-  font-size: 18px;
-  line-height: 1.8;
-  max-width: 620px;
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:15px;
+  margin-bottom:22px;
 }
 
-.intro-copy strong {
-  background: var(--lime);
-  padding: 1px 5px;
+.section-heading h2 {
+  font-family:'Syne',sans-serif;
+  font-size:clamp(27px,4vw,43px);
+  letter-spacing:-1.5px;
 }
-
-/* FOUNDER */
 
-.founder {
-  background: var(--orange);
-  padding: 70px 8%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 60px;
+.section-heading p {
+  color:#777;
+  font-size:12px;
 }
 
-.founder-photo {
-  position: relative;
-  max-width: 420px;
-  margin: auto;
+.topic-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
 }
 
-.founder-photo img {
-  display: block;
-  width: 100%;
-  height: 420px;
-  object-fit: cover;
-  filter: grayscale(100%);
-  border: 2px solid var(--ink);
-  box-shadow: 15px 15px 0 var(--lime);
+.topic-card {
+  min-height:170px;
+  padding:22px;
+  border:1px solid var(--ink);
+  background:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  text-align:left;
+  transition:.2s;
+  position:relative;
+  overflow:hidden;
 }
 
-.founder-tag {
-  display: inline-block;
-  background: var(--ink);
-  color: var(--lime);
-  padding: 9px 14px;
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  text-transform: uppercase;
-  margin-bottom: 20px;
+.topic-card:nth-child(4n+1) {
+  background:var(--lime);
 }
 
-.founder h2 {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(42px, 6vw, 75px);
-  line-height: .95;
-  letter-spacing: -4px;
-  margin-bottom: 22px;
+.topic-card:nth-child(4n+2) {
+  background:var(--purple);
 }
 
-.founder p {
-  max-width: 460px;
-  line-height: 1.8;
-  font-size: 16px;
+.topic-card:nth-child(4n+3) {
+  background:var(--orange);
 }
 
-/* PROGRAMMES */
-
-.learning {
-  padding: 100px 7%;
-  background: var(--paper);
+.topic-card:hover {
+  transform:translateY(-6px) rotate(-1deg);
+  box-shadow:7px 7px 0 var(--ink);
 }
 
-.learning-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 30px;
-  margin-bottom: 65px;
+.topic-number {
+  font-family:'DM Mono',monospace;
+  font-size:11px;
 }
 
-.learning-heading small {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--orange);
+.topic-card strong {
+  font-family:'Syne',sans-serif;
+  font-size:20px;
+  line-height:1.15;
+  max-width:260px;
 }
 
-.learning-heading h2 {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(45px, 7vw, 85px);
-  line-height: .9;
-  letter-spacing: -5px;
-  margin-top: 15px;
+.topic-arrow {
+  align-self:flex-end;
+  font-size:24px;
 }
 
-.learning-heading p {
-  max-width: 260px;
-  font-size: 14px;
-  line-height: 1.7;
+#topic-view {
+  display:none;
 }
 
-/* GRADE SECTIONS */
-
-.grade {
-  position: relative;
-  padding: 48px 5%;
-  margin-bottom: 35px;
-  overflow: hidden;
+.back-button {
+  border:0;
+  background:transparent;
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  text-transform:uppercase;
+  padding:10px 0;
+  margin-bottom:22px;
 }
 
-.grade-11 {
-  background: var(--purple);
-  transform: rotate(-.6deg);
+.back-button:hover {
+  text-decoration:underline;
 }
 
-.grade-12 {
-  background: var(--lime);
-  transform: rotate(.5deg);
+.topic-title {
+  font-family:'Syne',sans-serif;
+  font-size:clamp(32px,6vw,58px);
+  letter-spacing:-2px;
+  line-height:1;
+  margin:10px 0 25px;
 }
 
-.grade-inner {
-  transform: rotate(0deg);
+.resource-tabs {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  border-bottom:1px solid var(--line);
+  padding-bottom:15px;
+  margin-bottom:25px;
 }
 
-.grade-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 25px;
+.resource-tabs button {
+  border:1px solid var(--ink);
+  padding:12px 18px;
+  background:transparent;
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  text-transform:uppercase;
 }
 
-.grade-number {
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: clamp(90px, 16vw, 190px);
-  line-height: .8;
-  letter-spacing: -13px;
+.resource-tabs button.active {
+  background:var(--ink);
+  color:var(--lime);
 }
 
-.grade-info {
-  max-width: 300px;
-  padding-top: 12px;
+.resource-list {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
 }
 
-.grade-info small {
-  font-family: 'DM Mono', monospace;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-size: 10px;
+.resource-card {
+  background:white;
+  border:1px solid var(--line);
+  padding:22px;
+  min-width:0;
 }
 
-.grade-info h3 {
-  font-family: 'Syne', sans-serif;
-  font-size: 30px;
-  margin: 9px 0;
+.resource-card h3 {
+  font-family:'Syne',sans-serif;
+  font-size:21px;
+  margin:10px 0;
+  overflow-wrap:anywhere;
 }
 
-.grade-info p {
-  font-size: 14px;
-  line-height: 1.6;
+.resource-card p {
+  font-size:13px;
+  line-height:1.6;
+  color:#666;
+  margin-bottom:15px;
+  overflow-wrap:anywhere;
 }
-
-/* TERM LINKS */
 
-.term-links {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-top: 55px;
+.resource-type {
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  text-transform:uppercase;
+  color:var(--green);
+  letter-spacing:1px;
 }
 
-.term {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 120px;
-  padding: 17px;
-  background: var(--ink);
-  color: white;
-  transition: .25s;
+.resource-action {
+  display:inline-block;
+  border:0;
+  background:var(--ink);
+  color:white;
+  padding:12px 16px;
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  text-transform:uppercase;
+  text-decoration:none;
 }
 
-.term:hover {
-  background: white;
-  color: var(--ink);
-  transform: translateY(-8px) rotate(-2deg);
+.resource-action:hover {
+  background:var(--green);
 }
 
-.term span {
-  font-family: 'DM Mono', monospace;
-  text-transform: uppercase;
-  font-size: 10px;
-  letter-spacing: 1px;
+.empty-state {
+  background:white;
+  border:1px dashed #aaa;
+  padding:35px 20px;
+  text-align:center;
+  color:#777;
+  font-size:13px;
+  line-height:1.7;
+  grid-column:1/-1;
 }
 
-.term strong {
-  font-family: 'Syne', sans-serif;
-  font-size: 24px;
+#my-space-view {
+  display:none;
 }
 
-.term b {
-  font-size: 20px;
-  align-self: flex-end;
+.space-heading {
+  font-family:'Syne',sans-serif;
+  font-size:clamp(35px,6vw,60px);
+  letter-spacing:-2px;
+  margin:10px 0 25px;
 }
 
-/* PHILOSOPHY */
-
-.philosophy {
-  background: var(--ink);
-  color: var(--paper);
-  padding: 95px 8%;
-  text-align: center;
+.document-card {
+  background:white;
+  border:1px solid var(--line);
+  padding:22px;
+  margin-bottom:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
 }
 
-.philosophy small {
-  font-family: 'DM Mono', monospace;
-  color: var(--lime);
-  letter-spacing: 3px;
-  font-size: 11px;
+.document-card strong {
+  display:block;
+  overflow-wrap:anywhere;
 }
 
-.philosophy h2 {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(44px, 8vw, 100px);
-  line-height: .95;
-  letter-spacing: -5px;
-  margin: 25px auto;
-  max-width: 950px;
+.document-card small {
+  display:block;
+  color:#777;
+  margin-top:6px;
+  font-size:11px;
 }
 
-.philosophy h2 span {
-  color: var(--lime);
+.status-message {
+  padding:15px;
+  margin:15px 0;
+  background:#fff;
+  border:1px solid var(--line);
+  font-size:13px;
+  line-height:1.6;
 }
 
-.philosophy p {
-  max-width: 550px;
-  margin: auto;
-  line-height: 1.8;
-  color: #c6c8bd;
+.hidden {
+  display:none !important;
 }
 
-/* FOOTER */
-
-.footer {
-  padding: 45px 7%;
-  background: var(--lime);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 25px;
+footer {
+  background:var(--ink);
+  color:var(--paper);
+  padding:28px 6%;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
 }
 
-.footer-logo {
-  font-family: 'Syne', sans-serif;
-  font-size: 34px;
-  font-weight: 800;
-  letter-spacing: -2px;
+footer strong {
+  font-family:'Syne',sans-serif;
+  font-size:25px;
 }
 
-.footer small {
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  text-transform: uppercase;
+footer small {
+  font-family:'DM Mono',monospace;
+  font-size:9px;
+  color:#bbb;
+  text-transform:uppercase;
 }
-
-/* RESPONSIVE */
 
-@media(max-width: 760px) {
-  .topbar {
-    padding: 15px 5%;
-    flex-wrap: wrap;
-    gap: 15px;
+@media(max-width:760px) {
+  header {
+    padding:13px 5%;
   }
 
-  .nav-right {
-    width: 100%;
-    justify-content: space-between;
-    gap: 8px;
+  .brand {
+    font-size:17px;
   }
 
-  .nav-right a {
-    font-size: 9px;
+  .brand img {
+    width:35px;
+    height:35px;
   }
 
-  .logout {
-    padding: 10px 12px;
-    font-size: 9px;
+  #learner-name {
+    display:none;
   }
 
-  .hero {
-    padding: 75px 7% 60px;
-    min-height: auto;
+  main {
+    padding:35px 5% 65px;
   }
 
-  .hero h1 {
-    font-size: clamp(57px, 14vw, 95px);
-    letter-spacing: -5px;
+  .topic-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
   }
 
-  .hero h1 .outline {
-    margin-left: 4%;
+  .topic-card {
+    min-height:155px;
+    padding:15px;
   }
 
-  .hero-bottom {
-    display: block;
-    margin-top: 45px;
+  .topic-card strong {
+    font-size:17px;
   }
 
-  .hero-description {
-    margin-bottom: 25px;
+  .resource-list {
+    grid-template-columns:1fr;
   }
 
-  .intro {
-    padding: 75px 7%;
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  .founder {
-    padding: 65px 7%;
-    grid-template-columns: 1fr;
-    gap: 45px;
-  }
-
-  .founder-photo img {
-    height: 330px;
-  }
-
-  .learning {
-    padding: 75px 6%;
-  }
-
-  .learning-heading {
-    display: block;
-    margin-bottom: 45px;
-  }
-
-  .learning-heading p {
-    margin-top: 20px;
-  }
-
-  .grade {
-    padding: 35px 6%;
-  }
-
-  .grade-top {
-    display: block;
-  }
-
-  .grade-number {
-    font-size: 125px;
-    margin-bottom: 30px;
-  }
-
-  .grade-info {
-    max-width: 100%;
-  }
-
-  .term-links {
-    grid-template-columns: repeat(2, 1fr);
-    margin-top: 35px;
-  }
-
-  .term {
-    min-height: 105px;
-  }
-
-  .philosophy {
-    padding: 75px 7%;
-  }
-
-  .footer {
-    display: block;
-    text-align: center;
-  }
-
-  .footer small {
-    display: block;
-    margin-top: 10px;
+  .document-card {
+    align-items:flex-start;
+    flex-direction:column;
   }
 }
 
-@media(prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .marquee-track {
-    animation: none;
-  }
-
-  * {
-    transition-duration: .01ms !important;
+@media(max-width:380px) {
+  .topic-grid {
+    grid-template-columns:1fr;
   }
 }
 </style>
@@ -682,262 +471,113 @@ button {
 
 <div id="page-loading">POWERPLAY IS LOADING...</div>
 
-<header class="topbar">
-
-  <a href="home.html" class="logo">
+<header>
+  <div class="brand">
     <img src="assets/powerplay-logo.png" alt="PowerPlay">
     <span>POWERPLAY</span>
-  </a>
+  </div>
 
-  <nav class="nav-right">
-    <a href="#home">Home</a>
-    <a href="#programmes">Learning</a>
-    <a href="#about">About</a>
-    <button class="logout" id="logoutButton">Sign Out ↗</button>
-  </nav>
-
+  <div class="header-right">
+    <span id="learner-name"></span>
+    <button id="logoutButton">Sign Out ↗</button>
+  </div>
 </header>
 
 <main>
 
-<section class="hero" id="home">
-  <div class="hero-content">
+  <!-- TOPIC DASHBOARD -->
 
-    <div class="kicker">POWERPLAY / ACCOUNTING EDUCATION / EST. 2026</div>
+  <section id="dashboard-view">
 
-    <h1>
-      THINK
-      <span class="outline">BEYOND</span>
-      NUMBERS.
-    </h1>
-
-    <div class="hero-bottom">
-
-      <p class="hero-description">
-        Accounting is more than numbers on a page.
-        It's logic, decisions, creativity and possibility.
-        Welcome to a different way of learning.
+    <div class="page-heading">
+      <div class="eyebrow">YOUR ACCOUNTING LEARNING SPACE</div>
+      <h1>LET'S GET<br>TO WORK.</h1>
+      <p>
+        Choose a topic to access its learning materials.
+        Videos, notes and worksheets are organised inside each topic.
       </p>
-
-      <a href="#programmes" class="hero-action">
-        ENTER THE LEARNING SPACE <b>↘</b>
-      </a>
-
     </div>
-  </div>
-</section>
 
-<div class="marquee">
-  <div class="marquee-track">
-    <span>LEARN DIFFERENTLY ✳</span>
-    <span>THINK BIGGER ✳</span>
-    <span>MASTER ACCOUNTING ✳</span>
-    <span>MAKE YOUR MOVE ✳</span>
-    <span>LEARN DIFFERENTLY ✳</span>
-    <span>THINK BIGGER ✳</span>
-    <span>MASTER ACCOUNTING ✳</span>
-    <span>MAKE YOUR MOVE ✳</span>
-  </div>
-</div>
+    <div class="navigation">
+      <button id="topics-nav" class="active">My Topics</button>
+      <button id="space-nav">My Space</button>
+    </div>
 
-<section class="intro" id="about">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow" id="grade-label">YOUR GRADE</div>
+        <h2 id="topics-heading">YOUR TOPICS.</h2>
+      </div>
+      <p>Select a topic to begin ↘</p>
+    </div>
 
-  <div>
-    <div class="intro-label">01 / The idea</div>
-    <h2>NOT JUST ANOTHER CLASSROOM.</h2>
-  </div>
+    <div class="topic-grid" id="topic-grid"></div>
 
-  <div class="intro-copy">
-    We believe every learner can develop a strong understanding
-    of Accounting when learning is structured, engaging and
-    practical.
+  </section>
 
-    <br><br>
+  <!-- SELECTED TOPIC -->
 
-    PowerPlay brings together <strong>clear explanations,
-    focused practice and purposeful learning</strong> to help
-    you move forward with confidence.
-  </div>
+  <section id="topic-view">
 
-</section>
+    <button class="back-button" id="back-to-topics">
+      ← Back to my topics
+    </button>
 
-<section class="founder">
+    <div class="eyebrow" id="selected-grade-label">
+      ACCOUNTING / LEARNING MATERIAL
+    </div>
 
-  <div class="founder-photo">
-    <img src="assets/founder.jpg" alt="PowerPlay founder">
-  </div>
+    <h1 class="topic-title" id="selected-topic-title"></h1>
 
-  <div>
-    <div class="founder-tag">THE PERSON BEHIND POWERPLAY</div>
+    <div class="resource-tabs">
+      <button class="active" data-type="video">Videos</button>
+      <button data-type="notes">Notes</button>
+      <button data-type="worksheet">Worksheets</button>
+    </div>
 
-    <h2>BUILT ON A PASSION FOR ACCOUNTING.</h2>
+    <div id="resource-status" class="status-message hidden"></div>
+    <div id="resource-list" class="resource-list"></div>
 
-    <p>
-      PowerPlay was created with one goal: to make Accounting
-      easier to understand and more accessible to learners.
+  </section>
 
-      <br><br>
+  <!-- MY SPACE -->
 
-      Every resource is designed to encourage understanding,
-      independent thinking and academic progress.
+  <section id="my-space-view">
+
+    <div class="eyebrow">YOUR PERSONAL LEARNING AREA</div>
+    <h1 class="space-heading">MY SPACE.</h1>
+
+    <p style="font-size:14px;line-height:1.7;margin-bottom:25px;color:#666;">
+      Your personal checklist and documents will appear here.
     </p>
-  </div>
 
-</section>
+    <div id="document-status" class="status-message hidden"></div>
+    <div id="document-list"></div>
 
-<section class="learning" id="programmes">
-
-  <div class="learning-heading">
-    <div>
-      <small>02 / Your learning journey</small>
-      <h2>PICK YOUR<br>PLAYGROUND.</h2>
-    </div>
-
-    <p>
-      Two grades. Four terms each.
-      One place to build your Accounting confidence.
-    </p>
-  </div>
-
-  <!-- GRADE 11 -->
-
-  <div class="grade grade-11">
-    <div class="grade-inner">
-
-      <div class="grade-top">
-
-        <div class="grade-number">11</div>
-
-        <div class="grade-info">
-          <small>THE FOUNDATION YEAR</small>
-          <h3>GRADE ELEVEN.</h3>
-          <p>
-            Build your knowledge. Sharpen your skills.
-            Get comfortable with the language of Accounting.
-          </p>
-        </div>
-
-      </div>
-
-      <div class="term-links">
-
-        <a class="term" href="grade11/term1.html">
-          <span>01 / Begin</span>
-          <strong>TERM 01</strong>
-          <b>↗</b>
-        </a>
-
-        <a class="term" href="grade11/term2.html">
-          <span>02 / Develop</span>
-          <strong>TERM 02</strong>
-          <b>↗</b>
-        </a>
-
-        <a class="term" href="grade11/term3.html">
-          <span>03 / Apply</span>
-          <strong>TERM 03</strong>
-          <b>↗</b>
-        </a>
-
-        <a class="term" href="grade11/term4.html">
-          <span>04 / Progress</span>
-          <strong>TERM 04</strong>
-          <b>↗</b>
-        </a>
-
-      </div>
-    </div>
-  </div>
-
-  <!-- GRADE 12 -->
-
-  <div class="grade grade-12">
-    <div class="grade-inner">
-
-      <div class="grade-top">
-
-        <div class="grade-number">12</div>
-
-        <div class="grade-info">
-          <small>THE FINAL CHAPTER</small>
-          <h3>GRADE TWELVE.</h3>
-          <p>
-            Go deeper. Think critically. Prepare to take
-            your Accounting knowledge to the next level.
-          </p>
-        </div>
-
-      </div>
-
-      <div class="term-links">
-
-        <a class="term" href="grade12/term1.html">
-          <span>01 / Begin</span>
-          <strong>TERM 01</strong>
-          <b>↗</b>
-        </a>
-
-        <a class="term" href="grade12/term2.html">
-          <span>02 / Develop</span>
-          <strong>TERM 02</strong>
-          <b>↗</b>
-        </a>
-
-        <a class="term" href="grade12/term3.html">
-          <span>03 / Apply</span>
-          <strong>TERM 03</strong>
-          <b>↗</b>
-        </a>
-
-        <a class="term" href="grade12/term4.html">
-          <span>04 / Finish strong</span>
-          <strong>TERM 04</strong>
-          <b>↗</b>
-        </a>
-
-      </div>
-    </div>
-  </div>
-
-</section>
-
-<section class="philosophy">
-
-  <small>03 / THE POWERPLAY MINDSET</small>
-
-  <h2>
-    DON'T JUST<br>
-    MEMORISE IT.<br>
-    <span>UNDERSTAND IT.</span>
-  </h2>
-
-  <p>
-    Real progress happens when you understand why the numbers
-    work, not just where to write them.
-    Learn with purpose. Practise with confidence.
-    Make every lesson count.
-  </p>
-
-</section>
+  </section>
 
 </main>
 
-<footer class="footer">
-
-  <div class="footer-logo">POWERPLAY.</div>
-
-  <small>ACCOUNTING EDUCATION · LEARN DIFFERENTLY · © 2026</small>
-
+<footer>
+  <strong>POWERPLAY.</strong>
+  <small>Accounting Education · Learn Differently · © 2026</small>
 </footer>
 
 <script>
+/* =========================================
+   POWERPLAY CONFIGURATION
+========================================= */
+
 const SUPABASE_URL =
   "https://rdhovwwtrxtutbwucfqy.supabase.co";
 
 const SUPABASE_ANON_KEY =
   "sb_publishable_K4lnENZ22gqDzOpqQc-8gA_JScDXQ1J";
 
-const supabaseClient = window.supabase.createClient(
+const RESOURCE_BUCKET = "powerplay-learning";
+const DOCUMENT_BUCKET = "learner-space";
+
+const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY,
   {
@@ -950,50 +590,523 @@ const supabaseClient = window.supabase.createClient(
   }
 );
 
-async function checkLearnerAccess() {
-  try {
-    const { data, error } =
-      await supabaseClient.auth.getSession();
 
-    if (error || !data.session) {
+/* =========================================
+   TOPIC LISTS
+========================================= */
+
+const GRADE_12_TOPICS = [
+  "Companies: Concepts & Unique Transactions",
+  "Companies: Final Accounts & Adjustments",
+  "Financial Statements & Cash Flow",
+  "Companies: Analysis & Interpretation",
+  "Inventory Valuation",
+  "Fixed Assets",
+  "Internal Control & Auditing",
+  "Cost Accounting (Manufacturing)",
+  "Reconciliations",
+  "Value-Added Tax (VAT)",
+  "Budgeting",
+  "Revision & Examination Preparation"
+];
+
+const GRADE_11_TOPICS = [
+  "Accounting Concepts & Principles",
+  "Accounting Equation",
+  "Journals",
+  "General Ledger",
+  "Trial Balance",
+  "Financial Statements",
+  "Analysis & Interpretation",
+  "Fixed Assets",
+  "Inventory",
+  "Reconciliations",
+  "VAT",
+  "Budgeting"
+];
+
+
+/* =========================================
+   LEARNER INFORMATION
+========================================= */
+
+let currentUser = null;
+let learner = null;
+let currentTopic = "";
+let currentResourceType = "video";
+
+
+/* =========================================
+   HELPERS
+========================================= */
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function showLoading(message) {
+  const loading = document.getElementById("page-loading");
+  loading.textContent = message;
+  loading.style.display = "flex";
+}
+
+function hideLoading() {
+  document.getElementById("page-loading").style.display = "none";
+}
+
+function showStatus(id, message) {
+  const element = document.getElementById(id);
+  element.textContent = message;
+  element.classList.remove("hidden");
+}
+
+function hideStatus(id) {
+  document.getElementById(id).classList.add("hidden");
+}
+
+function getTopicsForGrade(grade) {
+  const value = String(grade).toLowerCase().replace(/\s/g, "");
+
+  if (value.includes("12")) return GRADE_12_TOPICS;
+  if (value.includes("11")) return GRADE_11_TOPICS;
+
+  return [];
+}
+
+function formatGrade(grade) {
+  const value = String(grade).toLowerCase().replace(/\s/g, "");
+
+  if (value.includes("12")) return "GRADE 12";
+  if (value.includes("11")) return "GRADE 11";
+
+  return "YOUR GRADE";
+}
+
+
+/* =========================================
+   AUTHENTICATION
+========================================= */
+
+async function initialiseLearner() {
+  try {
+    const { data: sessionData, error: sessionError } =
+      await db.auth.getSession();
+
+    if (sessionError || !sessionData.session) {
       window.location.replace("index.html");
       return;
     }
 
     const { data: userData, error: userError } =
-      await supabaseClient.auth.getUser();
+      await db.auth.getUser();
 
     if (userError || !userData.user) {
-      await supabaseClient.auth.signOut();
+      await db.auth.signOut();
       window.location.replace("index.html");
       return;
     }
 
-    document.getElementById("page-loading").style.display = "none";
+    currentUser = userData.user;
+
+    const { data: learnerData, error: learnerError } =
+      await db
+        .from("learner_access")
+        .select("learner_name, learner_id, grade, is_active, expires_at, auth_user_id")
+        .eq("auth_user_id", currentUser.id)
+        .maybeSingle();
+
+    if (learnerError) {
+      console.error("Learner record error:", learnerError);
+      showLoading("UNABLE TO LOAD LEARNER PROFILE");
+      return;
+    }
+
+    if (!learnerData) {
+      showLoading("LEARNER PROFILE NOT FOUND");
+      return;
+    }
+
+    if (!learnerData.is_active) {
+      await db.auth.signOut();
+      window.location.replace("index.html");
+      return;
+    }
+
+    if (
+      learnerData.expires_at &&
+      new Date(learnerData.expires_at) < new Date()
+    ) {
+      await db.auth.signOut();
+      window.location.replace("index.html");
+      return;
+    }
+
+    learner = learnerData;
+
+    document.getElementById("learner-name").textContent =
+      learner.learner_name || "Learner";
+
+    document.getElementById("grade-label").textContent =
+      formatGrade(learner.grade) + " ACCOUNTING";
+
+    document.getElementById("topics-heading").textContent =
+      formatGrade(learner.grade) + " TOPICS.";
+
+    renderTopics();
+
+    hideLoading();
 
   } catch (error) {
-    console.error("Authentication error:", error);
-    window.location.replace("index.html");
+    console.error("Initialisation error:", error);
+    showLoading("UNABLE TO LOAD POWERPLAY");
   }
 }
 
+
+/* =========================================
+   TOPIC DASHBOARD
+========================================= */
+
+function renderTopics() {
+  const topics = getTopicsForGrade(learner.grade);
+  const grid = document.getElementById("topic-grid");
+
+  grid.innerHTML = "";
+
+  if (!topics.length) {
+    grid.innerHTML = `
+      <div class="empty-state">
+        Your grade has not been configured yet.
+        Please contact your administrator.
+      </div>
+    `;
+    return;
+  }
+
+  topics.forEach((topic, index) => {
+    const card = document.createElement("button");
+
+    card.className = "topic-card";
+
+    card.innerHTML = `
+      <span class="topic-number">
+        TOPIC / ${String(index + 1).padStart(2, "0")}
+      </span>
+
+      <strong>${escapeHTML(topic)}</strong>
+
+      <span class="topic-arrow">↗</span>
+    `;
+
+    card.addEventListener("click", () => {
+      openTopic(topic);
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+function showDashboard() {
+  document.getElementById("dashboard-view").style.display = "block";
+  document.getElementById("topic-view").style.display = "none";
+  document.getElementById("my-space-view").style.display = "none";
+
+  document.getElementById("topics-nav").classList.add("active");
+  document.getElementById("space-nav").classList.remove("active");
+
+  window.scrollTo({ top:0, behavior:"smooth" });
+}
+
+function showMySpace() {
+  document.getElementById("dashboard-view").style.display = "none";
+  document.getElementById("topic-view").style.display = "none";
+  document.getElementById("my-space-view").style.display = "block";
+
+  document.getElementById("topics-nav").classList.remove("active");
+  document.getElementById("space-nav").classList.add("active");
+
+  loadLearnerDocuments();
+
+  window.scrollTo({ top:0, behavior:"smooth" });
+}
+
+async function openTopic(topic) {
+  currentTopic = topic;
+
+  document.getElementById("dashboard-view").style.display = "none";
+  document.getElementById("my-space-view").style.display = "none";
+  document.getElementById("topic-view").style.display = "block";
+
+  document.getElementById("selected-topic-title").textContent = topic;
+
+  document.getElementById("selected-grade-label").textContent =
+    formatGrade(learner.grade) + " / LEARNING MATERIAL";
+
+  currentResourceType = "video";
+
+  document.querySelectorAll(".resource-tabs button").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.type === "video"
+    );
+  });
+
+  await loadResources();
+
+  window.scrollTo({ top:0, behavior:"smooth" });
+}
+
+
+/* =========================================
+   RESOURCE TABS
+========================================= */
+
+document.querySelectorAll(".resource-tabs button").forEach(button => {
+  button.addEventListener("click", async () => {
+    currentResourceType = button.dataset.type;
+
+    document.querySelectorAll(".resource-tabs button").forEach(tab => {
+      tab.classList.toggle("active", tab === button);
+    });
+
+    await loadResources();
+  });
+});
+
+
+/* =========================================
+   LOAD LEARNING RESOURCES
+========================================= */
+
+async function loadResources() {
+  const list = document.getElementById("resource-list");
+
+  list.innerHTML = "";
+  hideStatus("resource-status");
+
+  showStatus("resource-status", "Loading learning materials...");
+
+  const { data, error } = await db
+    .from("learning_resources")
+    .select("*")
+    .eq("grade", String(learner.grade))
+    .eq("topic", currentTopic)
+    .eq("content_type", currentResourceType)
+    .eq("is_published", true)
+    .order("display_order", { ascending:true });
+
+  hideStatus("resource-status");
+
+  if (error) {
+    console.error("Resource loading error:", error);
+
+    showStatus(
+      "resource-status",
+      "We could not load these resources. Please refresh and try again."
+    );
+
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.innerHTML = `
+      <div class="empty-state">
+        No ${escapeHTML(currentResourceType)} have been published
+        for this topic yet.
+      </div>
+    `;
+    return;
+  }
+
+  for (const resource of data) {
+    const card = document.createElement("article");
+    card.className = "resource-card";
+
+    let resourceLink = null;
+
+    if (resource.external_url) {
+      resourceLink = resource.external_url;
+    } else if (resource.storage_path) {
+      const { data: signedData, error: signedError } =
+        await db.storage
+          .from(RESOURCE_BUCKET)
+          .createSignedUrl(resource.storage_path, 3600);
+
+      if (signedError) {
+        console.error("Resource file access error:", signedError);
+      } else {
+        resourceLink = signedData.signedUrl;
+      }
+    }
+
+    let actionHTML = "";
+
+    if (resourceLink) {
+      if (
+        currentResourceType === "video" &&
+        resource.storage_path
+      ) {
+        actionHTML = `
+          <video controls playsinline
+            style="width:100%;margin-top:15px;background:#111;"
+            src="${escapeHTML(resourceLink)}">
+          </video>
+        `;
+      } else {
+        actionHTML = `
+          <a class="resource-action"
+             href="${escapeHTML(resourceLink)}"
+             target="_blank"
+             rel="noopener noreferrer">
+            OPEN RESOURCE ↗
+          </a>
+        `;
+      }
+    } else {
+      actionHTML = `
+        <div style="font-size:12px;color:#b33;">
+          This resource is currently unavailable.
+        </div>
+      `;
+    }
+
+    const typeLabel = {
+      video:"VIDEO",
+      notes:"NOTES",
+      worksheet:"WORKSHEET"
+    }[currentResourceType] || "RESOURCE";
+
+    card.innerHTML = `
+      <div class="resource-type">${typeLabel}</div>
+      <h3>${escapeHTML(resource.title)}</h3>
+      <p>${escapeHTML(resource.description || "")}</p>
+      ${actionHTML}
+    `;
+
+    list.appendChild(card);
+  }
+}
+
+
+/* =========================================
+   MY SPACE — CHECKLIST DOCUMENTS
+========================================= */
+
+async function loadLearnerDocuments() {
+  const list = document.getElementById("document-list");
+
+  list.innerHTML = "";
+  hideStatus("document-status");
+
+  showStatus("document-status", "Loading your documents...");
+
+  const { data, error } = await db
+    .from("learner_space_documents")
+    .select("*")
+    .eq("learner_id", learner.learner_id)
+    .order("uploaded_at", { ascending:false });
+
+  hideStatus("document-status");
+
+  if (error) {
+    console.error("Document loading error:", error);
+
+    showStatus(
+      "document-status",
+      "Your documents could not be loaded. Please try again later."
+    );
+
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.innerHTML = `
+      <div class="empty-state">
+        Your personal space is currently empty.
+      </div>
+    `;
+    return;
+  }
+
+  for (const document of data) {
+    const { data: signedData, error: signedError } =
+      await db.storage
+        .from(DOCUMENT_BUCKET)
+        .createSignedUrl(document.storage_path, 3600);
+
+    const card = document.createElement("div");
+    card.className = "document-card";
+
+    let action = "";
+
+    if (!signedError && signedData?.signedUrl) {
+      action = `
+        <a class="resource-action"
+           href="${escapeHTML(signedData.signedUrl)}"
+           target="_blank"
+           rel="noopener noreferrer">
+          OPEN DOCUMENT ↗
+        </a>
+      `;
+    } else {
+      action = `<small>Document temporarily unavailable.</small>`;
+    }
+
+    card.innerHTML = `
+      <div>
+        <strong>${escapeHTML(document.file_name)}</strong>
+        <small>Personal learning document</small>
+      </div>
+      ${action}
+    `;
+
+    list.appendChild(card);
+  }
+}
+
+
+/* =========================================
+   BUTTON EVENTS
+========================================= */
+
+document.getElementById("topics-nav").addEventListener(
+  "click",
+  showDashboard
+);
+
+document.getElementById("space-nav").addEventListener(
+  "click",
+  showMySpace
+);
+
+document.getElementById("back-to-topics").addEventListener(
+  "click",
+  showDashboard
+);
+
 document.getElementById("logoutButton").addEventListener(
   "click",
-  async function () {
+  async function() {
+    this.disabled = true;
+    this.textContent = "SIGNING OUT...";
 
-    const button = this;
-
-    button.disabled = true;
-    button.textContent = "SIGNING OUT...";
-
-    const { error } = await supabaseClient.auth.signOut();
+    const { error } = await db.auth.signOut();
 
     if (error) {
-      console.error("Sign out failed:", error);
-
-      button.disabled = false;
-      button.textContent = "Sign Out ↗";
-
+      console.error(error);
+      this.disabled = false;
+      this.textContent = "Sign Out ↗";
       alert("Unable to sign out. Please try again.");
       return;
     }
@@ -1002,15 +1115,25 @@ document.getElementById("logoutButton").addEventListener(
   }
 );
 
-supabaseClient.auth.onAuthStateChange((event) => {
+
+/* =========================================
+   SESSION MONITORING
+========================================= */
+
+db.auth.onAuthStateChange((event) => {
   if (event === "SIGNED_OUT") {
     window.location.replace("index.html");
   }
 });
 
-checkLearnerAccess();
+
+/* =========================================
+   START
+========================================= */
+
+initialiseLearner();
+
 </script>
 
 </body>
-</html>
- 
+</html> 
