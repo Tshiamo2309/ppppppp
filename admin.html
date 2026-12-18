@@ -2395,5 +2395,545 @@ checkSession();
 
 </script>
 
+<script>
+/* ==========================================
+   POWERPLAY ADMIN DASHBOARD PAGE NAVIGATION
+   Preserves existing Supabase functionality
+========================================== */
+
+(function () {
+  function buildAdminPages() {
+    const dashboard = document.getElementById("dashboard");
+
+    if (!dashboard || dashboard.dataset.pagesBuilt === "true") {
+      return;
+    }
+
+    dashboard.dataset.pagesBuilt = "true";
+
+    const learnerForm = document.getElementById("learnerForm");
+    const learnerRows = document.getElementById("learnerRows");
+    const logoutButton = document.getElementById("logoutButton");
+
+    if (!learnerForm || !learnerRows || !logoutButton) {
+      dashboard.dataset.pagesBuilt = "false";
+      return;
+    }
+
+    /* Find existing sections without changing their IDs */
+    const welcome = dashboard.querySelector(".welcome");
+    const stats = dashboard.querySelector(".stats");
+
+    const controlsCard = logoutButton.closest(".card");
+    const registerCard = learnerForm.closest(".card");
+    const recordsCard = learnerRows.closest(".card");
+
+    const spacesCard = document.getElementById("learnerSpaceSection");
+    const assessmentsCard = document.getElementById("assessmentManagerSection");
+    const libraryCard = document.getElementById("learningLibrarySection");
+
+    /* Main layout */
+    const layout = document.createElement("div");
+    layout.className = "pp-admin-layout";
+
+    /* Sidebar */
+    const sidebar = document.createElement("aside");
+    sidebar.className = "pp-sidebar";
+
+    sidebar.innerHTML = `
+      <div class="pp-sidebar-brand">
+        <div class="pp-brand-symbol">P</div>
+        <div>
+          <strong>POWERPLAY</strong>
+          <small>ADMINISTRATION</small>
+        </div>
+      </div>
+
+      <div class="pp-nav-label">MAIN MENU</div>
+
+      <nav class="pp-navigation">
+        <button class="pp-nav-button active" data-page="overview">
+          <span>⌂</span> Overview
+        </button>
+
+        <button class="pp-nav-button" data-page="learners">
+          <span>♙</span> Learners
+        </button>
+
+        <button class="pp-nav-button" data-page="spaces">
+          <span>▤</span> Learner Spaces
+        </button>
+
+        <button class="pp-nav-button" data-page="assessments">
+          <span>✓</span> Assessments & Marks
+        </button>
+
+        <button class="pp-nav-button" data-page="library">
+          <span>▣</span> Learning Library
+        </button>
+
+        <button class="pp-nav-button" data-page="settings">
+          <span>⚙</span> Settings
+        </button>
+      </nav>
+
+      <div class="pp-sidebar-footer">
+        POWERPLAY EDUCATION<br>
+        <small>Learn. Understand. Excel.</small>
+      </div>
+    `;
+
+    /* Main content area */
+    const content = document.createElement("div");
+    content.className = "pp-admin-content";
+
+    const topbar = document.createElement("div");
+    topbar.className = "pp-page-topbar";
+
+    topbar.innerHTML = `
+      <div>
+        <div class="pp-top-label">POWERPLAY CONTROL CENTRE</div>
+        <h2 id="ppCurrentPageTitle">Overview</h2>
+      </div>
+    `;
+
+    const logoutArea = document.createElement("div");
+    logoutArea.className = "pp-logout-area";
+    logoutArea.appendChild(logoutButton);
+    topbar.appendChild(logoutArea);
+
+    content.appendChild(topbar);
+
+    /* Create individual page containers */
+    function createPage(id, title) {
+      const page = document.createElement("section");
+      page.className = "pp-page";
+      page.id = "pp-page-" + id;
+
+      if (id === "overview") {
+        page.classList.add("active");
+      }
+
+      if (id !== "overview") {
+        const heading = document.createElement("div");
+        heading.className = "pp-page-heading";
+
+        heading.innerHTML = `
+          <div>
+            <h2>${title}</h2>
+            <p>Manage this area of your PowerPlay platform.</p>
+          </div>
+          <button type="button" class="pp-back-button"
+            data-page="overview">
+            ← Back to Overview
+          </button>
+        `;
+
+        page.appendChild(heading);
+      }
+
+      content.appendChild(page);
+      return page;
+    }
+
+    const overviewPage = createPage("overview", "Overview");
+    const learnersPage = createPage("learners", "Learner Management");
+    const spacesPage = createPage("spaces", "Individual Learner Spaces");
+    const assessmentsPage = createPage("assessments", "Assessments & Marks");
+    const libraryPage = createPage("library", "Learning Library");
+    const settingsPage = createPage("settings", "Administrator Settings");
+
+    /* Move existing content into its own page */
+    if (welcome) overviewPage.appendChild(welcome);
+    if (stats) overviewPage.appendChild(stats);
+    if (controlsCard) overviewPage.appendChild(controlsCard);
+
+    if (registerCard) learnersPage.appendChild(registerCard);
+    if (recordsCard) learnersPage.appendChild(recordsCard);
+
+    if (spacesCard) spacesPage.appendChild(spacesCard);
+    if (assessmentsCard) assessmentsPage.appendChild(assessmentsCard);
+    if (libraryCard) libraryPage.appendChild(libraryCard);
+
+    /* Settings page */
+    const settingsCard = document.createElement("div");
+    settingsCard.className = "card";
+
+    settingsCard.innerHTML = `
+      <h2>Administrator Account</h2>
+      <p class="small">
+        You are using the authorised PowerPlay administrator portal.
+        Your administrator session is managed securely through Supabase.
+      </p>
+
+      <div class="pp-settings-row">
+        <div>
+          <strong>Platform</strong>
+          <p class="small">PowerPlay Education</p>
+        </div>
+      </div>
+
+      <div class="pp-settings-row">
+        <div>
+          <strong>Account access</strong>
+          <p class="small">Administrator access</p>
+        </div>
+      </div>
+
+      <div class="pp-settings-row">
+        <div>
+          <strong>Session management</strong>
+          <p class="small">
+            Use the Sign Out button at the top of the dashboard
+            when you have finished working.
+          </p>
+        </div>
+      </div>
+    `;
+
+    settingsPage.appendChild(settingsCard);
+
+    /* Assemble layout */
+    layout.appendChild(sidebar);
+    layout.appendChild(content);
+
+    dashboard.appendChild(layout);
+
+    /* Page navigation */
+    function openPage(pageName) {
+      const pages = {
+        overview: "Overview",
+        learners: "Learners",
+        spaces: "Learner Spaces",
+        assessments: "Assessments & Marks",
+        library: "Learning Library",
+        settings: "Settings"
+      };
+
+      if (!pages[pageName]) return;
+
+      document.querySelectorAll(".pp-page").forEach(page => {
+        page.classList.remove("active");
+      });
+
+      document.querySelectorAll(".pp-nav-button").forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.dataset.page === pageName
+        );
+      });
+
+      const selectedPage = document.getElementById(
+        "pp-page-" + pageName
+      );
+
+      if (selectedPage) {
+        selectedPage.classList.add("active");
+      }
+
+      document.getElementById("ppCurrentPageTitle").textContent =
+        pages[pageName];
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+    sidebar.addEventListener("click", function (event) {
+      const button = event.target.closest("[data-page]");
+      if (!button) return;
+
+      openPage(button.dataset.page);
+    });
+
+    content.addEventListener("click", function (event) {
+      const button = event.target.closest("[data-page]");
+      if (!button) return;
+
+      openPage(button.dataset.page);
+    });
+
+    /* Start on Overview */
+    openPage("overview");
+  }
+
+  /* Build navigation immediately */
+  buildAdminPages();
+
+  /* Retry if the dashboard elements are not ready yet */
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", buildAdminPages);
+  }
+})();
+</script>
+
+<style>
+/* ==========================================
+   POWERPLAY ADMIN PAGE DESIGN
+========================================== */
+
+.pp-admin-layout {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+.pp-sidebar {
+  background: #ffffff;
+  border: 1px solid #e3ebe5;
+  border-radius: 16px;
+  padding: 20px 13px;
+  min-height: 620px;
+  position: sticky;
+  top: 15px;
+}
+
+.pp-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 5px 7px 22px;
+  border-bottom: 1px solid #e3ebe5;
+}
+
+.pp-brand-symbol {
+  width: 39px;
+  height: 39px;
+  border-radius: 11px;
+  background: #176b45;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.pp-sidebar-brand strong {
+  display: block;
+  color: #123d2c;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.pp-sidebar-brand small {
+  display: block;
+  color: #78877e;
+  font-size: 9px;
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+.pp-nav-label {
+  color: #89968e;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.4px;
+  padding: 24px 9px 10px;
+}
+
+.pp-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pp-nav-button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: #52645a;
+  padding: 13px 11px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.pp-nav-button span {
+  width: 20px;
+  font-size: 18px;
+  text-align: center;
+}
+
+.pp-nav-button:hover {
+  background: #f0f6f2;
+  color: #176b45;
+  transform: none;
+}
+
+.pp-nav-button.active {
+  background: #e8f4ed;
+  color: #176b45;
+}
+
+.pp-sidebar-footer {
+  border-top: 1px solid #e3ebe5;
+  margin-top: 30px;
+  padding: 18px 8px 5px;
+  color: #176b45;
+  font-size: 10px;
+  font-weight: bold;
+  line-height: 1.8;
+  letter-spacing: .5px;
+}
+
+.pp-sidebar-footer small {
+  color: #78877e;
+  font-weight: normal;
+  letter-spacing: 0;
+}
+
+.pp-admin-content {
+  min-width: 0;
+}
+
+.pp-page-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  background: white;
+  border: 1px solid #e3ebe5;
+  border-radius: 14px;
+  padding: 17px 21px;
+  margin-bottom: 20px;
+}
+
+.pp-top-label {
+  color: #78877e;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  margin-bottom: 5px;
+}
+
+.pp-page-topbar h2 {
+  margin: 0;
+  color: #123d2c;
+  font-size: 19px;
+}
+
+.pp-logout-area button {
+  width: auto;
+  white-space: nowrap;
+}
+
+.pp-page {
+  display: none;
+}
+
+.pp-page.active {
+  display: block;
+}
+
+.pp-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin: 5px 0 20px;
+}
+
+.pp-page-heading h2 {
+  color: #123d2c;
+  font-size: 21px;
+  margin-bottom: 6px;
+}
+
+.pp-page-heading p {
+  color: #78877e;
+  font-size: 13px;
+  margin: 0;
+}
+
+.pp-back-button {
+  background: #e8f4ed;
+  color: #176b45;
+  padding: 10px 13px;
+  font-size: 12px;
+}
+
+.pp-settings-row {
+  padding: 17px 0;
+  border-top: 1px solid #e3ebe5;
+}
+
+.pp-settings-row p {
+  margin: 5px 0 0;
+}
+
+@media(max-width:800px) {
+  .pp-admin-layout {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .pp-sidebar {
+    position: static;
+    min-height: auto;
+    padding: 13px;
+  }
+
+  .pp-sidebar-brand {
+    padding-bottom: 12px;
+  }
+
+  .pp-nav-label {
+    padding-top: 14px;
+  }
+
+  .pp-navigation {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .pp-nav-button {
+    padding: 11px 8px;
+    font-size: 11px;
+    gap: 6px;
+  }
+
+  .pp-nav-button span {
+    font-size: 15px;
+    width: 17px;
+  }
+
+  .pp-sidebar-footer {
+    display: none;
+  }
+
+  .pp-page-topbar {
+    padding: 14px;
+  }
+
+  .pp-page-heading {
+    align-items: flex-start;
+  }
+}
+
+@media(max-width:420px) {
+  .pp-navigation {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pp-logout-area button {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+}
+</style>
+</body>
+</html>
+
 </body>
 </html>
