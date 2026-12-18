@@ -4,9 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#d9ff38">
+<meta name="theme-color" content="#DCE8D5">
 
-<title>PowerPlay — Accounting Without Limits</title>
+<title>PowerPlay — Accounting Education</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -14,13 +14,13 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap');
 
 :root {
-  --lime: #d9ff38;
-  --orange: #ff6338;
-  --purple: #9c79ff;
-  --ink: #171914;
-  --paper: #f5f3e9;
-  --white: #ffffff;
-  --line: rgba(23,25,20,.18);
+  --sage: #DCE8D5;
+  --forest: #315B49;
+  --terracotta: #E9B9A6;
+  --ivory: #F5F3EC;
+  --charcoal: #252A26;
+  --white: #FFFFFF;
+  --line: rgba(37,42,38,.16);
 }
 
 * {
@@ -35,8 +35,8 @@ html {
 
 body {
   font-family: 'Space Grotesk', sans-serif;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--ivory);
+  color: var(--charcoal);
   overflow-x: hidden;
 }
 
@@ -49,19 +49,18 @@ button {
   font: inherit;
 }
 
-/* LOADING */
-
 #page-loading {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: var(--lime);
+  background: var(--sage);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: 'Syne', sans-serif;
   font-size: 24px;
   font-weight: 800;
+  color: var(--forest);
 }
 
 /* NAVIGATION */
@@ -74,6 +73,7 @@ button {
   align-items: center;
   padding: 19px 5%;
   border-bottom: 1px solid var(--line);
+  background: var(--ivory);
 }
 
 .logo {
@@ -84,6 +84,7 @@ button {
   font-weight: 800;
   letter-spacing: -1px;
   font-size: 21px;
+  color: var(--forest);
 }
 
 .logo img {
@@ -106,12 +107,13 @@ button {
 }
 
 .nav-right a:hover {
+  color: var(--forest);
   text-decoration: underline;
   text-decoration-thickness: 2px;
 }
 
 .logout {
-  background: var(--ink);
+  background: var(--forest);
   color: white;
   border: 0;
   padding: 12px 19px;
@@ -125,8 +127,8 @@ button {
 }
 
 .logout:hover {
-  background: var(--orange);
-  color: var(--ink);
+  background: var(--terracotta);
+  color: var(--charcoal);
   transform: rotate(2deg) scale(1.04);
 }
 
@@ -137,7 +139,7 @@ button {
   min-height: 650px;
   padding: 85px 7% 75px;
   overflow: hidden;
-  background: var(--lime);
+  background: var(--sage);
 }
 
 .hero::after {
@@ -150,6 +152,7 @@ button {
   font-weight: 800;
   letter-spacing: -40px;
   line-height: 1;
+  color: var(--forest);
   opacity: .055;
   pointer-events: none;
 }
@@ -167,6 +170,7 @@ button {
   text-transform: uppercase;
   letter-spacing: 2px;
   margin-bottom: 25px;
+  color: var(--forest);
 }
 
 .hero h1 {
@@ -184,7 +188,7 @@ button {
 
 .hero h1 .outline {
   color: transparent;
-  -webkit-text-stroke: 2px var(--ink);
+  -webkit-text-stroke: 2px var(--forest);
   margin-left: 10%;
 }
 
@@ -206,7 +210,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 18px;
-  background: var(--ink);
+  background: var(--forest);
   color: white;
   padding: 17px 23px;
   font-family: 'DM Mono', monospace;
@@ -217,8 +221,8 @@ button {
 }
 
 .hero-action:hover {
-  background: var(--orange);
-  color: var(--ink);
+  background: var(--terracotta);
+  color: var(--charcoal);
   transform: translateY(-4px);
 }
 
@@ -229,8 +233,8 @@ button {
 /* MOVING STRIP */
 
 .marquee {
-  background: var(--ink);
-  color: var(--lime);
+  background: var(--forest);
+  color: var(--ivory);
   overflow: hidden;
   padding: 15px 0;
   white-space: nowrap;
@@ -247,6 +251,7 @@ button {
 
 .marquee-track span {
   margin: 0 30px;
+  color: var(--sage);
 }
 
 @keyframes move {
@@ -262,6 +267,7 @@ button {
   grid-template-columns: .8fr 1.2fr;
   gap: 60px;
   align-items: center;
+  background: var(--ivory);
 }
 
 .intro-label {
@@ -269,7 +275,7 @@ button {
   font-size: 11px;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--forest);
 }
 
 .intro h2 {
@@ -287,14 +293,14 @@ button {
 }
 
 .intro-copy strong {
-  background: var(--lime);
+  background: var(--sage);
   padding: 1px 5px;
 }
 
 /* FOUNDER */
 
 .founder {
-  background: var(--orange);
+  background: var(--terracotta);
   padding: 70px 8%;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -314,14 +320,14 @@ button {
   height: 420px;
   object-fit: cover;
   filter: grayscale(100%);
-  border: 2px solid var(--ink);
-  box-shadow: 15px 15px 0 var(--lime);
+  border: 2px solid var(--charcoal);
+  box-shadow: 15px 15px 0 var(--sage);
 }
 
 .founder-tag {
   display: inline-block;
-  background: var(--ink);
-  color: var(--lime);
+  background: var(--forest);
+  color: white;
   padding: 9px 14px;
   font-family: 'DM Mono', monospace;
   font-size: 10px;
@@ -347,7 +353,7 @@ button {
 
 .learning {
   padding: 100px 7%;
-  background: var(--paper);
+  background: var(--ivory);
 }
 
 .learning-heading {
@@ -363,7 +369,7 @@ button {
   font-size: 11px;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--forest);
 }
 
 .learning-heading h2 {
@@ -390,12 +396,12 @@ button {
 }
 
 .grade-11 {
-  background: var(--purple);
+  background: var(--sage);
   transform: rotate(-.6deg);
 }
 
 .grade-12 {
-  background: var(--lime);
+  background: var(--terracotta);
   transform: rotate(.5deg);
 }
 
@@ -416,6 +422,11 @@ button {
   font-size: clamp(90px, 16vw, 190px);
   line-height: .8;
   letter-spacing: -13px;
+  color: var(--forest);
+}
+
+.grade-12 .grade-number {
+  color: #895441;
 }
 
 .grade-info {
@@ -456,14 +467,14 @@ button {
   justify-content: space-between;
   min-height: 120px;
   padding: 17px;
-  background: var(--ink);
+  background: var(--forest);
   color: white;
   transition: .25s;
 }
 
 .term:hover {
-  background: white;
-  color: var(--ink);
+  background: var(--ivory);
+  color: var(--forest);
   transform: translateY(-8px) rotate(-2deg);
 }
 
@@ -487,15 +498,15 @@ button {
 /* PHILOSOPHY */
 
 .philosophy {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--charcoal);
+  color: var(--ivory);
   padding: 95px 8%;
   text-align: center;
 }
 
 .philosophy small {
   font-family: 'DM Mono', monospace;
-  color: var(--lime);
+  color: var(--sage);
   letter-spacing: 3px;
   font-size: 11px;
 }
@@ -510,25 +521,26 @@ button {
 }
 
 .philosophy h2 span {
-  color: var(--lime);
+  color: var(--sage);
 }
 
 .philosophy p {
   max-width: 550px;
   margin: auto;
   line-height: 1.8;
-  color: #c6c8bd;
+  color: #d0d2ca;
 }
 
 /* FOOTER */
 
 .footer {
   padding: 45px 7%;
-  background: var(--lime);
+  background: var(--sage);
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 25px;
+  color: var(--forest);
 }
 
 .footer-logo {
@@ -547,6 +559,7 @@ button {
 /* RESPONSIVE */
 
 @media(max-width: 760px) {
+
   .topbar {
     padding: 15px 5%;
     flex-wrap: wrap;
@@ -798,8 +811,6 @@ button {
     </p>
   </div>
 
-  <!-- GRADE 11 -->
-
   <div class="grade grade-11">
     <div class="grade-inner">
 
@@ -847,8 +858,6 @@ button {
       </div>
     </div>
   </div>
-
-  <!-- GRADE 12 -->
 
   <div class="grade grade-12">
     <div class="grade-inner">
