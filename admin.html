@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f6f8f6">
+<meta name="theme-color" content="#d0d0d0">
 <title>PowerPlay | Administration</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -20,6 +20,7 @@
   --muted: #78877e;
   --border: #e3ebe5;
   --red: #b83e45;
+  --logo-grey: #d0d0d0;
 }
 
 * {
@@ -37,28 +38,29 @@ body {
   display: none !important;
 }
 
-/* HEADER */
+/* TOP HEADER */
 
 header {
-  background: white;
-  border-bottom: 1px solid var(--border);
-  padding: 16px 6%;
+  background: var(--logo-grey);
+  padding: 4px 6%;
+  min-height: 65px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
+  gap: 15px;
+  border-bottom: 1px solid #c5c5c5;
 }
 
 .logo {
-  width: 190px;
-  max-width: 65%;
-  height: auto;
+  width: 105px;
+  height: 55px;
   object-fit: contain;
+  display: block;
 }
 
 .header-label {
   color: var(--green);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: bold;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -96,26 +98,43 @@ h2 {
   line-height: 1.6;
 }
 
-/* LOGIN */
+/* LOGIN SCREEN */
 
-.login-wrapper {
+#loginSection {
   max-width: 460px;
-  margin: 65px auto;
+  margin: 55px auto;
+  background: var(--logo-grey);
+  border: 1px solid #c5c5c5;
+  border-radius: 17px;
+  padding: 30px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.04);
 }
 
 .login-card {
   text-align: center;
-  padding: 35px;
+  background: var(--logo-grey);
+  border: none;
+  box-shadow: none;
+  padding: 5px;
+  margin: 0;
 }
 
 .login-card .logo {
   width: 210px;
-  margin-bottom: 25px;
+  height: 140px;
+  object-fit: contain;
+  background: var(--logo-grey);
+  border-radius: 8px;
+  margin: 0 auto 20px;
 }
 
 .login-card h2 {
   font-size: 23px;
   color: var(--deep);
+}
+
+.login-card .small {
+  color: #52645a;
 }
 
 /* WELCOME AREA */
@@ -156,7 +175,7 @@ h2 {
   z-index: 1;
 }
 
-/* DASHBOARD STATS */
+/* DASHBOARD STATISTICS */
 
 .stats {
   display: grid;
@@ -318,7 +337,7 @@ th {
   font-weight: bold;
 }
 
-/* MESSAGE */
+/* NOTIFICATIONS */
 
 #message {
   background: #eaf4ed;
@@ -340,13 +359,18 @@ footer {
   font-size: 12px;
 }
 
+/* MOBILE */
+
 @media(max-width: 600px) {
+
   header {
-    padding: 14px 18px;
+    min-height: 58px;
+    padding: 4px 15px;
   }
 
-  .logo {
-    width: 155px;
+  header .logo {
+    width: 85px;
+    height: 48px;
   }
 
   .header-label {
@@ -356,6 +380,16 @@ footer {
 
   main {
     margin-top: 20px;
+  }
+
+  #loginSection {
+    margin: 30px auto;
+    padding: 20px;
+  }
+
+  .login-card .logo {
+    width: 190px;
+    height: 125px;
   }
 
   .welcome {
@@ -369,10 +403,6 @@ footer {
   .card {
     padding: 19px;
   }
-
-  .login-card {
-    padding: 25px 20px;
-  }
 }
 </style>
 </head>
@@ -385,15 +415,19 @@ footer {
     alt="PowerPlay Education"
     class="logo"
   >
-  <div class="header-label">Administration Portal</div>
+
+  <div class="header-label">
+    Administration Portal
+  </div>
 </header>
 
 <main>
 
-<!-- LOGIN -->
+<!-- ADMINISTRATOR LOGIN -->
 
-<section id="loginSection" class="login-wrapper">
-  <div class="card login-card">
+<section id="loginSection" class="hidden">
+
+  <div class="login-card">
 
     <img
       src="assets/powerplay-logo.png"
@@ -428,25 +462,34 @@ footer {
         placeholder="Your password"
       >
 
-      <button id="loginButton" class="primary-button" type="submit">
+      <button
+        id="loginButton"
+        class="primary-button"
+        type="submit"
+      >
         Sign In
       </button>
 
     </form>
+
   </div>
+
 </section>
 
-<!-- DASHBOARD -->
+<!-- ADMINISTRATOR DASHBOARD -->
 
 <section id="dashboard" class="hidden">
 
   <div class="welcome">
     <h1>Welcome, Mr Tshiamo Sole.</h1>
+
     <p>
       Your PowerPlay administration space.
       Manage learners, access codes and platform access from here.
     </p>
   </div>
+
+  <!-- STATISTICS -->
 
   <div class="stats">
 
@@ -467,10 +510,12 @@ footer {
 
   </div>
 
-  <!-- ACCOUNT ACTIONS -->
+  <!-- ADMINISTRATOR CONTROLS -->
 
   <div class="card">
+
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+
       <div>
         <h2>Administrator Controls</h2>
         <p class="small">Manage your PowerPlay platform.</p>
@@ -479,7 +524,9 @@ footer {
       <button id="logoutButton" class="logout">
         Sign Out
       </button>
+
     </div>
+
   </div>
 
   <!-- REGISTER LEARNER -->
@@ -531,7 +578,11 @@ footer {
 
       </div>
 
-      <button id="createButton" class="primary-button" type="submit">
+      <button
+        id="createButton"
+        class="primary-button"
+        type="submit"
+      >
         Generate Learner Access Code
       </button>
 
@@ -576,6 +627,7 @@ footer {
     <div class="table-wrap">
 
       <table>
+
         <thead>
           <tr>
             <th>Learner</th>
@@ -592,6 +644,7 @@ footer {
             <td colspan="6">Loading learner records...</td>
           </tr>
         </tbody>
+
       </table>
 
     </div>
@@ -664,6 +717,7 @@ function escapeHTML(value) {
 /* SESSION CHECK */
 
 async function checkSession() {
+
   const { data, error } = await db.auth.getSession();
 
   if (error) {
@@ -677,6 +731,7 @@ async function checkSession() {
   } else {
     showDashboard(false);
   }
+
 }
 
 
@@ -758,6 +813,7 @@ async function callManager(action, details = {}) {
   }
 
   return data;
+
 }
 
 
@@ -876,19 +932,13 @@ async function loadLearners() {
 
       return `
         <tr>
-
           <td>${escapeHTML(learner.learner_name)}</td>
-
           <td>${escapeHTML(learner.learner_id)}</td>
-
           <td>${escapeHTML(learner.grade)}</td>
-
           <td class="${active ? "status-active" : "status-inactive"}">
             ${active ? "Active" : "Inactive"}
           </td>
-
           <td>${escapeHTML(expiry)}</td>
-
           <td>
             ${
               active
@@ -896,7 +946,6 @@ async function loadLearners() {
                 : "—"
             }
           </td>
-
         </tr>
       `;
 
@@ -927,9 +976,7 @@ function updateStatistics(learners) {
   const inactive = total - active;
 
   $("totalLearners").textContent = total;
-
   $("activeLearners").textContent = active;
-
   $("inactiveLearners").textContent = inactive;
 
 }
@@ -979,7 +1026,7 @@ $("learnerRows").addEventListener("click", async event => {
 $("refreshButton").addEventListener("click", loadLearners);
 
 
-/* START */
+/* START APPLICATION */
 
 checkSession();
 
