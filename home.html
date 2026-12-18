@@ -40,7 +40,6 @@ body {
 }
 
 button {font:inherit;cursor:pointer;}
-
 a {color:inherit;}
 
 #page-loading {
@@ -91,7 +90,7 @@ a {color:inherit;}
   border-radius:8px;
 }
 
-/* HEADER - MATCHES THE LOGO GREY */
+/* HEADER */
 
 header {
   min-height:72px;
@@ -206,9 +205,7 @@ main {
   transform:rotate(45deg);
 }
 
-.page-heading .eyebrow {
-  color:var(--lime);
-}
+.page-heading .eyebrow {color:var(--lime);}
 
 .page-heading h1 {
   font-family:'Manrope',sans-serif;
@@ -229,7 +226,7 @@ main {
   z-index:1;
 }
 
-/* NAVIGATION - SAME GREY AS HEADER */
+/* NAVIGATION */
 
 .navigation {
   display:flex;
@@ -462,11 +459,9 @@ main {
   font-size:10px;
 }
 
-/* NEW DEDICATED RESOURCE PAGE */
+/* RESOURCE PAGE */
 
-#resource-page {
-  display:none;
-}
+#resource-page {display:none;}
 
 .resource-page-heading {
   background:var(--dark);
@@ -491,9 +486,7 @@ main {
              0 0 0 45px rgba(217,255,56,.025);
 }
 
-.resource-page-heading .eyebrow {
-  color:var(--lime);
-}
+.resource-page-heading .eyebrow {color:var(--lime);}
 
 .resource-page-heading h1 {
   font-family:'Manrope',sans-serif;
@@ -521,7 +514,7 @@ main {
   letter-spacing:1px;
 }
 
-/* VERTICAL RESOURCE LIST */
+/* RESOURCE LIST */
 
 .resource-list {
   display:flex;
@@ -616,9 +609,7 @@ main {
   white-space:nowrap;
 }
 
-.resource-open-button:hover {
-  background:var(--green);
-}
+.resource-open-button:hover {background:var(--green);}
 
 .download-button {
   width:37px;
@@ -652,9 +643,7 @@ main {
   border-radius:9px;
 }
 
-.video-player.visible {
-  display:block;
-}
+.video-player.visible {display:block;}
 
 .empty-state {
   background:var(--tile);
@@ -827,7 +816,6 @@ footer small {
   .resource-choice strong {margin-top:9px;}
 
   .topic-intro {padding:21px;}
-
   .resource-page-heading {padding:22px;}
 
   .resource-card {
@@ -899,8 +887,6 @@ footer small {
 
 <main>
 
-<!-- DASHBOARD -->
-
 <section id="dashboard-view">
 
   <div class="page-heading">
@@ -928,9 +914,6 @@ footer small {
   <div class="topic-grid" id="topic-grid"></div>
 
 </section>
-
-
-<!-- TOPIC PAGE -->
 
 <section id="topic-view">
 
@@ -978,9 +961,6 @@ footer small {
 
   </div>
 
-
-  <!-- DEDICATED RESOURCE PAGE -->
-
   <div id="resource-page">
 
     <button class="back-button" id="back-to-resources">
@@ -1009,9 +989,6 @@ footer small {
 
 </section>
 
-
-<!-- MY SPACE -->
-
 <section id="my-space-view">
 
   <button class="back-button" id="back-from-space">
@@ -1037,7 +1014,6 @@ footer small {
   <small>Accounting Education · Learn Differently · © 2026</small>
 </footer>
 
-
 <script>
 
 /* =========================================
@@ -1048,7 +1024,7 @@ const SUPABASE_URL =
   "https://rdhovwwtrxtutbwucfqy.supabase.co";
 
 const SUPABASE_ANON_KEY =
-  "sb_publishable_K4lnENZ22gqDzOpqQc-8gA_JSCDXQ1";
+  "sb_publishable_K4lnENZ22gqDzOpqQc-8gA_JScDXQ1J";
 
 const RESOURCE_BUCKET = "powerplay-learning";
 const DOCUMENT_BUCKET = "learner-space";
@@ -1065,7 +1041,6 @@ const db = window.supabase.createClient(
     }
   }
 );
-
 
 /* =========================================
    TOPIC LISTS
@@ -1101,7 +1076,6 @@ const GRADE_11_TOPICS = [
   "Budgeting"
 ];
 
-
 /* =========================================
    LEARNER INFORMATION
 ========================================= */
@@ -1110,7 +1084,6 @@ let currentUser = null;
 let learner = null;
 let currentTopic = "";
 let currentResourceType = "video";
-
 
 /* =========================================
    HELPERS
@@ -1189,7 +1162,6 @@ function formatGrade(grade) {
   return "YOUR GRADE";
 }
 
-
 /* =========================================
    RESOURCE ICONS
 ========================================= */
@@ -1219,7 +1191,6 @@ const VIDEO_ICON = `
   <rect x="3" y="4" width="18" height="16" rx="3"/>
   <path d="M10 8l6 4-6 4z"/>
 </svg>`;
-
 
 /* =========================================
    FUTURISTIC TOPIC GRAPHICS
@@ -1300,7 +1271,6 @@ function renderTopics() {
     grid.appendChild(card);
   });
 }
-
 
 /* =========================================
    AUTHENTICATION
@@ -1415,7 +1385,6 @@ async function initialiseLearner() {
   }
 }
 
-
 /* =========================================
    MAIN NAVIGATION
 ========================================= */
@@ -1444,7 +1413,6 @@ function showMySpace() {
   window.scrollTo({ top:0, behavior:"smooth" });
 }
 
-
 /* =========================================
    OPEN TOPIC
 ========================================= */
@@ -1466,7 +1434,6 @@ async function openTopic(topic) {
 
   window.scrollTo({ top:0, behavior:"smooth" });
 }
-
 
 /* =========================================
    OPEN A RESOURCE CATEGORY PAGE
@@ -1512,14 +1479,12 @@ document.querySelectorAll(".resource-choice").forEach(button => {
 
 });
 
-
 /* =========================================
    RETURN TO TOPIC RESOURCE CATEGORIES
 ========================================= */
 
 document.getElementById("back-to-resources").addEventListener("click", () => {
 
-  // Stop any playing videos before leaving the resource page.
   document.querySelectorAll(".video-player").forEach(video => {
     video.pause();
     video.removeAttribute("src");
@@ -1535,7 +1500,6 @@ document.getElementById("back-to-resources").addEventListener("click", () => {
   window.scrollTo({ top:0, behavior:"smooth" });
 
 });
-
 
 /* =========================================
    LOAD LEARNING RESOURCES
@@ -1706,7 +1670,6 @@ async function loadResources() {
 
     list.appendChild(card);
 
-    // Video playback is activated only when the learner presses PLAY.
     if (currentResourceType === "video" && resourceLink) {
 
       const playButton = card.querySelector(".play-resource");
@@ -1731,7 +1694,6 @@ async function loadResources() {
   }
 
 }
-
 
 /* =========================================
    MY SPACE — CHECKLIST DOCUMENTS
@@ -1817,7 +1779,6 @@ async function loadLearnerDocuments() {
 
 }
 
-
 /* =========================================
    BUTTON EVENTS
 ========================================= */
@@ -1864,7 +1825,6 @@ document.getElementById("logoutButton").addEventListener(
   }
 );
 
-
 /* =========================================
    SESSION MONITORING
 ========================================= */
@@ -1877,7 +1837,6 @@ db.auth.onAuthStateChange((event) => {
 
 });
 
-
 /* =========================================
    START
 ========================================= */
@@ -1888,3 +1847,4 @@ initialiseLearner();
 
 </body>
 </html>
+ 
