@@ -3108,6 +3108,54 @@ footer strong {
   document.addEventListener("DOMContentLoaded", updateSignOutVisibility);
 })();
 </script>
+  <style>
+#message {
+  display: none;
+}
+</style>
+
+<script>
+(function () {
+  function setupMessageDisplay() {
+    const message = document.getElementById("message");
+
+    if (!message) return;
+
+    // Hide the initial welcome/loading message.
+    if (
+      message.textContent.trim().includes("Welcome back") ||
+      message.textContent.trim().includes("Loading administration records")
+    ) {
+      message.textContent = "";
+    }
+
+    message.style.display = "none";
+
+    // Show messages only when an action produces new content.
+    const observer = new MutationObserver(function () {
+      const text = message.textContent.trim();
+
+      if (text) {
+        message.style.display = "block";
+      } else {
+        message.style.display = "none";
+      }
+    });
+
+    observer.observe(message, {
+      childList: true,
+      subtree: true,
+      characterData: true
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupMessageDisplay);
+  } else {
+    setupMessageDisplay();
+  }
+})();
+</script>
 </body>
 </html>
 
