@@ -76,8 +76,8 @@ main{
 }
 
 h1,h2,h3,p{margin-top:0}
-
 h2{font-size:19px;margin-bottom:8px}
+h3{font-size:15px;margin-bottom:12px}
 
 .small{
   color:var(--muted);
@@ -352,6 +352,7 @@ th{
   align-items:center;
   justify-content:center;
   font-size:20px;
+  flex-shrink:0;
 }
 
 .document-name{
@@ -396,6 +397,58 @@ th{
   color:var(--deep);
   line-height:1.6;
   margin-bottom:17px;
+}
+
+.resource-status{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:bold;
+}
+
+.resource-published{
+  background:#e5f5e9;
+  color:#176b45;
+}
+
+.resource-unpublished{
+  background:#fff3df;
+  color:#946000;
+}
+
+.resource-meta{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+  margin-top:6px;
+}
+
+.resource-actions{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+
+.resource-actions button{
+  padding:9px 12px;
+  font-size:11px;
+}
+
+.resource-actions .resource-delete{
+  background:#fff0f0;
+  color:var(--red);
+}
+
+.resource-actions .resource-toggle{
+  background:#edf3ef;
+  color:var(--deep);
+}
+
+.resource-actions .resource-view{
+  background:var(--green);
+  color:white;
 }
 
 footer{
@@ -479,22 +532,14 @@ footer{
     <form id="loginForm">
 
       <label>Email Address</label>
-      <input
-        id="email"
-        type="email"
-        required
+      <input id="email" type="email" required
         autocomplete="username"
-        placeholder="Administrator email"
-      >
+        placeholder="Administrator email">
 
       <label>Password</label>
-      <input
-        id="password"
-        type="password"
-        required
+      <input id="password" type="password" required
         autocomplete="current-password"
-        placeholder="Your password"
-      >
+        placeholder="Your password">
 
       <button id="loginButton" class="primary-button" type="submit">
         Sign In
@@ -514,7 +559,7 @@ footer{
     <h1>Welcome, Mr Tshiamo Sole.</h1>
     <p>
       Your PowerPlay administration space.
-      Manage learners, access codes and platform access from here.
+      Manage learners, access codes, individual spaces and learning materials.
     </p>
   </div>
 
@@ -707,11 +752,7 @@ footer{
           accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         >
 
-        <button
-          id="uploadDocumentButton"
-          class="primary-button"
-          type="button"
-        >
+        <button id="uploadDocumentButton" class="primary-button" type="button">
           Upload Checklist
         </button>
 
@@ -729,6 +770,169 @@ footer{
           <p class="small">Select a learner to view documents.</p>
         </div>
 
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- POWERPLAY LEARNING LIBRARY -->
+
+  <div class="card" id="learningLibrarySection">
+
+    <h2>PowerPlay Learning Library</h2>
+
+    <p class="small">
+      Upload and manage videos, notes and worksheets.
+      Resources can be uploaded directly or linked from Google Drive.
+    </p>
+
+    <div class="upload-info">
+      <strong>Learning resource storage</strong><br>
+      Uploaded resources are stored in the private powerplay-learning bucket.
+      Maximum file size: 100 MB. Larger videos can be hosted on Google Drive.
+    </div>
+
+    <div class="document-panel">
+
+      <h3>Add Learning Resource</h3>
+
+      <label>Academic Grade</label>
+      <select id="resourceGrade">
+        <option value="Grade 12">Grade 12</option>
+        <option value="Grade 11">Grade 11</option>
+      </select>
+
+      <label>Learning Topic</label>
+
+      <select id="resourceTopic">
+        <option value="">Select a topic</option>
+      </select>
+
+      <input
+        id="resourceCustomTopic"
+        class="hidden"
+        type="text"
+        maxlength="200"
+        placeholder="Enter the Grade 11 topic name"
+      >
+
+      <p class="small" id="topicHelp">
+        Select the topic where this resource belongs.
+      </p>
+
+      <label>Resource Category</label>
+      <select id="resourceType">
+        <option value="video">Videos</option>
+        <option value="note">Notes</option>
+        <option value="worksheet">Worksheets</option>
+      </select>
+
+      <label>Resource Title</label>
+      <input
+        id="resourceTitle"
+        type="text"
+        maxlength="200"
+        placeholder="Enter resource title"
+      >
+
+      <label>Description (Optional)</label>
+      <input
+        id="resourceDescription"
+        type="text"
+        maxlength="500"
+        placeholder="Brief description"
+      >
+
+      <label>Resource Source</label>
+      <select id="resourceSource">
+        <option value="upload">Upload a file</option>
+        <option value="drive">Google Drive link</option>
+      </select>
+
+      <div id="resourceUploadArea">
+
+        <label>Select File</label>
+
+        <input
+          id="resourceFile"
+          type="file"
+          accept="video/mp4,video/webm,.pdf,.doc,.docx,.xlsx,.pptx"
+        >
+
+      </div>
+
+      <div id="resourceDriveArea" class="hidden">
+
+        <label>Google Drive URL</label>
+
+        <input
+          id="resourceDriveUrl"
+          type="url"
+          placeholder="https://drive.google.com/..."
+        >
+
+        <p class="small">
+          Ensure the Google Drive file is shared with the intended learners.
+        </p>
+
+      </div>
+
+      <label>Display Order</label>
+      <input
+        id="resourceOrder"
+        type="number"
+        value="0"
+        min="0"
+      >
+
+      <button
+        id="saveResourceButton"
+        class="primary-button"
+        type="button"
+      >
+        Save Learning Resource
+      </button>
+
+    </div>
+
+    <!-- EXISTING RESOURCES -->
+
+    <div class="document-panel">
+
+      <h3>Manage Existing Resources</h3>
+
+      <div class="grid">
+
+        <div>
+          <label>Filter by Grade</label>
+          <select id="filterResourceGrade">
+            <option value="Grade 12">Grade 12</option>
+            <option value="Grade 11">Grade 11</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Filter by Topic</label>
+          <select id="filterResourceTopic">
+            <option value="">All Topics</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Filter by Category</label>
+          <select id="filterResourceType">
+            <option value="">All Categories</option>
+            <option value="video">Videos</option>
+            <option value="note">Notes</option>
+            <option value="worksheet">Worksheets</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div id="learningResourceList">
+        <p class="small">Learning resources will appear here.</p>
       </div>
 
     </div>
@@ -765,8 +969,28 @@ const db = window.supabase.createClient(
 const $ = id => document.getElementById(id);
 
 const STORAGE_BUCKET = "learner-space";
+const LEARNING_BUCKET = "powerplay-learning";
 
 let learnerCache = [];
+let resourceCache = [];
+
+
+/* GRADE 12 TOPICS */
+
+const GRADE12_TOPICS = [
+  "Companies: Concepts & Unique Transactions",
+  "Companies: Final Accounts & Adjustments",
+  "Financial Statements & Cash Flow",
+  "Companies: Analysis & Interpretation",
+  "Inventory Valuation",
+  "Fixed Assets",
+  "Internal Control & Auditing",
+  "Cost Accounting (Manufacturing)",
+  "Reconciliations",
+  "Value-Added Tax (VAT)",
+  "Budgeting",
+  "Revision & Examination Preparation"
+];
 
 
 /* NOTIFICATIONS */
@@ -774,6 +998,10 @@ let learnerCache = [];
 function showMessage(message) {
   $("message").textContent = message;
   $("message").classList.remove("hidden");
+  $("message").scrollIntoView({
+    behavior:"smooth",
+    block:"nearest"
+  });
 }
 
 function hideMessage() {
@@ -809,6 +1037,7 @@ async function checkSession() {
   const {data,error} = await db.auth.getSession();
 
   if(error) {
+    showDashboard(false);
     showMessage(error.message);
     return;
   }
@@ -816,6 +1045,7 @@ async function checkSession() {
   if(data.session) {
     showDashboard(true);
     await loadLearners();
+    await loadLearningResources();
   } else {
     showDashboard(false);
   }
@@ -850,9 +1080,10 @@ $("loginForm").addEventListener("submit",async event => {
   }
 
   showDashboard(true);
-  showMessage("Welcome back. Loading learner records...");
+  showMessage("Welcome back. Loading administration records...");
 
   await loadLearners();
+  await loadLearningResources();
 
 });
 
@@ -1146,11 +1377,8 @@ $("documentLearner").addEventListener("change",async () => {
   const learnerId = $("documentLearner").value;
 
   if(!learnerId) {
-
     $("documentUploadArea").classList.add("hidden");
-
     return;
-
   }
 
   const learner = learnerCache.find(
@@ -1265,19 +1493,13 @@ async function loadLearnerDocuments(learnerId) {
 }
 
 
-/* VALIDATE DOCUMENT */
+/* VALIDATE CHECKLIST */
 
 function validateDocument(file) {
 
   if(!file) {
     throw new Error("Please select a document first.");
   }
-
-  const allowedTypes = [
-    "application/pdf",
-    "application/msword",
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-  ];
 
   const extension = file.name.split(".").pop().toLowerCase();
 
@@ -1336,8 +1558,6 @@ $("uploadDocumentButton").addEventListener("click",async () => {
       crypto.randomUUID() + "-" +
       safeName;
 
-    /* UPLOAD TO PRIVATE STORAGE */
-
     const {error:uploadError} = await db.storage
       .from(STORAGE_BUCKET)
       .upload(storagePath,file,{
@@ -1346,8 +1566,6 @@ $("uploadDocumentButton").addEventListener("click",async () => {
       });
 
     if(uploadError) throw uploadError;
-
-    /* SAVE DOCUMENT INFORMATION */
 
     const {error:recordError} = await db
       .from("learner_space_documents")
@@ -1415,11 +1633,7 @@ $("documentList").addEventListener("click",async event => {
       throw new Error("Unable to generate document link.");
     }
 
-    window.open(
-      data.signedUrl,
-      "_blank",
-      "noopener,noreferrer"
-    );
+    window.open(data.signedUrl,"_blank","noopener,noreferrer");
 
   } catch(error) {
 
@@ -1454,15 +1668,11 @@ $("documentList").addEventListener("click",async event => {
 
   try {
 
-    /* DELETE STORAGE OBJECT FIRST */
-
     const {error:storageError} = await db.storage
       .from(STORAGE_BUCKET)
       .remove([path]);
 
     if(storageError) throw storageError;
-
-    /* DELETE DOCUMENT RECORD */
 
     const {error:recordError} = await db
       .from("learner_space_documents")
@@ -1497,9 +1707,683 @@ $("documentList").addEventListener("click",async event => {
 });
 
 
-/* REFRESH RECORDS */
+/* =====================================================
+   LEARNING LIBRARY MANAGER
+===================================================== */
+
+
+/* TOPIC SELECTOR */
+
+function updateResourceTopics() {
+
+  const grade = $("resourceGrade").value;
+  const select = $("resourceTopic");
+  const custom = $("resourceCustomTopic");
+
+  if(grade === "Grade 12") {
+
+    select.classList.remove("hidden");
+    custom.classList.add("hidden");
+
+    select.innerHTML =
+      '<option value="">Select a Grade 12 topic</option>' +
+      GRADE12_TOPICS.map(topic =>
+        `<option value="${escapeHTML(topic)}">${escapeHTML(topic)}</option>`
+      ).join("");
+
+    $("topicHelp").textContent =
+      "Choose one of the 12 Grade 12 learning sections.";
+
+  } else {
+
+    select.classList.add("hidden");
+    custom.classList.remove("hidden");
+
+    $("topicHelp").textContent =
+      "Enter the Grade 11 topic name. Use the same topic name consistently.";
+
+  }
+
+}
+
+
+$("resourceGrade").addEventListener(
+  "change",
+  updateResourceTopics
+);
+
+
+/* SOURCE SELECTOR */
+
+$("resourceSource").addEventListener("change",() => {
+
+  const source = $("resourceSource").value;
+
+  $("resourceUploadArea").classList.toggle(
+    "hidden",
+    source !== "upload"
+  );
+
+  $("resourceDriveArea").classList.toggle(
+    "hidden",
+    source !== "drive"
+  );
+
+});
+
+
+/* FILE MIME TYPES */
+
+function getResourceMimeType(file) {
+
+  const extension = file.name.split(".").pop().toLowerCase();
+
+  const mimeTypes = {
+    mp4:"video/mp4",
+    webm:"video/webm",
+    pdf:"application/pdf",
+    doc:"application/msword",
+    docx:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    xlsx:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    pptx:"application/vnd.openxmlformats-officedocument.presentationml.presentation"
+  };
+
+  return mimeTypes[extension] || file.type;
+
+}
+
+
+/* VALIDATE RESOURCE FILE */
+
+function validateResourceFile(file) {
+
+  if(!file) {
+    throw new Error("Please select a file to upload.");
+  }
+
+  const extension = file.name.split(".").pop().toLowerCase();
+
+  const allowed = [
+    "mp4","webm","pdf","doc","docx","xlsx","pptx"
+  ];
+
+  if(!allowed.includes(extension)) {
+    throw new Error(
+      "Supported formats: MP4, WEBM, PDF, DOC, DOCX, XLSX and PPTX."
+    );
+  }
+
+  if(file.size === 0) {
+    throw new Error("The selected file is empty.");
+  }
+
+  if(file.size > 100 * 1024 * 1024) {
+    throw new Error("The file exceeds the 100 MB limit.");
+  }
+
+  const mime = getResourceMimeType(file);
+
+  if(!mime) {
+    throw new Error("Unable to identify the file type.");
+  }
+
+  return mime;
+
+}
+
+
+/* VALIDATE GOOGLE DRIVE LINK */
+
+function validateDriveUrl(value) {
+
+  let url;
+
+  try {
+    url = new URL(value);
+  } catch {
+    throw new Error("Please enter a valid Google Drive URL.");
+  }
+
+  const allowedHosts = [
+    "drive.google.com",
+    "docs.google.com"
+  ];
+
+  if(
+    url.protocol !== "https:" ||
+    !allowedHosts.includes(url.hostname)
+  ) {
+    throw new Error(
+      "Please use a valid Google Drive or Google Docs link."
+    );
+  }
+
+  return url.toString();
+
+}
+
+
+/* SAVE LEARNING RESOURCE */
+
+$("saveResourceButton").addEventListener("click",async () => {
+
+  hideMessage();
+
+  const button = $("saveResourceButton");
+
+  let uploadedPath = null;
+
+  try {
+
+    const grade = $("resourceGrade").value;
+
+    const topic = grade === "Grade 12"
+      ? $("resourceTopic").value
+      : $("resourceCustomTopic").value.trim();
+
+    const contentType = $("resourceType").value;
+    const sourceType = $("resourceSource").value;
+    const title = $("resourceTitle").value.trim();
+    const description = $("resourceDescription").value.trim();
+    const order = Number($("resourceOrder").value) || 0;
+
+    if(!topic) {
+      throw new Error("Please select or enter a learning topic.");
+    }
+
+    if(!title) {
+      throw new Error("Please enter a resource title.");
+    }
+
+    if(!["video","note","worksheet"].includes(contentType)) {
+      throw new Error("Invalid resource category.");
+    }
+
+    button.disabled = true;
+    button.textContent = "Saving Resource...";
+
+    let storagePath = null;
+    let externalUrl = null;
+
+    /* DIRECT FILE UPLOAD */
+
+    if(sourceType === "upload") {
+
+      const file = $("resourceFile").files[0];
+      const mimeType = validateResourceFile(file);
+
+      const safeName = file.name
+        .normalize("NFKD")
+        .replace(/[^a-zA-Z0-9._-]/g,"_")
+        .slice(-120);
+
+      storagePath =
+        grade.replace(/\s+/g,"-") + "/" +
+        crypto.randomUUID() + "-" +
+        safeName;
+
+      const {error:uploadError} = await db.storage
+        .from(LEARNING_BUCKET)
+        .upload(storagePath,file,{
+          contentType:mimeType,
+          upsert:false
+        });
+
+      if(uploadError) throw uploadError;
+
+      uploadedPath = storagePath;
+
+    }
+
+    /* GOOGLE DRIVE LINK */
+
+    else if(sourceType === "drive") {
+
+      externalUrl = validateDriveUrl(
+        $("resourceDriveUrl").value.trim()
+      );
+
+    } else {
+
+      throw new Error("Please select a valid resource source.");
+
+    }
+
+    /* SAVE RESOURCE RECORD */
+
+    const resourceRecord = {
+      id:crypto.randomUUID(),
+      grade:grade,
+      topic:topic,
+      content_type:contentType,
+      title:title,
+      description:description || null,
+      source_type:sourceType,
+      storage_path:storagePath,
+      external_url:externalUrl,
+      display_order:order,
+      is_published:false
+    };
+
+    const {error:recordError} = await db
+      .from("learning_resources")
+      .insert(resourceRecord);
+
+    if(recordError) {
+
+      if(uploadedPath) {
+        await db.storage
+          .from(LEARNING_BUCKET)
+          .remove([uploadedPath]);
+      }
+
+      throw recordError;
+
+    }
+
+    $("resourceTitle").value = "";
+    $("resourceDescription").value = "";
+    $("resourceFile").value = "";
+    $("resourceDriveUrl").value = "";
+    $("resourceOrder").value = "0";
+
+    showMessage(
+      "Resource saved successfully. It is currently unpublished."
+    );
+
+    await loadLearningResources();
+
+  } catch(error) {
+
+    showMessage("Resource save failed: " + error.message);
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Save Learning Resource";
+
+  }
+
+});
+
+
+/* LOAD LEARNING RESOURCES */
+
+async function loadLearningResources() {
+
+  $("learningResourceList").innerHTML =
+    '<p class="small">Loading learning resources...</p>';
+
+  try {
+
+    const {data,error} = await db
+      .from("learning_resources")
+      .select("*")
+      .order("grade")
+      .order("topic")
+      .order("display_order")
+      .order("created_at",{ascending:false});
+
+    if(error) throw error;
+
+    resourceCache = data || [];
+
+    updateResourceTopicFilter();
+    renderLearningResources();
+
+  } catch(error) {
+
+    $("learningResourceList").innerHTML =
+      '<p class="small">Could not load learning resources.</p>';
+
+    showMessage(
+      "Learning library loading failed: " + error.message
+    );
+
+  }
+
+}
+
+
+/* UPDATE TOPIC FILTER */
+
+function updateResourceTopicFilter() {
+
+  const grade = $("filterResourceGrade").value;
+  const filter = $("filterResourceTopic");
+  const previous = filter.value;
+
+  const topics = [
+    ...new Set(
+      resourceCache
+        .filter(resource => resource.grade === grade)
+        .map(resource => resource.topic)
+    )
+  ].sort();
+
+  filter.innerHTML =
+    '<option value="">All Topics</option>' +
+    topics.map(topic =>
+      `<option value="${escapeHTML(topic)}">${escapeHTML(topic)}</option>`
+    ).join("");
+
+  if(topics.includes(previous)) {
+    filter.value = previous;
+  }
+
+}
+
+
+/* RENDER RESOURCE LIST */
+
+function renderLearningResources() {
+
+  const grade = $("filterResourceGrade").value;
+  const topic = $("filterResourceTopic").value;
+  const type = $("filterResourceType").value;
+
+  const filtered = resourceCache.filter(resource => {
+
+    return resource.grade === grade &&
+      (!topic || resource.topic === topic) &&
+      (!type || resource.content_type === type);
+
+  });
+
+  if(filtered.length === 0) {
+
+    $("learningResourceList").innerHTML = `
+      <p class="small">
+        No learning resources found for these filters.
+      </p>
+    `;
+
+    return;
+
+  }
+
+  $("learningResourceList").innerHTML = filtered.map(resource => {
+
+    const category = {
+      video:"VIDEO",
+      note:"NOTE",
+      worksheet:"WORKSHEET"
+    }[resource.content_type] || resource.content_type;
+
+    const published = resource.is_published;
+
+    const source = resource.source_type === "upload"
+      ? "Uploaded file"
+      : "Google Drive";
+
+    return `
+
+      <div class="document-item">
+
+        <div class="document-info">
+
+          <div class="document-icon">
+            ${
+              resource.content_type === "video"
+                ? "▶"
+                : resource.content_type === "note"
+                ? "📘"
+                : "📝"
+            }
+          </div>
+
+          <div>
+
+            <div class="document-name">
+              ${escapeHTML(resource.title)}
+            </div>
+
+            <div class="resource-meta">
+              ${escapeHTML(resource.grade)} ·
+              ${escapeHTML(resource.topic)} ·
+              ${category} ·
+              ${source}
+            </div>
+
+            ${
+              resource.description
+                ? `<div class="resource-meta">${escapeHTML(resource.description)}</div>`
+                : ""
+            }
+
+            <div style="margin-top:8px">
+              <span class="resource-status ${
+                published
+                  ? "resource-published"
+                  : "resource-unpublished"
+              }">
+                ${published ? "PUBLISHED" : "UNPUBLISHED"}
+              </span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="resource-actions">
+
+          <button
+            class="resource-view"
+            data-resource-view="${escapeHTML(resource.id)}"
+          >
+            View
+          </button>
+
+          <button
+            class="resource-toggle"
+            data-resource-toggle="${escapeHTML(resource.id)}"
+            data-published="${published ? "true" : "false"}"
+          >
+            ${published ? "Unpublish" : "Publish"}
+          </button>
+
+          <button
+            class="resource-delete"
+            data-resource-delete="${escapeHTML(resource.id)}"
+          >
+            Delete
+          </button>
+
+        </div>
+
+      </div>
+
+    `;
+
+  }).join("");
+
+}
+
+
+/* RESOURCE FILTERS */
+
+$("filterResourceGrade").addEventListener("change",() => {
+  updateResourceTopicFilter();
+  renderLearningResources();
+});
+
+$("filterResourceTopic").addEventListener("change",renderLearningResources);
+
+$("filterResourceType").addEventListener("change",renderLearningResources);
+
+
+/* RESOURCE ACTIONS */
+
+$("learningResourceList").addEventListener("click",async event => {
+
+  const viewButton = event.target.closest("[data-resource-view]");
+  const toggleButton = event.target.closest("[data-resource-toggle]");
+  const deleteButton = event.target.closest("[data-resource-delete]");
+
+  /* VIEW RESOURCE */
+
+  if(viewButton) {
+
+    const resource = resourceCache.find(
+      item => item.id === viewButton.dataset.resourceView
+    );
+
+    if(!resource) return;
+
+    try {
+
+      if(resource.source_type === "drive") {
+
+        window.open(
+          resource.external_url,
+          "_blank",
+          "noopener,noreferrer"
+        );
+
+      } else {
+
+        const {data,error} = await db.storage
+          .from(LEARNING_BUCKET)
+          .createSignedUrl(resource.storage_path,300);
+
+        if(error) throw error;
+
+        if(!data?.signedUrl) {
+          throw new Error("Unable to generate a file link.");
+        }
+
+        window.open(
+          data.signedUrl,
+          "_blank",
+          "noopener,noreferrer"
+        );
+
+      }
+
+    } catch(error) {
+
+      showMessage("Unable to open resource: " + error.message);
+
+    }
+
+    return;
+
+  }
+
+
+  /* PUBLISH OR UNPUBLISH */
+
+  if(toggleButton) {
+
+    const id = toggleButton.dataset.resourceToggle;
+
+    const resource = resourceCache.find(
+      item => item.id === id
+    );
+
+    if(!resource) return;
+
+    const newStatus = !resource.is_published;
+
+    toggleButton.disabled = true;
+
+    try {
+
+      const {error} = await db
+        .from("learning_resources")
+        .update({is_published:newStatus})
+        .eq("id",id);
+
+      if(error) throw error;
+
+      showMessage(
+        newStatus
+          ? "Resource published successfully."
+          : "Resource unpublished successfully."
+      );
+
+      await loadLearningResources();
+
+    } catch(error) {
+
+      showMessage("Unable to update resource: " + error.message);
+      toggleButton.disabled = false;
+
+    }
+
+    return;
+
+  }
+
+
+  /* DELETE RESOURCE */
+
+  if(deleteButton) {
+
+    const id = deleteButton.dataset.resourceDelete;
+
+    const resource = resourceCache.find(
+      item => item.id === id
+    );
+
+    if(!resource) return;
+
+    if(!confirm(
+      "Permanently delete this learning resource?"
+    )) return;
+
+    deleteButton.disabled = true;
+
+    try {
+
+      /* REMOVE UPLOADED FILE FIRST */
+
+      if(
+        resource.source_type === "upload" &&
+        resource.storage_path
+      ) {
+
+        const {error:storageError} = await db.storage
+          .from(LEARNING_BUCKET)
+          .remove([resource.storage_path]);
+
+        if(storageError) throw storageError;
+
+      }
+
+      /* REMOVE DATABASE RECORD */
+
+      const {error:recordError} = await db
+        .from("learning_resources")
+        .delete()
+        .eq("id",id);
+
+      if(recordError) throw recordError;
+
+      showMessage("Learning resource permanently deleted.");
+
+      await loadLearningResources();
+
+    } catch(error) {
+
+      showMessage("Resource deletion failed: " + error.message);
+      deleteButton.disabled = false;
+
+    }
+
+  }
+
+});
+
+
+/* REFRESH LEARNER RECORDS */
 
 $("refreshButton").addEventListener("click",loadLearners);
+
+
+/* INITIALISE TOPIC SELECTOR */
+
+updateResourceTopics();
 
 
 /* START APPLICATION */
