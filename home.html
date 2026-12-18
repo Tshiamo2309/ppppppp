@@ -4,23 +4,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#d9ff38">
+<meta name="theme-color" content="#f2f3f0">
 <title>PowerPlay — Learner Space</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --lime:#d9ff38;
-  --orange:#ff6338;
-  --purple:#9c79ff;
-  --ink:#171914;
-  --paper:#f5f3e9;
-  --white:#fff;
-  --line:rgba(23,25,20,.15);
   --green:#176b45;
+  --green-dark:#105337;
+  --lime:#d9ff38;
+  --ink:#202720;
+  --muted:#737b73;
+  --paper:#f2f3f0;
+  --white:#ffffff;
+  --line:#e4e8e2;
+  --soft-green:#eaf3ed;
+  --shadow:0 8px 28px rgba(25,55,35,.055);
 }
 
 * {
@@ -30,7 +32,7 @@
 }
 
 body {
-  font-family:'Space Grotesk',sans-serif;
+  font-family:'DM Sans',sans-serif;
   background:var(--paper);
   color:var(--ink);
   min-height:100vh;
@@ -45,15 +47,16 @@ button {
   position:fixed;
   inset:0;
   z-index:9999;
-  background:var(--lime);
+  background:var(--paper);
   display:flex;
   align-items:center;
   justify-content:center;
   flex-direction:column;
   padding:25px;
   text-align:center;
-  font-family:'Syne',sans-serif;
-  font-size:22px;
+  color:var(--green);
+  font-family:'Manrope',sans-serif;
+  font-size:20px;
   font-weight:800;
 }
 
@@ -63,38 +66,38 @@ button {
   width:100%;
   padding:18px;
   background:white;
-  border:1px solid var(--ink);
+  border:1px solid var(--line);
+  border-radius:14px;
   text-align:left;
-  font-family:'DM Mono',monospace;
   font-size:12px;
   font-weight:400;
   line-height:1.8;
   overflow-wrap:anywhere;
+  color:var(--ink);
 }
 
 #page-loading .diagnostic strong {
   display:block;
   margin-bottom:8px;
-  font-family:'Syne',sans-serif;
-  font-size:15px;
+  font-size:14px;
 }
 
 #page-loading .diagnostic button {
   margin-top:15px;
   padding:10px 15px;
-  background:var(--ink);
+  background:var(--green);
   color:white;
   border:0;
-  font-family:'DM Mono',monospace;
-  font-size:11px;
+  border-radius:8px;
 }
 
 header {
+  min-height:76px;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:15px 5%;
-  background:var(--lime);
+  padding:12px 6%;
+  background:var(--white);
   border-bottom:1px solid var(--line);
   gap:15px;
 }
@@ -102,10 +105,12 @@ header {
 .brand {
   display:flex;
   align-items:center;
-  gap:10px;
-  font-family:'Syne',sans-serif;
-  font-size:21px;
+  gap:11px;
+  color:var(--green);
+  font-family:'Manrope',sans-serif;
+  font-size:20px;
   font-weight:800;
+  letter-spacing:-.7px;
 }
 
 .brand img {
@@ -117,82 +122,116 @@ header {
 .header-right {
   display:flex;
   align-items:center;
-  gap:10px;
-}
-
-.header-right button {
-  border:0;
-  background:var(--ink);
-  color:white;
-  padding:11px 15px;
-  font-family:'DM Mono',monospace;
-  font-size:10px;
-  text-transform:uppercase;
-}
-
-.header-right button:hover {
-  background:var(--orange);
-  color:var(--ink);
+  gap:15px;
 }
 
 #learner-name {
-  font-size:12px;
+  font-size:13px;
   font-weight:700;
+  color:var(--ink);
+  display:inline-block;
+}
+
+.header-right button {
+  border:1px solid var(--line);
+  background:white;
+  color:var(--ink);
+  padding:10px 15px;
+  border-radius:9px;
+  font-size:11px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.header-right button:hover {
+  background:var(--green);
+  color:white;
 }
 
 main {
-  max-width:1250px;
+  max-width:1200px;
   margin:auto;
-  padding:45px 6% 80px;
+  padding:48px 6% 85px;
+  min-height:75vh;
 }
 
 .eyebrow {
-  font-family:'DM Mono',monospace;
-  text-transform:uppercase;
-  letter-spacing:2px;
   font-size:10px;
-  color:#777;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:1.8px;
+  color:var(--green);
 }
 
 .page-heading {
+  position:relative;
+  overflow:hidden;
+  background:var(--green);
+  color:white;
+  border-radius:22px;
+  padding:42px;
   margin-bottom:35px;
+  box-shadow:var(--shadow);
+}
+
+.page-heading:after {
+  content:"";
+  position:absolute;
+  width:250px;
+  height:250px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:50%;
+  right:-70px;
+  top:-95px;
+  box-shadow:0 0 0 35px rgba(255,255,255,.035),
+             0 0 0 70px rgba(255,255,255,.025);
+}
+
+.page-heading .eyebrow {
+  color:var(--lime);
 }
 
 .page-heading h1 {
-  font-family:'Syne',sans-serif;
-  font-size:clamp(38px,7vw,76px);
-  line-height:.95;
-  letter-spacing:-3px;
-  margin:12px 0;
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(36px,6vw,65px);
+  line-height:1.04;
+  letter-spacing:-2.5px;
+  margin:15px 0;
+  position:relative;
+  z-index:1;
 }
 
 .page-heading p {
   font-size:14px;
-  line-height:1.7;
-  max-width:550px;
-  color:#555;
+  line-height:1.8;
+  max-width:530px;
+  color:rgba(255,255,255,.8);
+  position:relative;
+  z-index:1;
 }
 
 .navigation {
   display:flex;
-  gap:10px;
-  margin-bottom:35px;
-  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:38px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:15px;
 }
 
 .navigation button {
-  border:1px solid var(--ink);
-  padding:12px 18px;
+  border:0;
+  padding:12px 19px;
+  border-radius:9px;
   background:transparent;
-  color:var(--ink);
-  font-family:'DM Mono',monospace;
-  font-size:11px;
-  text-transform:uppercase;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:700;
+  transition:.2s;
 }
 
 .navigation button.active {
-  background:var(--ink);
-  color:var(--lime);
+  background:var(--green);
+  color:white;
 }
 
 .section-heading {
@@ -200,72 +239,73 @@ main {
   justify-content:space-between;
   align-items:flex-end;
   gap:15px;
-  margin-bottom:22px;
+  margin-bottom:20px;
 }
 
 .section-heading h2 {
-  font-family:'Syne',sans-serif;
-  font-size:clamp(27px,4vw,43px);
-  letter-spacing:-1.5px;
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(24px,4vw,35px);
+  letter-spacing:-1.2px;
+  margin-top:7px;
 }
 
 .section-heading p {
-  color:#777;
+  color:var(--muted);
   font-size:12px;
 }
 
 .topic-grid {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:14px;
+  gap:16px;
 }
 
 .topic-card {
-  min-height:170px;
-  padding:22px;
-  border:1px solid var(--ink);
+  min-height:175px;
+  padding:23px;
+  border:1px solid var(--line);
+  border-radius:17px;
   background:white;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
   text-align:left;
-  transition:.2s;
-  position:relative;
-  overflow:hidden;
-}
-
-.topic-card:nth-child(4n+1) {
-  background:var(--lime);
-}
-
-.topic-card:nth-child(4n+2) {
-  background:var(--purple);
-}
-
-.topic-card:nth-child(4n+3) {
-  background:var(--orange);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+  box-shadow:var(--shadow);
+  color:var(--ink);
 }
 
 .topic-card:hover {
-  transform:translateY(-6px) rotate(-1deg);
-  box-shadow:7px 7px 0 var(--ink);
+  transform:translateY(-4px);
+  border-color:var(--green);
+  box-shadow:0 12px 30px rgba(23,107,69,.11);
 }
 
 .topic-number {
-  font-family:'DM Mono',monospace;
-  font-size:11px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.2px;
+  color:var(--green);
 }
 
 .topic-card strong {
-  font-family:'Syne',sans-serif;
-  font-size:20px;
-  line-height:1.15;
-  max-width:260px;
+  font-family:'Manrope',sans-serif;
+  font-size:18px;
+  line-height:1.35;
+  max-width:270px;
 }
 
 .topic-arrow {
   align-self:flex-end;
-  font-size:24px;
+  width:34px;
+  height:34px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--soft-green);
+  color:var(--green);
+  border-radius:50%;
+  font-size:18px;
 }
 
 #topic-view {
@@ -275,46 +315,125 @@ main {
 .back-button {
   border:0;
   background:transparent;
-  font-family:'DM Mono',monospace;
-  font-size:11px;
-  text-transform:uppercase;
+  color:var(--green);
+  font-size:12px;
+  font-weight:800;
   padding:10px 0;
-  margin-bottom:22px;
+  margin-bottom:25px;
 }
 
 .back-button:hover {
   text-decoration:underline;
 }
 
+.topic-intro {
+  background:white;
+  padding:30px;
+  border-radius:18px;
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  margin-bottom:28px;
+}
+
 .topic-title {
-  font-family:'Syne',sans-serif;
-  font-size:clamp(32px,6vw,58px);
-  letter-spacing:-2px;
-  line-height:1;
-  margin:10px 0 25px;
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(28px,5vw,48px);
+  letter-spacing:-1.8px;
+  line-height:1.12;
+  margin:10px 0 12px;
 }
 
-.resource-tabs {
+.topic-intro p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+
+.resource-choice-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
+  margin-bottom:28px;
+}
+
+.resource-choice {
+  min-height:165px;
+  padding:22px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  background:white;
+  box-shadow:var(--shadow);
+  text-align:left;
   display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-  border-bottom:1px solid var(--line);
-  padding-bottom:15px;
-  margin-bottom:25px;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:.2s;
+  color:var(--ink);
 }
 
-.resource-tabs button {
-  border:1px solid var(--ink);
-  padding:12px 18px;
-  background:transparent;
-  font-family:'DM Mono',monospace;
+.resource-choice:hover,
+.resource-choice.active {
+  border-color:var(--green);
+  background:var(--soft-green);
+  transform:translateY(-3px);
+}
+
+.resource-icon {
+  width:43px;
+  height:43px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border-radius:12px;
+  background:var(--green);
+  color:white;
+  font-size:19px;
+}
+
+.resource-choice strong {
+  font-family:'Manrope',sans-serif;
+  font-size:17px;
+  margin-top:20px;
+}
+
+.resource-choice small {
+  display:block;
+  margin-top:5px;
+  color:var(--muted);
   font-size:11px;
-  text-transform:uppercase;
 }
 
-.resource-tabs button.active {
-  background:var(--ink);
-  color:var(--lime);
+.resource-panel {
+  display:none;
+  margin-top:10px;
+}
+
+.resource-panel.visible {
+  display:block;
+}
+
+.resource-panel-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.resource-panel-heading h2 {
+  font-family:'Manrope',sans-serif;
+  font-size:24px;
+  letter-spacing:-.7px;
+}
+
+.resource-panel-heading button {
+  border:1px solid var(--line);
+  background:white;
+  color:var(--green);
+  padding:9px 13px;
+  border-radius:8px;
+  font-size:11px;
+  font-weight:700;
 }
 
 .resource-list {
@@ -326,57 +445,61 @@ main {
 .resource-card {
   background:white;
   border:1px solid var(--line);
+  border-radius:15px;
   padding:22px;
   min-width:0;
+  box-shadow:var(--shadow);
 }
 
 .resource-card h3 {
-  font-family:'Syne',sans-serif;
-  font-size:21px;
+  font-family:'Manrope',sans-serif;
+  font-size:19px;
   margin:10px 0;
   overflow-wrap:anywhere;
 }
 
 .resource-card p {
   font-size:13px;
-  line-height:1.6;
-  color:#666;
+  line-height:1.7;
+  color:var(--muted);
   margin-bottom:15px;
   overflow-wrap:anywhere;
 }
 
 .resource-type {
-  font-family:'DM Mono',monospace;
   font-size:10px;
+  font-weight:800;
   text-transform:uppercase;
   color:var(--green);
-  letter-spacing:1px;
+  letter-spacing:1.2px;
 }
 
 .resource-action {
   display:inline-block;
   border:0;
-  background:var(--ink);
+  background:var(--green);
   color:white;
   padding:12px 16px;
-  font-family:'DM Mono',monospace;
+  border-radius:8px;
   font-size:10px;
+  font-weight:800;
   text-transform:uppercase;
   text-decoration:none;
 }
 
 .resource-action:hover {
-  background:var(--green);
+  background:var(--green-dark);
 }
 
 .empty-state {
   background:white;
-  border:1px dashed #aaa;
+  border:1px dashed #cbd4cb;
+  border-radius:15px;
   padding:35px 20px;
   text-align:center;
-  color:#777;
+  color:var(--muted);
   font-size:13px;
-  line-height:1.7;
+  line-height:1.8;
   grid-column:1/-1;
 }
 
@@ -385,21 +508,30 @@ main {
 }
 
 .space-heading {
-  font-family:'Syne',sans-serif;
-  font-size:clamp(35px,6vw,60px);
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(35px,6vw,55px);
   letter-spacing:-2px;
-  margin:10px 0 25px;
+  margin:10px 0 12px;
+}
+
+.space-description {
+  font-size:14px;
+  line-height:1.8;
+  margin-bottom:28px;
+  color:var(--muted);
 }
 
 .document-card {
   background:white;
   border:1px solid var(--line);
-  padding:22px;
+  border-radius:14px;
+  padding:20px;
   margin-bottom:12px;
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:15px;
+  box-shadow:var(--shadow);
 }
 
 .document-card strong {
@@ -409,7 +541,7 @@ main {
 
 .document-card small {
   display:block;
-  color:#777;
+  color:var(--muted);
   margin-top:6px;
   font-size:11px;
 }
@@ -417,8 +549,9 @@ main {
 .status-message {
   padding:15px;
   margin:15px 0;
-  background:#fff;
+  background:white;
   border:1px solid var(--line);
+  border-radius:10px;
   font-size:13px;
   line-height:1.6;
 }
@@ -428,30 +561,33 @@ main {
 }
 
 footer {
-  background:var(--ink);
-  color:var(--paper);
+  background:var(--green-dark);
+  color:white;
   padding:28px 6%;
   display:flex;
   justify-content:space-between;
+  align-items:center;
   gap:15px;
   flex-wrap:wrap;
 }
 
 footer strong {
-  font-family:'Syne',sans-serif;
-  font-size:25px;
+  font-family:'Manrope',sans-serif;
+  font-size:23px;
+  letter-spacing:-1px;
 }
 
 footer small {
-  font-family:'DM Mono',monospace;
   font-size:9px;
-  color:#bbb;
+  color:rgba(255,255,255,.65);
   text-transform:uppercase;
+  letter-spacing:1px;
 }
 
 @media(max-width:760px) {
   header {
-    padding:13px 5%;
+    padding:12px 5%;
+    min-height:68px;
   }
 
   .brand {
@@ -463,12 +599,35 @@ footer small {
     height:35px;
   }
 
+  .header-right {
+    gap:8px;
+  }
+
   #learner-name {
-    display:none;
+    display:inline-block;
+    max-width:120px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    font-size:11px;
+  }
+
+  .header-right button {
+    padding:9px 10px;
+    font-size:9px;
   }
 
   main {
-    padding:35px 5% 65px;
+    padding:30px 5% 60px;
+  }
+
+  .page-heading {
+    padding:30px 23px;
+    border-radius:17px;
+  }
+
+  .page-heading h1 {
+    letter-spacing:-1.5px;
   }
 
   .topic-grid {
@@ -478,26 +637,59 @@ footer small {
 
   .topic-card {
     min-height:155px;
-    padding:15px;
+    padding:16px;
+    border-radius:14px;
   }
 
   .topic-card strong {
-    font-size:17px;
+    font-size:15px;
+  }
+
+  .section-heading {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .resource-choice-grid {
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+
+  .resource-choice {
+    min-height:115px;
+    padding:17px;
+    border-radius:13px;
+  }
+
+  .resource-choice strong {
+    margin-top:12px;
   }
 
   .resource-list {
     grid-template-columns:1fr;
   }
 
+  .topic-intro {
+    padding:23px;
+  }
+
   .document-card {
     align-items:flex-start;
     flex-direction:column;
+  }
+
+  footer {
+    padding:25px 5%;
   }
 }
 
 @media(max-width:380px) {
   .topic-grid {
     grid-template-columns:1fr;
+  }
+
+  #learner-name {
+    max-width:85px;
   }
 }
 </style>
@@ -527,8 +719,8 @@ footer small {
       <div class="eyebrow">YOUR ACCOUNTING LEARNING SPACE</div>
       <h1>LET'S GET<br>TO WORK.</h1>
       <p>
-        Choose a topic to access its learning materials.
-        Videos, notes and worksheets are organised inside each topic.
+        Welcome to your PowerPlay learning space.
+        Choose a topic to explore your lessons, study notes and worksheets.
       </p>
     </div>
 
@@ -552,23 +744,58 @@ footer small {
   <section id="topic-view">
 
     <button class="back-button" id="back-to-topics">
-      ← Back to my topics
+      ← BACK TO MY TOPICS
     </button>
 
-    <div class="eyebrow" id="selected-grade-label">
-      ACCOUNTING / LEARNING MATERIAL
+    <div class="topic-intro">
+      <div class="eyebrow" id="selected-grade-label">
+        ACCOUNTING / LEARNING MATERIAL
+      </div>
+
+      <h1 class="topic-title" id="selected-topic-title"></h1>
+
+      <p>Choose the learning material you want to access.</p>
     </div>
 
-    <h1 class="topic-title" id="selected-topic-title"></h1>
+    <div class="resource-choice-grid" id="resource-choice-grid">
 
-    <div class="resource-tabs">
-      <button class="active" data-type="video">Videos</button>
-      <button data-type="notes">Notes</button>
-      <button data-type="worksheet">Worksheets</button>
+      <button class="resource-choice" data-type="video">
+        <span class="resource-icon">▶</span>
+        <div>
+          <strong>Video Lessons</strong>
+          <small>Watch your topic lessons</small>
+        </div>
+      </button>
+
+      <button class="resource-choice" data-type="notes">
+        <span class="resource-icon">▤</span>
+        <div>
+          <strong>Study Notes</strong>
+          <small>Access your learning notes</small>
+        </div>
+      </button>
+
+      <button class="resource-choice" data-type="worksheet">
+        <span class="resource-icon">✎</span>
+        <div>
+          <strong>Worksheets</strong>
+          <small>Practise and apply your knowledge</small>
+        </div>
+      </button>
+
     </div>
 
-    <div id="resource-status" class="status-message hidden"></div>
-    <div id="resource-list" class="resource-list"></div>
+    <div id="resource-panel" class="resource-panel">
+
+      <div class="resource-panel-heading">
+        <h2 id="resource-panel-title">Video Lessons</h2>
+        <button id="back-to-resources">← BACK</button>
+      </div>
+
+      <div id="resource-status" class="status-message hidden"></div>
+      <div id="resource-list" class="resource-list"></div>
+
+    </div>
 
   </section>
 
@@ -577,7 +804,7 @@ footer small {
     <div class="eyebrow">YOUR PERSONAL LEARNING AREA</div>
     <h1 class="space-heading">MY SPACE.</h1>
 
-    <p style="font-size:14px;line-height:1.7;margin-bottom:25px;color:#666;">
+    <p class="space-description">
       Your personal checklist and documents will appear here.
     </p>
 
@@ -603,7 +830,7 @@ const SUPABASE_URL =
   "https://rdhovwwtrxtutbwucfqy.supabase.co";
 
 const SUPABASE_ANON_KEY =
-  "sb_publishable_K4lnENZ22gqDzOpqQc-8gA_JScDXQ1J";
+  "sb_publishable_K4lnENZ22gqDzOpqQc-8gA_JQ1";
 
 const RESOURCE_BUCKET = "powerplay-learning";
 const DOCUMENT_BUCKET = "learner-space";
@@ -954,35 +1181,63 @@ async function openTopic(topic) {
   document.getElementById("selected-grade-label").textContent =
     formatGrade(learner.grade) + " / LEARNING MATERIAL";
 
-  currentResourceType = "video";
+  document.getElementById("resource-panel").classList.remove("visible");
+  document.getElementById("resource-list").innerHTML = "";
+  hideStatus("resource-status");
 
-  document.querySelectorAll(".resource-tabs button").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.type === "video"
-    );
+  document.querySelectorAll(".resource-choice").forEach(card => {
+    card.classList.remove("active");
   });
-
-  await loadResources();
 
   window.scrollTo({ top:0, behavior:"smooth" });
 }
 
 
 /* =========================================
-   RESOURCE TABS
+   RESOURCE CATEGORY CARDS
 ========================================= */
 
-document.querySelectorAll(".resource-tabs button").forEach(button => {
+document.querySelectorAll(".resource-choice").forEach(button => {
+
   button.addEventListener("click", async () => {
+
     currentResourceType = button.dataset.type;
 
-    document.querySelectorAll(".resource-tabs button").forEach(tab => {
-      tab.classList.toggle("active", tab === button);
+    document.querySelectorAll(".resource-choice").forEach(card => {
+      card.classList.toggle("active", card === button);
     });
 
+    const titles = {
+      video:"Video Lessons",
+      notes:"Study Notes",
+      worksheet:"Worksheets"
+    };
+
+    document.getElementById("resource-panel-title").textContent =
+      titles[currentResourceType] || "Learning Materials";
+
+    document.getElementById("resource-panel").classList.add("visible");
+
     await loadResources();
+
+    document.getElementById("resource-panel").scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+
   });
+
+});
+
+
+document.getElementById("back-to-resources").addEventListener("click", () => {
+
+  document.getElementById("resource-panel").classList.remove("visible");
+
+  document.querySelectorAll(".resource-choice").forEach(card => {
+    card.classList.remove("active");
+  });
+
 });
 
 
@@ -1060,7 +1315,7 @@ async function loadResources() {
       ) {
         actionHTML = `
           <video controls playsinline
-            style="width:100%;margin-top:15px;background:#111;"
+            style="width:100%;margin-top:15px;background:#111;border-radius:10px;"
             src="${escapeHTML(resourceLink)}">
           </video>
         `;
@@ -1083,8 +1338,8 @@ async function loadResources() {
     }
 
     const typeLabel = {
-      video:"VIDEO",
-      notes:"NOTES",
+      video:"VIDEO LESSON",
+      notes:"STUDY NOTES",
       worksheet:"WORKSHEET"
     }[currentResourceType] || "RESOURCE";
 
@@ -1132,11 +1387,7 @@ async function loadLearnerDocuments() {
   }
 
   if (!data || data.length === 0) {
-    list.innerHTML = `
-      <div class="empty-state">
-        Your personal space is currently empty.
-      </div>
-    `;
+    list.innerHTML = "";
     return;
   }
 
