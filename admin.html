@@ -2932,6 +2932,154 @@ checkSession();
   }
 }
 </style>
+  
+<script>
+/* ==========================================
+   POWERPLAY ADMIN DASHBOARD ADJUSTMENTS
+========================================== */
+
+(function () {
+  function applyPowerPlayAdjustments() {
+    const dashboard = document.getElementById("dashboard");
+    const header = document.querySelector("header");
+
+    if (!dashboard || !header) return;
+
+    /* 1. MOVE SIGN OUT TO THE TOP BANNER */
+    const logoutButton = document.getElementById("logoutButton");
+    const headerLabel = header.querySelector(".header-label");
+
+    if (logoutButton && headerLabel && !header.contains(logoutButton)) {
+      logoutButton.classList.add("pp-header-logout");
+      header.appendChild(logoutButton);
+    }
+
+    /* 2. REMOVE THE OVERVIEW CONTROL CENTRE BANNER */
+    const pageTopbar = dashboard.querySelector(".pp-page-topbar");
+
+    if (pageTopbar) {
+      pageTopbar.remove();
+    }
+
+    /* 3. REMOVE ADMINISTRATOR CONTROLS CARD */
+    dashboard.querySelectorAll(".card").forEach(card => {
+      const heading = card.querySelector("h2");
+
+      if (
+        heading &&
+        heading.textContent.trim().toLowerCase() ===
+        "administrator controls"
+      ) {
+        card.remove();
+      }
+    });
+
+    /* 4. MOVE LEARNER SPACES INTO ASSESSMENTS & MARKS */
+    const spacesCard = document.getElementById("learnerSpaceSection");
+    const assessmentsPage = document.getElementById(
+      "pp-page-assessments"
+    );
+
+    if (spacesCard && assessmentsPage &&
+        !assessmentsPage.contains(spacesCard)) {
+      assessmentsPage.appendChild(spacesCard);
+    }
+
+    /* 5. REMOVE THE SEPARATE LEARNER SPACES MENU ITEM */
+    const spacesNavButton = dashboard.querySelector(
+      '.pp-nav-button[data-page="spaces"]'
+    );
+
+    if (spacesNavButton) {
+      spacesNavButton.remove();
+    }
+
+    /* Remove the now-unused separate page */
+    const spacesPage = document.getElementById("pp-page-spaces");
+
+    if (spacesPage) {
+      spacesPage.remove();
+    }
+
+    /* 6. CORRECT THE FOOTER SLOGAN ON BOTH SCREENS */
+    const footer = document.querySelector("footer");
+
+    if (footer) {
+      footer.innerHTML = `
+        <strong>POWERPLAY EDUCATION</strong>
+        <span> · LEARN. UNDERSTAND. EXCEL.</span>
+        <div class="pp-footer-subtitle">ADMINISTRATION PORTAL</div>
+      `;
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      applyPowerPlayAdjustments
+    );
+  } else {
+    applyPowerPlayAdjustments();
+  }
+})();
+</script>
+
+<style>
+/* TOP BANNER */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* SIGN OUT IN TOP BANNER */
+#logoutButton.pp-header-logout {
+  width: auto;
+  margin-left: auto;
+  padding: 10px 17px;
+  border-radius: 8px;
+  background: #176b45;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* FOOTER SLOGAN */
+footer {
+  text-align: center;
+  padding: 25px 12px 30px;
+  color: #718078;
+  font-size: 11px;
+  letter-spacing: .4px;
+  line-height: 1.8;
+}
+
+footer strong {
+  color: #176b45;
+  font-weight: 700;
+}
+
+.pp-footer-subtitle {
+  color: #929d96;
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+@media(max-width:600px) {
+  header {
+    gap: 8px;
+  }
+
+  #logoutButton.pp-header-logout {
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+}
+</style>
+
 </body>
 </html>
 
