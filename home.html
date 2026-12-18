@@ -4,22 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#174b35">
+<meta name="theme-color" content="#d9ff38">
 
-<title>PowerPlay | Accounting Education</title>
+<title>PowerPlay — Accounting Without Limits</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap');
+
 :root {
-  --green: #174b35;
-  --deep: #103524;
-  --gold: #bd9b55;
-  --text: #202923;
-  --muted: #68736c;
-  --light: #f5f7f5;
+  --lime: #d9ff38;
+  --orange: #ff6338;
+  --purple: #9c79ff;
+  --ink: #171914;
+  --paper: #f5f3e9;
   --white: #ffffff;
-  --border: #e4e9e5;
+  --line: rgba(23,25,20,.18);
 }
 
 * {
@@ -28,11 +29,15 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--white);
-  color: var(--text);
-  line-height: 1.6;
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
 }
 
 a {
@@ -40,299 +45,8 @@ a {
   color: inherit;
 }
 
-.container {
-  width: min(1120px, 90%);
-  margin: auto;
-}
-
-/* NAVIGATION */
-
-header {
-  background: rgba(255,255,255,0.97);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.nav {
-  min-height: 78px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--green);
-  font-weight: 800;
-  font-size: 21px;
-  letter-spacing: 1px;
-}
-
-.brand img {
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.nav-links a:hover {
-  color: var(--green);
-}
-
-.logout {
-  background: var(--green);
-  color: white;
-  border: none;
-  border-radius: 5px;
-  padding: 11px 19px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.logout:hover {
-  background: var(--deep);
-}
-
-/* HERO */
-
-.hero {
-  background: linear-gradient(120deg, #f5f8f5, #ffffff);
-  padding: 85px 0;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
-  align-items: center;
-  gap: 55px;
-}
-
-.eyebrow {
-  color: var(--gold);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font-size: 12px;
-  margin-bottom: 18px;
-}
-
-.hero h1 {
-  color: var(--green);
-  font-size: clamp(36px, 5vw, 58px);
-  line-height: 1.12;
-  margin-bottom: 22px;
-  letter-spacing: -1.5px;
-}
-
-.hero p {
-  color: var(--muted);
-  font-size: 17px;
-  max-width: 570px;
-  margin-bottom: 28px;
-}
-
-.hero-button {
-  display: inline-block;
-  background: var(--green);
-  color: white;
-  padding: 14px 25px;
-  border-radius: 5px;
-  font-weight: 700;
-  font-size: 14px;
-}
-
-.hero-button:hover {
-  background: var(--deep);
-}
-
-.hero-image {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 18px;
-  box-shadow: 0 18px 45px rgba(20,50,30,0.08);
-}
-
-.hero-image img {
-  display: block;
-  width: 100%;
-  max-height: 360px;
-  object-fit: cover;
-  border-radius: 7px;
-}
-
-/* INTRODUCTION */
-
-.intro {
-  padding: 75px 0;
-  text-align: center;
-}
-
-.section-label {
-  color: var(--gold);
-  font-weight: 800;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  font-size: 12px;
-  margin-bottom: 12px;
-}
-
-.section-title {
-  font-size: 32px;
-  color: var(--green);
-  margin-bottom: 18px;
-}
-
-.intro-text {
-  max-width: 720px;
-  margin: auto;
-  color: var(--muted);
-  font-size: 16px;
-}
-
-/* PROGRAMMES */
-
-.programmes {
-  background: var(--light);
-  padding: 80px 0;
-}
-
-.programmes-heading {
-  text-align: center;
-  margin-bottom: 45px;
-}
-
-.programme-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 28px;
-}
-
-.programme-card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 32px;
-  box-shadow: 0 8px 25px rgba(20,50,30,0.035);
-}
-
-.grade-label {
-  color: var(--gold);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.programme-card h3 {
-  color: var(--green);
-  font-size: 29px;
-  margin: 7px 0 10px;
-}
-
-.programme-card p {
-  color: var(--muted);
-  margin-bottom: 25px;
-  font-size: 14px;
-}
-
-.term-list {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-.term-link {
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 15px;
-  font-weight: 700;
-  color: var(--green);
-  background: #fbfcfb;
-  transition: 0.2s;
-}
-
-.term-link:hover {
-  background: var(--green);
-  color: white;
-  border-color: var(--green);
-}
-
-.term-link span {
-  display: block;
-  font-size: 11px;
-  font-weight: 400;
-  opacity: 0.7;
-}
-
-/* LEARNING APPROACH */
-
-.approach {
-  padding: 80px 0;
-}
-
-.approach-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-  margin-top: 35px;
-}
-
-.approach-card {
-  padding: 25px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: white;
-}
-
-.approach-card .number {
-  color: var(--gold);
-  font-size: 25px;
-  font-weight: 800;
-  margin-bottom: 10px;
-}
-
-.approach-card h3 {
-  color: var(--green);
-  margin-bottom: 9px;
-  font-size: 17px;
-}
-
-.approach-card p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-/* FOOTER */
-
-footer {
-  background: var(--deep);
-  color: white;
-  padding: 35px 0;
-  text-align: center;
-}
-
-footer p {
-  font-size: 13px;
-  opacity: 0.8;
-}
-
-.footer-brand {
-  font-weight: 800;
-  letter-spacing: 2px;
-  margin-bottom: 8px;
+button {
+  font: inherit;
 }
 
 /* LOADING */
@@ -340,60 +54,624 @@ footer p {
 #page-loading {
   position: fixed;
   inset: 0;
-  background: white;
-  z-index: 999;
+  z-index: 9999;
+  background: var(--lime);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--green);
-  font-weight: 700;
-  font-size: 15px;
+  font-family: 'Syne', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
 }
 
-/* MOBILE */
+/* NAVIGATION */
 
-@media (max-width: 760px) {
-  .nav {
-    padding: 12px 0;
+.topbar {
+  position: relative;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 19px 5%;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  letter-spacing: -1px;
+  font-size: 21px;
+}
+
+.logo img {
+  width: 43px;
+  height: 43px;
+  object-fit: contain;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.nav-right a {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.nav-right a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.logout {
+  background: var(--ink);
+  color: white;
+  border: 0;
+  padding: 12px 19px;
+  cursor: pointer;
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transform: rotate(-2deg);
+  transition: .2s;
+}
+
+.logout:hover {
+  background: var(--orange);
+  color: var(--ink);
+  transform: rotate(2deg) scale(1.04);
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  min-height: 650px;
+  padding: 85px 7% 75px;
+  overflow: hidden;
+  background: var(--lime);
+}
+
+.hero::after {
+  content: "PP";
+  position: absolute;
+  right: -25px;
+  bottom: -115px;
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(220px, 34vw, 490px);
+  font-weight: 800;
+  letter-spacing: -40px;
+  line-height: 1;
+  opacity: .055;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.kicker {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(64px, 10vw, 135px);
+  font-weight: 800;
+  line-height: .83;
+  letter-spacing: -8px;
+  max-width: 900px;
+}
+
+.hero h1 span {
+  display: block;
+}
+
+.hero h1 .outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink);
+  margin-left: 10%;
+}
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 35px;
+  margin-top: 65px;
+}
+
+.hero-description {
+  max-width: 390px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.hero-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--ink);
+  color: white;
+  padding: 17px 23px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: .2s;
+}
+
+.hero-action:hover {
+  background: var(--orange);
+  color: var(--ink);
+  transform: translateY(-4px);
+}
+
+.hero-action b {
+  font-size: 20px;
+}
+
+/* MOVING STRIP */
+
+.marquee {
+  background: var(--ink);
+  color: var(--lime);
+  overflow: hidden;
+  padding: 15px 0;
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: inline-block;
+  animation: move 28s linear infinite;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+
+.marquee-track span {
+  margin: 0 30px;
+}
+
+@keyframes move {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* INTRO */
+
+.intro {
+  padding: 105px 8%;
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.intro-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.intro h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(38px, 5vw, 67px);
+  line-height: .98;
+  letter-spacing: -3px;
+  margin-top: 17px;
+}
+
+.intro-copy {
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 620px;
+}
+
+.intro-copy strong {
+  background: var(--lime);
+  padding: 1px 5px;
+}
+
+/* FOUNDER */
+
+.founder {
+  background: var(--orange);
+  padding: 70px 8%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.founder-photo {
+  position: relative;
+  max-width: 420px;
+  margin: auto;
+}
+
+.founder-photo img {
+  display: block;
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  filter: grayscale(100%);
+  border: 2px solid var(--ink);
+  box-shadow: 15px 15px 0 var(--lime);
+}
+
+.founder-tag {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--lime);
+  padding: 9px 14px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.founder h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(42px, 6vw, 75px);
+  line-height: .95;
+  letter-spacing: -4px;
+  margin-bottom: 22px;
+}
+
+.founder p {
+  max-width: 460px;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+/* PROGRAMMES */
+
+.learning {
+  padding: 100px 7%;
+  background: var(--paper);
+}
+
+.learning-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  margin-bottom: 65px;
+}
+
+.learning-heading small {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.learning-heading h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(45px, 7vw, 85px);
+  line-height: .9;
+  letter-spacing: -5px;
+  margin-top: 15px;
+}
+
+.learning-heading p {
+  max-width: 260px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* GRADE SECTIONS */
+
+.grade {
+  position: relative;
+  padding: 48px 5%;
+  margin-bottom: 35px;
+  overflow: hidden;
+}
+
+.grade-11 {
+  background: var(--purple);
+  transform: rotate(-.6deg);
+}
+
+.grade-12 {
+  background: var(--lime);
+  transform: rotate(.5deg);
+}
+
+.grade-inner {
+  transform: rotate(0deg);
+}
+
+.grade-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 25px;
+}
+
+.grade-number {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(90px, 16vw, 190px);
+  line-height: .8;
+  letter-spacing: -13px;
+}
+
+.grade-info {
+  max-width: 300px;
+  padding-top: 12px;
+}
+
+.grade-info small {
+  font-family: 'DM Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+.grade-info h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 30px;
+  margin: 9px 0;
+}
+
+.grade-info p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* TERM LINKS */
+
+.term-links {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 55px;
+}
+
+.term {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 120px;
+  padding: 17px;
+  background: var(--ink);
+  color: white;
+  transition: .25s;
+}
+
+.term:hover {
+  background: white;
+  color: var(--ink);
+  transform: translateY(-8px) rotate(-2deg);
+}
+
+.term span {
+  font-family: 'DM Mono', monospace;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.term strong {
+  font-family: 'Syne', sans-serif;
+  font-size: 24px;
+}
+
+.term b {
+  font-size: 20px;
+  align-self: flex-end;
+}
+
+/* PHILOSOPHY */
+
+.philosophy {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 95px 8%;
+  text-align: center;
+}
+
+.philosophy small {
+  font-family: 'DM Mono', monospace;
+  color: var(--lime);
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+.philosophy h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(44px, 8vw, 100px);
+  line-height: .95;
+  letter-spacing: -5px;
+  margin: 25px auto;
+  max-width: 950px;
+}
+
+.philosophy h2 span {
+  color: var(--lime);
+}
+
+.philosophy p {
+  max-width: 550px;
+  margin: auto;
+  line-height: 1.8;
+  color: #c6c8bd;
+}
+
+/* FOOTER */
+
+.footer {
+  padding: 45px 7%;
+  background: var(--lime);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.footer-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.footer small {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 760px) {
+  .topbar {
+    padding: 15px 5%;
     flex-wrap: wrap;
+    gap: 15px;
   }
 
-  .nav-links {
+  .nav-right {
     width: 100%;
     justify-content: space-between;
-    gap: 10px;
-    font-size: 12px;
+    gap: 8px;
   }
 
-  .brand {
-    font-size: 18px;
+  .nav-right a {
+    font-size: 9px;
+  }
+
+  .logout {
+    padding: 10px 12px;
+    font-size: 9px;
   }
 
   .hero {
-    padding: 55px 0;
+    padding: 75px 7% 60px;
+    min-height: auto;
   }
 
-  .hero-grid {
+  .hero h1 {
+    font-size: clamp(57px, 14vw, 95px);
+    letter-spacing: -5px;
+  }
+
+  .hero h1 .outline {
+    margin-left: 4%;
+  }
+
+  .hero-bottom {
+    display: block;
+    margin-top: 45px;
+  }
+
+  .hero-description {
+    margin-bottom: 25px;
+  }
+
+  .intro {
+    padding: 75px 7%;
     grid-template-columns: 1fr;
-    gap: 35px;
+    gap: 30px;
   }
 
-  .hero-image {
-    max-width: 420px;
-    margin: auto;
-  }
-
-  .programme-grid,
-  .approach-grid {
+  .founder {
+    padding: 65px 7%;
     grid-template-columns: 1fr;
+    gap: 45px;
   }
 
-  .section-title {
-    font-size: 27px;
+  .founder-photo img {
+    height: 330px;
   }
 
-  .programme-card {
-    padding: 24px;
+  .learning {
+    padding: 75px 6%;
+  }
+
+  .learning-heading {
+    display: block;
+    margin-bottom: 45px;
+  }
+
+  .learning-heading p {
+    margin-top: 20px;
+  }
+
+  .grade {
+    padding: 35px 6%;
+  }
+
+  .grade-top {
+    display: block;
+  }
+
+  .grade-number {
+    font-size: 125px;
+    margin-bottom: 30px;
+  }
+
+  .grade-info {
+    max-width: 100%;
+  }
+
+  .term-links {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 35px;
+  }
+
+  .term {
+    min-height: 105px;
+  }
+
+  .philosophy {
+    padding: 75px 7%;
+  }
+
+  .footer {
+    display: block;
+    text-align: center;
+  }
+
+  .footer small {
+    display: block;
+    margin-top: 10px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  * {
+    transition-duration: .01ms !important;
   }
 }
 </style>
@@ -401,193 +679,254 @@ footer p {
 
 <body>
 
-<div id="page-loading">Loading PowerPlay...</div>
+<div id="page-loading">POWERPLAY IS LOADING...</div>
 
-<header>
-  <div class="container nav">
+<header class="topbar">
 
-    <a href="home.html" class="brand">
-      <img src="assets/powerplay-logo.png" alt="PowerPlay Logo">
-      <span>POWERPLAY</span>
-    </a>
+  <a href="home.html" class="logo">
+    <img src="assets/powerplay-logo.png" alt="PowerPlay">
+    <span>POWERPLAY</span>
+  </a>
 
-    <nav class="nav-links">
-      <a href="#home">Home</a>
-      <a href="#programmes">Programmes</a>
-      <a href="#approach">Our Approach</a>
-      <button class="logout" id="logoutButton">Sign Out</button>
-    </nav>
+  <nav class="nav-right">
+    <a href="#home">Home</a>
+    <a href="#programmes">Learning</a>
+    <a href="#about">About</a>
+    <button class="logout" id="logoutButton">Sign Out ↗</button>
+  </nav>
 
-  </div>
 </header>
 
 <main>
 
 <section class="hero" id="home">
-  <div class="container hero-grid">
+  <div class="hero-content">
 
-    <div>
-      <div class="eyebrow">Accounting Education</div>
+    <div class="kicker">POWERPLAY / ACCOUNTING EDUCATION / EST. 2026</div>
 
-      <h1>Building confidence through understanding.</h1>
+    <h1>
+      THINK
+      <span class="outline">BEYOND</span>
+      NUMBERS.
+    </h1>
 
-      <p>
-        Welcome to PowerPlay, your Accounting learning space.
-        Access structured learning materials designed to help
-        you understand concepts, strengthen your skills and
-        improve your academic performance.
+    <div class="hero-bottom">
+
+      <p class="hero-description">
+        Accounting is more than numbers on a page.
+        It's logic, decisions, creativity and possibility.
+        Welcome to a different way of learning.
       </p>
 
-      <a href="#programmes" class="hero-button">
-        Explore Learning Materials
+      <a href="#programmes" class="hero-action">
+        ENTER THE LEARNING SPACE <b>↘</b>
       </a>
-    </div>
 
-    <div class="hero-image">
-      <img src="assets/founder.jpg" alt="PowerPlay Educator">
     </div>
-
   </div>
 </section>
 
-<section class="intro">
-  <div class="container">
+<div class="marquee">
+  <div class="marquee-track">
+    <span>LEARN DIFFERENTLY ✳</span>
+    <span>THINK BIGGER ✳</span>
+    <span>MASTER ACCOUNTING ✳</span>
+    <span>MAKE YOUR MOVE ✳</span>
+    <span>LEARN DIFFERENTLY ✳</span>
+    <span>THINK BIGGER ✳</span>
+    <span>MASTER ACCOUNTING ✳</span>
+    <span>MAKE YOUR MOVE ✳</span>
+  </div>
+</div>
 
-    <div class="section-label">Welcome to PowerPlay</div>
+<section class="intro" id="about">
 
-    <h2 class="section-title">Learn. Practise. Improve.</h2>
+  <div>
+    <div class="intro-label">01 / The idea</div>
+    <h2>NOT JUST ANOTHER CLASSROOM.</h2>
+  </div>
 
-    <p class="intro-text">
-      PowerPlay provides Accounting learning resources that
-      support learners throughout the academic year. Our focus
-      is on developing a deeper understanding of Accounting
-      principles through structured lessons and practice.
+  <div class="intro-copy">
+    We believe every learner can develop a strong understanding
+    of Accounting when learning is structured, engaging and
+    practical.
+
+    <br><br>
+
+    PowerPlay brings together <strong>clear explanations,
+    focused practice and purposeful learning</strong> to help
+    you move forward with confidence.
+  </div>
+
+</section>
+
+<section class="founder">
+
+  <div class="founder-photo">
+    <img src="assets/founder.jpg" alt="PowerPlay founder">
+  </div>
+
+  <div>
+    <div class="founder-tag">THE PERSON BEHIND POWERPLAY</div>
+
+    <h2>BUILT ON A PASSION FOR ACCOUNTING.</h2>
+
+    <p>
+      PowerPlay was created with one goal: to make Accounting
+      easier to understand and more accessible to learners.
+
+      <br><br>
+
+      Every resource is designed to encourage understanding,
+      independent thinking and academic progress.
     </p>
-
   </div>
+
 </section>
 
-<section class="programmes" id="programmes">
-  <div class="container">
+<section class="learning" id="programmes">
 
-    <div class="programmes-heading">
-      <div class="section-label">Learning Programmes</div>
-      <h2 class="section-title">Choose Your Grade</h2>
-      <p class="intro-text">
-        Select your grade and access the learning materials
-        available for each term.
-      </p>
+  <div class="learning-heading">
+    <div>
+      <small>02 / Your learning journey</small>
+      <h2>PICK YOUR<br>PLAYGROUND.</h2>
     </div>
 
-    <div class="programme-grid">
+    <p>
+      Two grades. Four terms each.
+      One place to build your Accounting confidence.
+    </p>
+  </div>
 
-      <div class="programme-card">
-        <div class="grade-label">Senior Phase / FET</div>
-        <h3>Grade 11</h3>
-        <p>
-          Strengthen your Accounting foundation and develop
-          the skills needed for advanced Accounting.
-        </p>
+  <!-- GRADE 11 -->
 
-        <div class="term-list">
-          <a class="term-link" href="grade11/term1.html">
-            Term 1 <span>Learning materials</span>
-          </a>
+  <div class="grade grade-11">
+    <div class="grade-inner">
 
-          <a class="term-link" href="grade11/term2.html">
-            Term 2 <span>Learning materials</span>
-          </a>
+      <div class="grade-top">
 
-          <a class="term-link" href="grade11/term3.html">
-            Term 3 <span>Learning materials</span>
-          </a>
+        <div class="grade-number">11</div>
 
-          <a class="term-link" href="grade11/term4.html">
-            Term 4 <span>Learning materials</span>
-          </a>
+        <div class="grade-info">
+          <small>THE FOUNDATION YEAR</small>
+          <h3>GRADE ELEVEN.</h3>
+          <p>
+            Build your knowledge. Sharpen your skills.
+            Get comfortable with the language of Accounting.
+          </p>
         </div>
+
       </div>
 
-      <div class="programme-card">
-        <div class="grade-label">Final School Year</div>
-        <h3>Grade 12</h3>
-        <p>
-          Prepare for your final Accounting examinations
-          through focused learning and consistent practice.
-        </p>
+      <div class="term-links">
 
-        <div class="term-list">
-          <a class="term-link" href="grade12/term1.html">
-            Term 1 <span>Learning materials</span>
-          </a>
+        <a class="term" href="grade11/term1.html">
+          <span>01 / Begin</span>
+          <strong>TERM 01</strong>
+          <b>↗</b>
+        </a>
 
-          <a class="term-link" href="grade12/term2.html">
-            Term 2 <span>Learning materials</span>
-          </a>
+        <a class="term" href="grade11/term2.html">
+          <span>02 / Develop</span>
+          <strong>TERM 02</strong>
+          <b>↗</b>
+        </a>
 
-          <a class="term-link" href="grade12/term3.html">
-            Term 3 <span>Learning materials</span>
-          </a>
+        <a class="term" href="grade11/term3.html">
+          <span>03 / Apply</span>
+          <strong>TERM 03</strong>
+          <b>↗</b>
+        </a>
 
-          <a class="term-link" href="grade12/term4.html">
-            Term 4 <span>Learning materials</span>
-          </a>
-        </div>
+        <a class="term" href="grade11/term4.html">
+          <span>04 / Progress</span>
+          <strong>TERM 04</strong>
+          <b>↗</b>
+        </a>
+
       </div>
-
     </div>
   </div>
+
+  <!-- GRADE 12 -->
+
+  <div class="grade grade-12">
+    <div class="grade-inner">
+
+      <div class="grade-top">
+
+        <div class="grade-number">12</div>
+
+        <div class="grade-info">
+          <small>THE FINAL CHAPTER</small>
+          <h3>GRADE TWELVE.</h3>
+          <p>
+            Go deeper. Think critically. Prepare to take
+            your Accounting knowledge to the next level.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="term-links">
+
+        <a class="term" href="grade12/term1.html">
+          <span>01 / Begin</span>
+          <strong>TERM 01</strong>
+          <b>↗</b>
+        </a>
+
+        <a class="term" href="grade12/term2.html">
+          <span>02 / Develop</span>
+          <strong>TERM 02</strong>
+          <b>↗</b>
+        </a>
+
+        <a class="term" href="grade12/term3.html">
+          <span>03 / Apply</span>
+          <strong>TERM 03</strong>
+          <b>↗</b>
+        </a>
+
+        <a class="term" href="grade12/term4.html">
+          <span>04 / Finish strong</span>
+          <strong>TERM 04</strong>
+          <b>↗</b>
+        </a>
+
+      </div>
+    </div>
+  </div>
+
 </section>
 
-<section class="approach" id="approach">
-  <div class="container">
+<section class="philosophy">
 
-    <div class="programmes-heading">
-      <div class="section-label">The PowerPlay Approach</div>
-      <h2 class="section-title">A Better Way to Learn</h2>
-    </div>
+  <small>03 / THE POWERPLAY MINDSET</small>
 
-    <div class="approach-grid">
+  <h2>
+    DON'T JUST<br>
+    MEMORISE IT.<br>
+    <span>UNDERSTAND IT.</span>
+  </h2>
 
-      <div class="approach-card">
-        <div class="number">01</div>
-        <h3>Understand</h3>
-        <p>
-          Build a clear understanding of Accounting concepts
-          and the principles behind each topic.
-        </p>
-      </div>
+  <p>
+    Real progress happens when you understand why the numbers
+    work, not just where to write them.
+    Learn with purpose. Practise with confidence.
+    Make every lesson count.
+  </p>
 
-      <div class="approach-card">
-        <div class="number">02</div>
-        <h3>Practise</h3>
-        <p>
-          Apply your knowledge through structured exercises
-          and relevant Accounting activities.
-        </p>
-      </div>
-
-      <div class="approach-card">
-        <div class="number">03</div>
-        <h3>Progress</h3>
-        <p>
-          Develop confidence through consistent practice
-          and continuous improvement.
-        </p>
-      </div>
-
-    </div>
-  </div>
 </section>
 
 </main>
 
-<footer>
-  <div class="container">
-    <div class="footer-brand">POWERPLAY</div>
-    <p>Accounting Education</p>
-    <p>© 2026 PowerPlay. All rights reserved.</p>
-  </div>
+<footer class="footer">
+
+  <div class="footer-logo">POWERPLAY.</div>
+
+  <small>ACCOUNTING EDUCATION · LEARN DIFFERENTLY · © 2026</small>
+
 </footer>
 
 <script>
@@ -612,7 +951,8 @@ const supabaseClient = window.supabase.createClient(
 
 async function checkLearnerAccess() {
   try {
-    const { data, error } = await supabaseClient.auth.getSession();
+    const { data, error } =
+      await supabaseClient.auth.getSession();
 
     if (error || !data.session) {
       window.location.replace("index.html");
@@ -639,16 +979,20 @@ async function checkLearnerAccess() {
 document.getElementById("logoutButton").addEventListener(
   "click",
   async function () {
+
     const button = this;
+
     button.disabled = true;
-    button.textContent = "Signing out...";
+    button.textContent = "SIGNING OUT...";
 
     const { error } = await supabaseClient.auth.signOut();
 
     if (error) {
       console.error("Sign out failed:", error);
+
       button.disabled = false;
-      button.textContent = "Sign Out";
+      button.textContent = "Sign Out ↗";
+
       alert("Unable to sign out. Please try again.");
       return;
     }
@@ -665,56 +1009,6 @@ supabaseClient.auth.onAuthStateChange((event) => {
 
 checkLearnerAccess();
 </script>
-
-</body>
-</html>
-/term4.html">Term 4 <span>→</span></a>
-</div>
-</div>
-</div>
-
-<div class="programme-card">
-<div class="card-header">
-<div>
-<small>ACADEMIC PROGRAMME</small>
-<h3>Grade 12</h3>
-</div>
-<div class="card-number">12</div>
-</div>
-
-<div class="card-body">
-<p>Strengthen examination readiness and master advanced Accounting concepts.</p>
-
-<div class="terms">
-<a class="term" href="grade12/term1.html">Term 1 <span>→</span></a>
-<a class="term" href="grade12/term2.html">Term 2 <span>→</span></a>
-<a class="term" href="grade12/term3.html">Term 3 <span>→</span></a>
-<a class="term" href="grade12/term4.html">Term 4 <span>→</span></a>
-</div>
-</div>
-</div>
-
-</div>
-</div>
-</section>
-
-</main>
-
-<footer id="contact">
-<div class="container footer-inner">
-
-<div class="footer-brand">
-POWERPLAY
-<small>LEARN. PRACTICE. EXCEL.</small>
-</div>
-
-<div class="copyright">
-Accounting Education | Grades 11–12<br>
-© 2026 PowerPlay. All rights reserved.
-</div>
-
-</div>
-</footer>
 
 </body>
 </html>
