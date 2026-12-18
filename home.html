@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f2f3f0">
+<meta name="theme-color" content="#d4d7d4">
 <title>PowerPlay — Learner Space</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -14,15 +14,16 @@
 
 :root {
   --green:#176b45;
-  --green-dark:#105337;
+  --green-dark:#103e2b;
   --lime:#d9ff38;
   --ink:#202720;
-  --muted:#737b73;
-  --paper:#f2f3f0;
+  --muted:#727a73;
+  --paper:#d4d7d4;
   --white:#ffffff;
-  --line:#e4e8e2;
-  --soft-green:#eaf3ed;
-  --shadow:0 8px 28px rgba(25,55,35,.055);
+  --line:#c5cac5;
+  --soft-green:#e7eee8;
+  --dark:#202923;
+  --shadow:0 5px 18px rgba(20,40,25,.055);
 }
 
 * {
@@ -38,10 +39,7 @@ body {
   min-height:100vh;
 }
 
-button {
-  font:inherit;
-  cursor:pointer;
-}
+button {font:inherit;cursor:pointer;}
 
 #page-loading {
   position:fixed;
@@ -92,12 +90,12 @@ button {
 }
 
 header {
-  min-height:76px;
+  min-height:72px;
   display:flex;
   justify-content:space-between;
   align-items:center;
   padding:12px 6%;
-  background:var(--white);
+  background:#eceeeb;
   border-bottom:1px solid var(--line);
   gap:15px;
 }
@@ -106,7 +104,7 @@ header {
   display:flex;
   align-items:center;
   gap:11px;
-  color:var(--green);
+  color:var(--green-dark);
   font-family:'Manrope',sans-serif;
   font-size:20px;
   font-weight:800;
@@ -114,8 +112,8 @@ header {
 }
 
 .brand img {
-  width:42px;
-  height:42px;
+  width:40px;
+  height:40px;
   object-fit:contain;
 }
 
@@ -133,11 +131,11 @@ header {
 }
 
 .header-right button {
-  border:1px solid var(--line);
-  background:white;
+  border:1px solid #cbd0cb;
+  background:#fff;
   color:var(--ink);
   padding:10px 15px;
-  border-radius:9px;
+  border-radius:8px;
   font-size:11px;
   font-weight:700;
   transition:.2s;
@@ -151,7 +149,7 @@ header {
 main {
   max-width:1200px;
   margin:auto;
-  padding:48px 6% 85px;
+  padding:38px 6% 75px;
   min-height:75vh;
 }
 
@@ -166,25 +164,38 @@ main {
 .page-heading {
   position:relative;
   overflow:hidden;
-  background:var(--green);
+  background:var(--dark);
   color:white;
-  border-radius:22px;
-  padding:42px;
-  margin-bottom:35px;
+  border-radius:17px;
+  padding:36px 38px;
+  margin-bottom:28px;
   box-shadow:var(--shadow);
+}
+
+.page-heading:before {
+  content:"";
+  position:absolute;
+  width:290px;
+  height:290px;
+  right:-65px;
+  top:-120px;
+  border:1px solid rgba(217,255,56,.25);
+  border-radius:50%;
+  box-shadow:
+    0 0 0 28px rgba(217,255,56,.035),
+    0 0 0 58px rgba(217,255,56,.025),
+    0 0 0 88px rgba(217,255,56,.02);
 }
 
 .page-heading:after {
   content:"";
   position:absolute;
-  width:250px;
-  height:250px;
-  border:1px solid rgba(255,255,255,.13);
-  border-radius:50%;
-  right:-70px;
-  top:-95px;
-  box-shadow:0 0 0 35px rgba(255,255,255,.035),
-             0 0 0 70px rgba(255,255,255,.025);
+  width:130px;
+  height:130px;
+  right:12%;
+  bottom:-90px;
+  background:rgba(23,107,69,.4);
+  transform:rotate(45deg);
 }
 
 .page-heading .eyebrow {
@@ -193,44 +204,44 @@ main {
 
 .page-heading h1 {
   font-family:'Manrope',sans-serif;
-  font-size:clamp(36px,6vw,65px);
-  line-height:1.04;
+  font-size:clamp(35px,6vw,58px);
+  line-height:1.03;
   letter-spacing:-2.5px;
-  margin:15px 0;
+  margin:13px 0;
   position:relative;
   z-index:1;
 }
 
 .page-heading p {
-  font-size:14px;
+  font-size:13px;
   line-height:1.8;
-  max-width:530px;
-  color:rgba(255,255,255,.8);
+  max-width:510px;
+  color:rgba(255,255,255,.72);
   position:relative;
   z-index:1;
 }
 
 .navigation {
   display:flex;
-  gap:8px;
-  margin-bottom:38px;
-  border-bottom:1px solid var(--line);
-  padding-bottom:15px;
+  gap:7px;
+  margin-bottom:32px;
+  border-bottom:1px solid #bfc5bf;
+  padding-bottom:13px;
 }
 
 .navigation button {
   border:0;
-  padding:12px 19px;
-  border-radius:9px;
+  padding:11px 17px;
+  border-radius:7px;
   background:transparent;
-  color:var(--muted);
-  font-size:12px;
-  font-weight:700;
+  color:#626b63;
+  font-size:11px;
+  font-weight:800;
   transition:.2s;
 }
 
 .navigation button.active {
-  background:var(--green);
+  background:var(--green-dark);
   color:white;
 }
 
@@ -239,129 +250,161 @@ main {
   justify-content:space-between;
   align-items:flex-end;
   gap:15px;
-  margin-bottom:20px;
+  margin-bottom:17px;
 }
 
 .section-heading h2 {
   font-family:'Manrope',sans-serif;
-  font-size:clamp(24px,4vw,35px);
-  letter-spacing:-1.2px;
-  margin-top:7px;
+  font-size:clamp(23px,4vw,31px);
+  letter-spacing:-1px;
+  margin-top:6px;
 }
 
 .section-heading p {
-  color:var(--muted);
-  font-size:12px;
+  color:#626b63;
+  font-size:11px;
 }
+
+/* FUTURISTIC TOPIC TILES */
 
 .topic-grid {
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:16px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
 }
 
 .topic-card {
-  min-height:175px;
-  padding:23px;
-  border:1px solid var(--line);
-  border-radius:17px;
-  background:white;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
+  min-height:105px;
+  padding:13px 15px;
+  border:1px solid #c5cbc5;
+  border-radius:11px;
+  background:#eef0ed;
+  display:grid;
+  grid-template-columns:34px minmax(0,1fr) 72px 28px;
+  align-items:center;
+  gap:12px;
   text-align:left;
   transition:transform .2s,box-shadow .2s,border-color .2s;
-  box-shadow:var(--shadow);
+  box-shadow:0 3px 10px rgba(20,40,25,.035);
   color:var(--ink);
+  overflow:hidden;
+  position:relative;
 }
 
 .topic-card:hover {
-  transform:translateY(-4px);
+  transform:translateY(-3px);
   border-color:var(--green);
-  box-shadow:0 12px 30px rgba(23,107,69,.11);
+  box-shadow:0 8px 20px rgba(23,107,69,.1);
+  background:#fff;
 }
 
 .topic-number {
   font-size:10px;
   font-weight:800;
-  letter-spacing:1.2px;
   color:var(--green);
+  background:#dce8df;
+  width:32px;
+  height:32px;
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
 
 .topic-card strong {
   font-family:'Manrope',sans-serif;
-  font-size:18px;
-  line-height:1.35;
-  max-width:270px;
+  font-size:13px;
+  line-height:1.4;
+  font-weight:800;
 }
 
-.topic-arrow {
-  align-self:flex-end;
-  width:34px;
-  height:34px;
+.topic-graphic {
+  height:65px;
+  width:72px;
   display:flex;
   align-items:center;
   justify-content:center;
-  background:var(--soft-green);
-  color:var(--green);
-  border-radius:50%;
-  font-size:18px;
+  border-radius:8px;
+  background:#263b30;
+  overflow:hidden;
+  position:relative;
 }
 
-#topic-view {
-  display:none;
+.topic-graphic svg {
+  width:100%;
+  height:100%;
+  display:block;
 }
+
+.topic-arrow {
+  width:27px;
+  height:27px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#dce8df;
+  color:var(--green);
+  border-radius:50%;
+  font-size:15px;
+  transition:.2s;
+}
+
+.topic-card:hover .topic-arrow {
+  background:var(--lime);
+  color:var(--green-dark);
+  transform:rotate(45deg);
+}
+
+#topic-view {display:none;}
 
 .back-button {
   border:0;
   background:transparent;
-  color:var(--green);
-  font-size:12px;
+  color:var(--green-dark);
+  font-size:11px;
   font-weight:800;
   padding:10px 0;
-  margin-bottom:25px;
+  margin-bottom:20px;
 }
 
-.back-button:hover {
-  text-decoration:underline;
-}
+.back-button:hover {text-decoration:underline;}
 
 .topic-intro {
-  background:white;
-  padding:30px;
-  border-radius:18px;
+  background:#eef0ed;
+  padding:25px;
+  border-radius:13px;
   border:1px solid var(--line);
   box-shadow:var(--shadow);
-  margin-bottom:28px;
+  margin-bottom:22px;
 }
 
 .topic-title {
   font-family:'Manrope',sans-serif;
-  font-size:clamp(28px,5vw,48px);
-  letter-spacing:-1.8px;
+  font-size:clamp(26px,5vw,43px);
+  letter-spacing:-1.5px;
   line-height:1.12;
-  margin:10px 0 12px;
+  margin:9px 0 10px;
 }
 
 .topic-intro p {
   color:var(--muted);
-  font-size:13px;
+  font-size:12px;
   line-height:1.7;
 }
 
 .resource-choice-grid {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:15px;
-  margin-bottom:28px;
+  gap:12px;
+  margin-bottom:25px;
 }
 
 .resource-choice {
-  min-height:165px;
-  padding:22px;
+  min-height:125px;
+  padding:17px;
   border:1px solid var(--line);
-  border-radius:17px;
-  background:white;
+  border-radius:11px;
+  background:#eef0ed;
   box-shadow:var(--shadow);
   text-align:left;
   display:flex;
@@ -374,33 +417,33 @@ main {
 .resource-choice:hover,
 .resource-choice.active {
   border-color:var(--green);
-  background:var(--soft-green);
-  transform:translateY(-3px);
+  background:#e1ebe3;
+  transform:translateY(-2px);
 }
 
 .resource-icon {
-  width:43px;
-  height:43px;
+  width:35px;
+  height:35px;
   display:flex;
   justify-content:center;
   align-items:center;
-  border-radius:12px;
-  background:var(--green);
-  color:white;
-  font-size:19px;
+  border-radius:9px;
+  background:var(--green-dark);
+  color:var(--lime);
+  font-size:17px;
 }
 
 .resource-choice strong {
   font-family:'Manrope',sans-serif;
-  font-size:17px;
-  margin-top:20px;
+  font-size:14px;
+  margin-top:13px;
 }
 
 .resource-choice small {
   display:block;
-  margin-top:5px;
+  margin-top:4px;
   color:var(--muted);
-  font-size:11px;
+  font-size:10px;
 }
 
 .resource-panel {
@@ -408,66 +451,64 @@ main {
   margin-top:10px;
 }
 
-.resource-panel.visible {
-  display:block;
-}
+.resource-panel.visible {display:block;}
 
 .resource-panel-heading {
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:12px;
-  margin-bottom:18px;
+  margin-bottom:16px;
 }
 
 .resource-panel-heading h2 {
   font-family:'Manrope',sans-serif;
-  font-size:24px;
+  font-size:22px;
   letter-spacing:-.7px;
 }
 
 .resource-panel-heading button {
   border:1px solid var(--line);
-  background:white;
+  background:#eef0ed;
   color:var(--green);
   padding:9px 13px;
-  border-radius:8px;
-  font-size:11px;
+  border-radius:7px;
+  font-size:10px;
   font-weight:700;
 }
 
 .resource-list {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;
+  gap:12px;
 }
 
 .resource-card {
-  background:white;
+  background:#eef0ed;
   border:1px solid var(--line);
-  border-radius:15px;
-  padding:22px;
+  border-radius:11px;
+  padding:19px;
   min-width:0;
   box-shadow:var(--shadow);
 }
 
 .resource-card h3 {
   font-family:'Manrope',sans-serif;
-  font-size:19px;
-  margin:10px 0;
+  font-size:17px;
+  margin:9px 0;
   overflow-wrap:anywhere;
 }
 
 .resource-card p {
-  font-size:13px;
+  font-size:12px;
   line-height:1.7;
   color:var(--muted);
-  margin-bottom:15px;
+  margin-bottom:14px;
   overflow-wrap:anywhere;
 }
 
 .resource-type {
-  font-size:10px;
+  font-size:9px;
   font-weight:800;
   text-transform:uppercase;
   color:var(--green);
@@ -477,56 +518,52 @@ main {
 .resource-action {
   display:inline-block;
   border:0;
-  background:var(--green);
+  background:var(--green-dark);
   color:white;
-  padding:12px 16px;
-  border-radius:8px;
-  font-size:10px;
+  padding:11px 14px;
+  border-radius:7px;
+  font-size:9px;
   font-weight:800;
   text-transform:uppercase;
   text-decoration:none;
 }
 
-.resource-action:hover {
-  background:var(--green-dark);
-}
+.resource-action:hover {background:var(--green);}
 
 .empty-state {
-  background:white;
-  border:1px dashed #cbd4cb;
-  border-radius:15px;
-  padding:35px 20px;
+  background:#eef0ed;
+  border:1px dashed #b7c1b8;
+  border-radius:11px;
+  padding:30px 20px;
   text-align:center;
   color:var(--muted);
-  font-size:13px;
+  font-size:12px;
   line-height:1.8;
   grid-column:1/-1;
 }
 
-#my-space-view {
-  display:none;
-}
+#my-space-view {display:none;}
 
 .space-heading {
   font-family:'Manrope',sans-serif;
-  font-size:clamp(35px,6vw,55px);
+  font-size:clamp(32px,6vw,50px);
   letter-spacing:-2px;
-  margin:10px 0 12px;
+  margin:9px 0 10px;
 }
 
 .space-description {
-  font-size:14px;
+  font-size:13px;
   line-height:1.8;
-  margin-bottom:28px;
+  margin-bottom:25px;
   color:var(--muted);
 }
 
 .document-card {
-  background:white;
+  background:#eef0ed;
   border:1px solid var(--line);
-  border-radius:14px;
-  padding:20px;
-  margin-bottom:12px;
+  border-radius:11px;
+  padding:17px;
+  margin-bottom:10px;
   display:flex;
   justify-content:space-between;
   align-items:center;
@@ -534,36 +571,31 @@ main {
   box-shadow:var(--shadow);
 }
 
-.document-card strong {
-  display:block;
-  overflow-wrap:anywhere;
-}
+.document-card strong {display:block;overflow-wrap:anywhere;}
 
 .document-card small {
   display:block;
   color:var(--muted);
   margin-top:6px;
-  font-size:11px;
+  font-size:10px;
 }
 
 .status-message {
-  padding:15px;
-  margin:15px 0;
-  background:white;
+  padding:13px;
+  margin:13px 0;
+  background:#eef0ed;
   border:1px solid var(--line);
-  border-radius:10px;
-  font-size:13px;
+  border-radius:9px;
+  font-size:12px;
   line-height:1.6;
 }
 
-.hidden {
-  display:none !important;
-}
+.hidden {display:none !important;}
 
 footer {
   background:var(--green-dark);
   color:white;
-  padding:28px 6%;
+  padding:25px 6%;
   display:flex;
   justify-content:space-between;
   align-items:center;
@@ -573,7 +605,7 @@ footer {
 
 footer strong {
   font-family:'Manrope',sans-serif;
-  font-size:23px;
+  font-size:22px;
   letter-spacing:-1px;
 }
 
@@ -586,30 +618,21 @@ footer small {
 
 @media(max-width:760px) {
   header {
-    padding:12px 5%;
-    min-height:68px;
+    padding:11px 5%;
+    min-height:65px;
   }
 
-  .brand {
-    font-size:17px;
-  }
-
-  .brand img {
-    width:35px;
-    height:35px;
-  }
-
-  .header-right {
-    gap:8px;
-  }
+  .brand {font-size:16px;}
+  .brand img {width:34px;height:34px;}
+  .header-right {gap:8px;}
 
   #learner-name {
     display:inline-block;
-    max-width:120px;
+    max-width:110px;
     overflow:hidden;
     text-overflow:ellipsis;
     white-space:nowrap;
-    font-size:11px;
+    font-size:10px;
   }
 
   .header-right button {
@@ -617,80 +640,81 @@ footer small {
     font-size:9px;
   }
 
-  main {
-    padding:30px 5% 60px;
-  }
+  main {padding:25px 5% 55px;}
 
   .page-heading {
-    padding:30px 23px;
-    border-radius:17px;
+    padding:27px 22px;
+    border-radius:14px;
+    margin-bottom:23px;
   }
 
-  .page-heading h1 {
-    letter-spacing:-1.5px;
-  }
+  .page-heading h1 {letter-spacing:-1.5px;}
 
   .topic-grid {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px;
+    grid-template-columns:1fr;
+    gap:8px;
   }
 
   .topic-card {
-    min-height:155px;
-    padding:16px;
-    border-radius:14px;
+    min-height:91px;
+    padding:11px 12px;
+    grid-template-columns:32px minmax(0,1fr) 65px 25px;
+    gap:9px;
   }
 
-  .topic-card strong {
-    font-size:15px;
+  .topic-card strong {font-size:12px;}
+
+  .topic-graphic {
+    width:65px;
+    height:57px;
+  }
+
+  .topic-arrow {
+    width:24px;
+    height:24px;
+    font-size:13px;
   }
 
   .section-heading {
     align-items:flex-start;
     flex-direction:column;
+    gap:6px;
   }
 
   .resource-choice-grid {
     grid-template-columns:1fr;
-    gap:10px;
+    gap:8px;
   }
 
   .resource-choice {
-    min-height:115px;
-    padding:17px;
-    border-radius:13px;
+    min-height:95px;
+    padding:14px;
+    border-radius:10px;
   }
 
-  .resource-choice strong {
-    margin-top:12px;
-  }
+  .resource-choice strong {margin-top:9px;}
 
-  .resource-list {
-    grid-template-columns:1fr;
-  }
+  .resource-list {grid-template-columns:1fr;}
 
-  .topic-intro {
-    padding:23px;
-  }
+  .topic-intro {padding:21px;}
 
   .document-card {
     align-items:flex-start;
     flex-direction:column;
   }
 
-  footer {
-    padding:25px 5%;
-  }
+  footer {padding:23px 5%;}
 }
 
-@media(max-width:380px) {
-  .topic-grid {
-    grid-template-columns:1fr;
+@media(max-width:360px) {
+  .topic-card {
+    grid-template-columns:29px minmax(0,1fr) 53px 23px;
+    gap:7px;
   }
 
-  #learner-name {
-    max-width:85px;
-  }
+  .topic-graphic {width:53px;height:52px;}
+  .topic-card strong {font-size:11px;}
+  #learner-name {max-width:75px;}
 }
 </style>
 </head>
@@ -713,105 +737,103 @@ footer small {
 
 <main>
 
-  <section id="dashboard-view">
+<section id="dashboard-view">
 
-    <div class="page-heading">
-      <div class="eyebrow">YOUR ACCOUNTING LEARNING SPACE</div>
-      <h1>LET'S GET<br>TO WORK.</h1>
-      <p>
-        Welcome to your PowerPlay learning space.
-        Choose a topic to explore your lessons, study notes and worksheets.
-      </p>
+  <div class="page-heading">
+    <div class="eyebrow">YOUR ACCOUNTING LEARNING SPACE</div>
+    <h1>LET'S GET<br>TO WORK.</h1>
+    <p>
+      Welcome to your PowerPlay learning space.
+      Choose a topic to explore your lessons, study notes and worksheets.
+    </p>
+  </div>
+
+  <div class="navigation">
+    <button id="topics-nav" class="active">My Topics</button>
+    <button id="space-nav">My Space</button>
+  </div>
+
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow" id="grade-label">YOUR GRADE</div>
+      <h2 id="topics-heading">YOUR TOPICS.</h2>
     </div>
+    <p>Select a topic to begin ↘</p>
+  </div>
 
-    <div class="navigation">
-      <button id="topics-nav" class="active">My Topics</button>
-      <button id="space-nav">My Space</button>
+  <div class="topic-grid" id="topic-grid"></div>
+
+</section>
+
+<section id="topic-view">
+
+  <button class="back-button" id="back-to-topics">
+    ← BACK TO MY TOPICS
+  </button>
+
+  <div class="topic-intro">
+    <div class="eyebrow" id="selected-grade-label">
+      ACCOUNTING / LEARNING MATERIAL
     </div>
+    <h1 class="topic-title" id="selected-topic-title"></h1>
+    <p>Choose the learning material you want to access.</p>
+  </div>
 
-    <div class="section-heading">
+  <div class="resource-choice-grid">
+
+    <button class="resource-choice" data-type="video">
+      <span class="resource-icon">▶</span>
       <div>
-        <div class="eyebrow" id="grade-label">YOUR GRADE</div>
-        <h2 id="topics-heading">YOUR TOPICS.</h2>
+        <strong>Video Lessons</strong>
+        <small>Watch your topic lessons</small>
       </div>
-      <p>Select a topic to begin ↘</p>
-    </div>
-
-    <div class="topic-grid" id="topic-grid"></div>
-
-  </section>
-
-  <section id="topic-view">
-
-    <button class="back-button" id="back-to-topics">
-      ← BACK TO MY TOPICS
     </button>
 
-    <div class="topic-intro">
-      <div class="eyebrow" id="selected-grade-label">
-        ACCOUNTING / LEARNING MATERIAL
+    <button class="resource-choice" data-type="notes">
+      <span class="resource-icon">▤</span>
+      <div>
+        <strong>Study Notes</strong>
+        <small>Access your learning notes</small>
       </div>
+    </button>
 
-      <h1 class="topic-title" id="selected-topic-title"></h1>
-
-      <p>Choose the learning material you want to access.</p>
-    </div>
-
-    <div class="resource-choice-grid">
-
-      <button class="resource-choice" data-type="video">
-        <span class="resource-icon">▶</span>
-        <div>
-          <strong>Video Lessons</strong>
-          <small>Watch your topic lessons</small>
-        </div>
-      </button>
-
-      <button class="resource-choice" data-type="notes">
-        <span class="resource-icon">▤</span>
-        <div>
-          <strong>Study Notes</strong>
-          <small>Access your learning notes</small>
-        </div>
-      </button>
-
-      <button class="resource-choice" data-type="worksheet">
-        <span class="resource-icon">✎</span>
-        <div>
-          <strong>Worksheets</strong>
-          <small>Practise and apply your knowledge</small>
-        </div>
-      </button>
-
-    </div>
-
-    <div id="resource-panel" class="resource-panel">
-
-      <div class="resource-panel-heading">
-        <h2 id="resource-panel-title">Video Lessons</h2>
-        <button id="back-to-resources">← BACK</button>
+    <button class="resource-choice" data-type="worksheet">
+      <span class="resource-icon">✎</span>
+      <div>
+        <strong>Worksheets</strong>
+        <small>Practise and apply your knowledge</small>
       </div>
+    </button>
 
-      <div id="resource-status" class="status-message hidden"></div>
-      <div id="resource-list" class="resource-list"></div>
+  </div>
 
+  <div id="resource-panel" class="resource-panel">
+
+    <div class="resource-panel-heading">
+      <h2 id="resource-panel-title">Video Lessons</h2>
+      <button id="back-to-resources">← BACK</button>
     </div>
 
-  </section>
+    <div id="resource-status" class="status-message hidden"></div>
+    <div id="resource-list" class="resource-list"></div>
 
-  <section id="my-space-view">
+  </div>
 
-    <div class="eyebrow">YOUR PERSONAL LEARNING AREA</div>
-    <h1 class="space-heading">MY SPACE.</h1>
+</section>
 
-    <p class="space-description">
-      Your personal checklist and documents will appear here.
-    </p>
+<section id="my-space-view">
 
-    <div id="document-status" class="status-message hidden"></div>
-    <div id="document-list"></div>
+  <div class="eyebrow">YOUR PERSONAL LEARNING AREA</div>
+  <h1 class="space-heading">MY SPACE.</h1>
 
-  </section>
+  <p class="space-description">
+    Your personal checklist and documents will appear here.
+  </p>
+
+  <div id="document-status" class="status-message hidden"></div>
+  <div id="document-list"></div>
+
+</section>
 
 </main>
 
@@ -973,6 +995,90 @@ function formatGrade(grade) {
 
 
 /* =========================================
+   FUTURISTIC TOPIC GRAPHICS
+========================================= */
+
+const TOPIC_GRAPHICS = [
+
+`<svg viewBox="0 0 100 80" fill="none">
+  <circle cx="50" cy="40" r="25" stroke="#d9ff38" stroke-width="1.5" opacity=".8"/>
+  <circle cx="50" cy="40" r="16" stroke="#78bd91" stroke-width="1.2"/>
+  <circle cx="50" cy="40" r="5" fill="#d9ff38"/>
+  <path d="M50 5V19M50 61V75M15 40H29M71 40H85" stroke="#fff" opacity=".7"/>
+  <circle cx="50" cy="6" r="2" fill="#d9ff38"/>
+  <circle cx="85" cy="40" r="2" fill="#d9ff38"/>
+</svg>`,
+
+`<svg viewBox="0 0 100 80" fill="none">
+  <path d="M12 63H88" stroke="#8cae96"/>
+  <path d="M18 58V43H31V58M42 58V28H55V58M66 58V14H79V58" fill="#176b45" stroke="#d9ff38" stroke-width="1.5"/>
+  <path d="M15 22L36 15L53 21L82 8" stroke="#d9ff38" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="82" cy="8" r="3" fill="#d9ff38"/>
+</svg>`,
+
+`<svg viewBox="0 0 100 80" fill="none">
+  <rect x="22" y="13" width="56" height="52" rx="5" stroke="#d9ff38"/>
+  <path d="M32 26H68M32 35H61M32 44H68M32 53H53" stroke="#8ec7a0" stroke-width="2" stroke-linecap="round"/>
+  <path d="M68 50L76 58L88 40" stroke="#d9ff38" stroke-width="2"/>
+</svg>`,
+
+`<svg viewBox="0 0 100 80" fill="none">
+  <path d="M16 60L36 40L50 48L79 17" stroke="#d9ff38" stroke-width="2"/>
+  <path d="M66 17H79V30" stroke="#d9ff38" stroke-width="2"/>
+  <circle cx="16" cy="60" r="4" fill="#8ec7a0"/>
+  <circle cx="36" cy="40" r="4" fill="#8ec7a0"/>
+  <circle cx="50" cy="48" r="4" fill="#8ec7a0"/>
+  <circle cx="79" cy="17" r="4" fill="#d9ff38"/>
+  <path d="M10 69H90" stroke="#8ec7a0" opacity=".5"/>
+</svg>`
+
+];
+
+function renderTopics() {
+  const topics = getTopicsForGrade(learner.grade);
+  const grid = document.getElementById("topic-grid");
+
+  grid.innerHTML = "";
+
+  if (!topics.length) {
+    grid.innerHTML = `
+      <div class="empty-state">
+        Your grade has not been configured yet.
+        Please contact your administrator.
+      </div>
+    `;
+    return;
+  }
+
+  topics.forEach((topic, index) => {
+    const card = document.createElement("button");
+
+    card.className = "topic-card";
+
+    const graphic = TOPIC_GRAPHICS[index % TOPIC_GRAPHICS.length];
+
+    card.innerHTML = `
+      <span class="topic-number">
+        ${String(index + 1).padStart(2, "0")}
+      </span>
+
+      <strong>${escapeHTML(topic)}</strong>
+
+      <span class="topic-graphic">${graphic}</span>
+
+      <span class="topic-arrow">↗</span>
+    `;
+
+    card.addEventListener("click", () => {
+      openTopic(topic);
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+
+/* =========================================
    AUTHENTICATION
 ========================================= */
 
@@ -1088,50 +1194,6 @@ async function initialiseLearner() {
 
 
 /* =========================================
-   TOPIC DASHBOARD
-========================================= */
-
-function renderTopics() {
-  const topics = getTopicsForGrade(learner.grade);
-  const grid = document.getElementById("topic-grid");
-
-  grid.innerHTML = "";
-
-  if (!topics.length) {
-    grid.innerHTML = `
-      <div class="empty-state">
-        Your grade has not been configured yet.
-        Please contact your administrator.
-      </div>
-    `;
-    return;
-  }
-
-  topics.forEach((topic, index) => {
-    const card = document.createElement("button");
-
-    card.className = "topic-card";
-
-    card.innerHTML = `
-      <span class="topic-number">
-        TOPIC / ${String(index + 1).padStart(2, "0")}
-      </span>
-
-      <strong>${escapeHTML(topic)}</strong>
-
-      <span class="topic-arrow">↗</span>
-    `;
-
-    card.addEventListener("click", () => {
-      openTopic(topic);
-    });
-
-    grid.appendChild(card);
-  });
-}
-
-
-/* =========================================
    NAVIGATION
 ========================================= */
 
@@ -1219,7 +1281,6 @@ document.querySelectorAll(".resource-choice").forEach(button => {
 
 });
 
-
 document.getElementById("back-to-resources").addEventListener("click", () => {
 
   document.getElementById("resource-panel").classList.remove("visible");
@@ -1305,7 +1366,7 @@ async function loadResources() {
       ) {
         actionHTML = `
           <video controls playsinline
-            style="width:100%;margin-top:15px;background:#111;border-radius:10px;"
+            style="width:100%;margin-top:15px;background:#111;border-radius:9px;"
             src="${escapeHTML(resourceLink)}">
           </video>
         `;
