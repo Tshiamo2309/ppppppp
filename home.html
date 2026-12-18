@@ -20,9 +20,9 @@
   --muted:#727a73;
   --paper:#d4d7d4;
   --white:#ffffff;
-  --line:#c5cac5;
-  --soft-green:#e7eee8;
+  --line:#c1c7c1;
   --dark:#202923;
+  --tile:#eef0ed;
   --shadow:0 5px 18px rgba(20,40,25,.055);
 }
 
@@ -40,6 +40,8 @@ body {
 }
 
 button {font:inherit;cursor:pointer;}
+
+a {color:inherit;}
 
 #page-loading {
   position:fixed;
@@ -89,13 +91,15 @@ button {font:inherit;cursor:pointer;}
   border-radius:8px;
 }
 
+/* HEADER - MATCHES THE LOGO GREY */
+
 header {
   min-height:72px;
   display:flex;
   justify-content:space-between;
   align-items:center;
   padding:12px 6%;
-  background:#eceeeb;
+  background:var(--paper);
   border-bottom:1px solid var(--line);
   gap:15px;
 }
@@ -131,8 +135,8 @@ header {
 }
 
 .header-right button {
-  border:1px solid #cbd0cb;
-  background:#fff;
+  border:1px solid #b9c0b9;
+  background:#e9ebe8;
   color:var(--ink);
   padding:10px 15px;
   border-radius:8px;
@@ -145,6 +149,8 @@ header {
   background:var(--green);
   color:white;
 }
+
+/* MAIN LAYOUT */
 
 main {
   max-width:1200px;
@@ -160,6 +166,8 @@ main {
   letter-spacing:1.8px;
   color:var(--green);
 }
+
+/* HERO */
 
 .page-heading {
   position:relative;
@@ -221,10 +229,13 @@ main {
   z-index:1;
 }
 
+/* NAVIGATION - SAME GREY AS HEADER */
+
 .navigation {
   display:flex;
   gap:7px;
   margin-bottom:32px;
+  background:var(--paper);
   border-bottom:1px solid #bfc5bf;
   padding-bottom:13px;
 }
@@ -265,7 +276,7 @@ main {
   font-size:11px;
 }
 
-/* FUTURISTIC TOPIC TILES */
+/* TOPIC TILES */
 
 .topic-grid {
   display:grid;
@@ -278,13 +289,13 @@ main {
   padding:13px 15px;
   border:1px solid #c5cbc5;
   border-radius:11px;
-  background:#eef0ed;
+  background:var(--tile);
   display:grid;
   grid-template-columns:34px minmax(0,1fr) 72px 28px;
   align-items:center;
   gap:12px;
   text-align:left;
-  transition:transform .2s,box-shadow .2s,border-color .2s;
+  transition:.2s;
   box-shadow:0 3px 10px rgba(20,40,25,.035);
   color:var(--ink);
   overflow:hidden;
@@ -327,7 +338,6 @@ main {
   border-radius:8px;
   background:#263b30;
   overflow:hidden;
-  position:relative;
 }
 
 .topic-graphic svg {
@@ -355,7 +365,12 @@ main {
   transform:rotate(45deg);
 }
 
-#topic-view {display:none;}
+/* TOPIC VIEW */
+
+#topic-view,
+#my-space-view {
+  display:none;
+}
 
 .back-button {
   border:0;
@@ -370,7 +385,7 @@ main {
 .back-button:hover {text-decoration:underline;}
 
 .topic-intro {
-  background:#eef0ed;
+  background:var(--tile);
   padding:25px;
   border-radius:13px;
   border:1px solid var(--line);
@@ -392,6 +407,8 @@ main {
   line-height:1.7;
 }
 
+/* RESOURCE CATEGORY TILES */
+
 .resource-choice-grid {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -404,7 +421,7 @@ main {
   padding:17px;
   border:1px solid var(--line);
   border-radius:11px;
-  background:#eef0ed;
+  background:var(--tile);
   box-shadow:var(--shadow);
   text-align:left;
   display:flex;
@@ -414,8 +431,7 @@ main {
   color:var(--ink);
 }
 
-.resource-choice:hover,
-.resource-choice.active {
+.resource-choice:hover {
   border-color:var(--green);
   background:#e1ebe3;
   transform:translateY(-2px);
@@ -446,92 +462,202 @@ main {
   font-size:10px;
 }
 
-.resource-panel {
+/* NEW DEDICATED RESOURCE PAGE */
+
+#resource-page {
   display:none;
-  margin-top:10px;
 }
 
-.resource-panel.visible {display:block;}
-
-.resource-panel-heading {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin-bottom:16px;
+.resource-page-heading {
+  background:var(--dark);
+  color:white;
+  padding:27px;
+  border-radius:14px;
+  margin-bottom:22px;
+  position:relative;
+  overflow:hidden;
 }
 
-.resource-panel-heading h2 {
+.resource-page-heading:after {
+  content:"";
+  position:absolute;
+  width:160px;
+  height:160px;
+  border:1px solid rgba(217,255,56,.3);
+  border-radius:50%;
+  right:-35px;
+  top:-75px;
+  box-shadow:0 0 0 22px rgba(217,255,56,.035),
+             0 0 0 45px rgba(217,255,56,.025);
+}
+
+.resource-page-heading .eyebrow {
+  color:var(--lime);
+}
+
+.resource-page-heading h1 {
   font-family:'Manrope',sans-serif;
-  font-size:22px;
-  letter-spacing:-.7px;
+  font-size:clamp(27px,5vw,42px);
+  letter-spacing:-1.5px;
+  margin:10px 0 7px;
+  position:relative;
+  z-index:1;
 }
 
-.resource-panel-heading button {
-  border:1px solid var(--line);
-  background:#eef0ed;
-  color:var(--green);
-  padding:9px 13px;
-  border-radius:7px;
-  font-size:10px;
-  font-weight:700;
+.resource-page-heading p {
+  font-size:12px;
+  color:rgba(255,255,255,.7);
+  line-height:1.7;
+  position:relative;
+  z-index:1;
 }
+
+.resource-count {
+  font-size:10px;
+  color:#626b63;
+  font-weight:700;
+  margin-bottom:12px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+/* VERTICAL RESOURCE LIST */
 
 .resource-list {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
 }
 
 .resource-card {
-  background:#eef0ed;
+  background:var(--tile);
   border:1px solid var(--line);
   border-radius:11px;
-  padding:19px;
+  padding:13px 15px;
+  display:flex;
+  align-items:center;
+  gap:13px;
   min-width:0;
   box-shadow:var(--shadow);
+  transition:.2s;
 }
 
-.resource-card h3 {
-  font-family:'Manrope',sans-serif;
-  font-size:17px;
-  margin:9px 0;
-  overflow-wrap:anywhere;
+.resource-card:hover {
+  border-color:var(--green);
+  background:#fff;
+  transform:translateY(-1px);
 }
 
-.resource-card p {
-  font-size:12px;
-  line-height:1.7;
-  color:var(--muted);
-  margin-bottom:14px;
-  overflow-wrap:anywhere;
+.resource-file-icon {
+  width:39px;
+  height:39px;
+  flex-shrink:0;
+  border-radius:9px;
+  background:#dce8df;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--green-dark);
+}
+
+.resource-file-icon svg {
+  width:20px;
+  height:20px;
+}
+
+.resource-info {
+  flex:1;
+  min-width:0;
 }
 
 .resource-type {
-  font-size:9px;
+  font-size:8px;
   font-weight:800;
   text-transform:uppercase;
   color:var(--green);
   letter-spacing:1.2px;
+  margin-bottom:4px;
 }
 
-.resource-action {
-  display:inline-block;
+.resource-info h3 {
+  font-family:'Manrope',sans-serif;
+  font-size:13px;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+
+.resource-info p {
+  font-size:10px;
+  line-height:1.5;
+  color:var(--muted);
+  margin-top:3px;
+  overflow-wrap:anywhere;
+}
+
+.resource-actions {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  flex-shrink:0;
+}
+
+.resource-open-button {
   border:0;
   background:var(--green-dark);
   color:white;
-  padding:11px 14px;
   border-radius:7px;
+  padding:9px 11px;
   font-size:9px;
   font-weight:800;
-  text-transform:uppercase;
   text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  white-space:nowrap;
 }
 
-.resource-action:hover {background:var(--green);}
+.resource-open-button:hover {
+  background:var(--green);
+}
+
+.download-button {
+  width:37px;
+  height:37px;
+  border-radius:8px;
+  border:1px solid #c1c9c1;
+  background:#fff;
+  color:var(--green-dark);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  transition:.2s;
+}
+
+.download-button:hover {
+  background:var(--lime);
+  border-color:var(--lime);
+}
+
+.download-button svg {
+  width:18px;
+  height:18px;
+}
+
+.video-player {
+  display:none;
+  width:100%;
+  margin-top:12px;
+  background:#111;
+  border-radius:9px;
+}
+
+.video-player.visible {
+  display:block;
+}
 
 .empty-state {
-  background:#eef0ed;
+  background:var(--tile);
   border:1px dashed #b7c1b8;
   border-radius:11px;
   padding:30px 20px;
@@ -539,10 +665,9 @@ main {
   color:var(--muted);
   font-size:12px;
   line-height:1.8;
-  grid-column:1/-1;
 }
 
-#my-space-view {display:none;}
+/* MY SPACE */
 
 .space-heading {
   font-family:'Manrope',sans-serif;
@@ -559,7 +684,7 @@ main {
 }
 
 .document-card {
-  background:#eef0ed;
+  background:var(--tile);
   border:1px solid var(--line);
   border-radius:11px;
   padding:17px;
@@ -571,7 +696,10 @@ main {
   box-shadow:var(--shadow);
 }
 
-.document-card strong {display:block;overflow-wrap:anywhere;}
+.document-card strong {
+  display:block;
+  overflow-wrap:anywhere;
+}
 
 .document-card small {
   display:block;
@@ -583,7 +711,7 @@ main {
 .status-message {
   padding:13px;
   margin:13px 0;
-  background:#eef0ed;
+  background:var(--tile);
   border:1px solid var(--line);
   border-radius:9px;
   font-size:12px;
@@ -591,6 +719,8 @@ main {
 }
 
 .hidden {display:none !important;}
+
+/* FOOTER */
 
 footer {
   background:var(--green-dark);
@@ -615,6 +745,8 @@ footer small {
   text-transform:uppercase;
   letter-spacing:1px;
 }
+
+/* MOBILE */
 
 @media(max-width:760px) {
   header {
@@ -694,9 +826,34 @@ footer small {
 
   .resource-choice strong {margin-top:9px;}
 
-  .resource-list {grid-template-columns:1fr;}
-
   .topic-intro {padding:21px;}
+
+  .resource-page-heading {padding:22px;}
+
+  .resource-card {
+    padding:11px;
+    gap:9px;
+  }
+
+  .resource-file-icon {
+    width:34px;
+    height:34px;
+  }
+
+  .resource-info h3 {font-size:11px;}
+  .resource-info p {font-size:9px;}
+
+  .resource-open-button {
+    padding:8px;
+    font-size:8px;
+  }
+
+  .download-button {
+    width:33px;
+    height:33px;
+  }
+
+  .resource-actions {gap:5px;}
 
   .document-card {
     align-items:flex-start;
@@ -715,6 +872,11 @@ footer small {
   .topic-graphic {width:53px;height:52px;}
   .topic-card strong {font-size:11px;}
   #learner-name {max-width:75px;}
+
+  .resource-card {gap:7px;padding:9px;}
+  .resource-file-icon {width:30px;height:30px;}
+  .resource-open-button {padding:7px;font-size:7px;}
+  .download-button {width:30px;height:30px;}
 }
 </style>
 </head>
@@ -736,6 +898,8 @@ footer small {
 </header>
 
 <main>
+
+<!-- DASHBOARD -->
 
 <section id="dashboard-view">
 
@@ -765,63 +929,94 @@ footer small {
 
 </section>
 
+
+<!-- TOPIC PAGE -->
+
 <section id="topic-view">
 
   <button class="back-button" id="back-to-topics">
     ← BACK TO MY TOPICS
   </button>
 
-  <div class="topic-intro">
-    <div class="eyebrow" id="selected-grade-label">
-      ACCOUNTING / LEARNING MATERIAL
+  <div id="topic-selection-view">
+
+    <div class="topic-intro">
+      <div class="eyebrow" id="selected-grade-label">
+        ACCOUNTING / LEARNING MATERIAL
+      </div>
+      <h1 class="topic-title" id="selected-topic-title"></h1>
+      <p>Choose the learning material you want to access.</p>
     </div>
-    <h1 class="topic-title" id="selected-topic-title"></h1>
-    <p>Choose the learning material you want to access.</p>
+
+    <div class="resource-choice-grid">
+
+      <button class="resource-choice" data-type="video">
+        <span class="resource-icon">▶</span>
+        <div>
+          <strong>Video Lessons</strong>
+          <small>Watch your topic lessons</small>
+        </div>
+      </button>
+
+      <button class="resource-choice" data-type="notes">
+        <span class="resource-icon">▤</span>
+        <div>
+          <strong>Study Notes</strong>
+          <small>Access your learning notes</small>
+        </div>
+      </button>
+
+      <button class="resource-choice" data-type="worksheet">
+        <span class="resource-icon">✎</span>
+        <div>
+          <strong>Worksheets</strong>
+          <small>Practise and apply your knowledge</small>
+        </div>
+      </button>
+
+    </div>
+
   </div>
 
-  <div class="resource-choice-grid">
 
-    <button class="resource-choice" data-type="video">
-      <span class="resource-icon">▶</span>
-      <div>
-        <strong>Video Lessons</strong>
-        <small>Watch your topic lessons</small>
-      </div>
+  <!-- DEDICATED RESOURCE PAGE -->
+
+  <div id="resource-page">
+
+    <button class="back-button" id="back-to-resources">
+      ← BACK TO LEARNING MATERIAL
     </button>
 
-    <button class="resource-choice" data-type="notes">
-      <span class="resource-icon">▤</span>
-      <div>
-        <strong>Study Notes</strong>
-        <small>Access your learning notes</small>
+    <div class="resource-page-heading">
+      <div class="eyebrow" id="resource-grade-label">
+        GRADE 12 / ACCOUNTING
       </div>
-    </button>
 
-    <button class="resource-choice" data-type="worksheet">
-      <span class="resource-icon">✎</span>
-      <div>
-        <strong>Worksheets</strong>
-        <small>Practise and apply your knowledge</small>
-      </div>
-    </button>
+      <h1 id="resource-page-title">STUDY NOTES.</h1>
 
-  </div>
-
-  <div id="resource-panel" class="resource-panel">
-
-    <div class="resource-panel-heading">
-      <h2 id="resource-panel-title">Video Lessons</h2>
-      <button id="back-to-resources">← BACK</button>
+      <p id="resource-page-description">
+        Your topic learning materials.
+      </p>
     </div>
+
+    <div class="resource-count" id="resource-count"></div>
 
     <div id="resource-status" class="status-message hidden"></div>
+
     <div id="resource-list" class="resource-list"></div>
 
   </div>
 
 </section>
 
+
+<!-- MY SPACE -->
+
 <section id="my-space-view">
+
+  <button class="back-button" id="back-from-space">
+    ← BACK TO MY TOPICS
+  </button>
 
   <div class="eyebrow">YOUR PERSONAL LEARNING AREA</div>
   <h1 class="space-heading">MY SPACE.</h1>
@@ -842,6 +1037,7 @@ footer small {
   <small>Accounting Education · Learn Differently · © 2026</small>
 </footer>
 
+
 <script>
 
 /* =========================================
@@ -852,7 +1048,7 @@ const SUPABASE_URL =
   "https://rdhovwwtrxtutbwucfqy.supabase.co";
 
 const SUPABASE_ANON_KEY =
-  "sb_publishable_K4lnENZ22gqDzOpqQc-8gA_JScDXQ1J";
+  "sb_publishable_K4lnENZ22gqDzOpqQc-8gA_JSCDXQ1";
 
 const RESOURCE_BUCKET = "powerplay-learning";
 const DOCUMENT_BUCKET = "learner-space";
@@ -995,6 +1191,37 @@ function formatGrade(grade) {
 
 
 /* =========================================
+   RESOURCE ICONS
+========================================= */
+
+const DOWNLOAD_ICON = `
+<svg viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="2"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+  <path d="M7 10l5 5 5-5"/>
+  <path d="M12 15V3"/>
+</svg>`;
+
+const FILE_ICON = `
+<svg viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.7"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+  <path d="M14 2v6h6"/>
+  <path d="M8 13h8M8 17h8"/>
+</svg>`;
+
+const VIDEO_ICON = `
+<svg viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.7"
+     stroke-linecap="round" stroke-linejoin="round">
+  <rect x="3" y="4" width="18" height="16" rx="3"/>
+  <path d="M10 8l6 4-6 4z"/>
+</svg>`;
+
+
+/* =========================================
    FUTURISTIC TOPIC GRAPHICS
 ========================================= */
 
@@ -1052,7 +1279,6 @@ function renderTopics() {
 
   topics.forEach((topic, index) => {
     const card = document.createElement("button");
-
     card.className = "topic-card";
 
     const graphic = TOPIC_GRAPHICS[index % TOPIC_GRAPHICS.length];
@@ -1069,9 +1295,7 @@ function renderTopics() {
       <span class="topic-arrow">↗</span>
     `;
 
-    card.addEventListener("click", () => {
-      openTopic(topic);
-    });
+    card.addEventListener("click", () => openTopic(topic));
 
     grid.appendChild(card);
   });
@@ -1139,7 +1363,6 @@ async function initialiseLearner() {
         "Supabase could not find a learner_access record matching this authenticated user ID. This may be caused by an incorrect account link or a Row Level Security (RLS) policy.",
         currentUser.id
       );
-
       return;
     }
 
@@ -1194,7 +1417,7 @@ async function initialiseLearner() {
 
 
 /* =========================================
-   NAVIGATION
+   MAIN NAVIGATION
 ========================================= */
 
 function showDashboard() {
@@ -1221,6 +1444,11 @@ function showMySpace() {
   window.scrollTo({ top:0, behavior:"smooth" });
 }
 
+
+/* =========================================
+   OPEN TOPIC
+========================================= */
+
 async function openTopic(topic) {
   currentTopic = topic;
 
@@ -1228,25 +1456,20 @@ async function openTopic(topic) {
   document.getElementById("my-space-view").style.display = "none";
   document.getElementById("topic-view").style.display = "block";
 
+  document.getElementById("topic-selection-view").style.display = "block";
+  document.getElementById("resource-page").style.display = "none";
+
   document.getElementById("selected-topic-title").textContent = topic;
 
   document.getElementById("selected-grade-label").textContent =
     formatGrade(learner.grade) + " / LEARNING MATERIAL";
-
-  document.getElementById("resource-panel").classList.remove("visible");
-  document.getElementById("resource-list").innerHTML = "";
-  hideStatus("resource-status");
-
-  document.querySelectorAll(".resource-choice").forEach(card => {
-    card.classList.remove("active");
-  });
 
   window.scrollTo({ top:0, behavior:"smooth" });
 }
 
 
 /* =========================================
-   RESOURCE CATEGORY CARDS
+   OPEN A RESOURCE CATEGORY PAGE
 ========================================= */
 
 document.querySelectorAll(".resource-choice").forEach(button => {
@@ -1255,39 +1478,61 @@ document.querySelectorAll(".resource-choice").forEach(button => {
 
     currentResourceType = button.dataset.type;
 
-    document.querySelectorAll(".resource-choice").forEach(card => {
-      card.classList.toggle("active", card === button);
-    });
-
     const titles = {
-      video:"Video Lessons",
-      notes:"Study Notes",
-      worksheet:"Worksheets"
+      video:"VIDEO LESSONS.",
+      notes:"STUDY NOTES.",
+      worksheet:"WORKSHEETS."
     };
 
-    document.getElementById("resource-panel-title").textContent =
-      titles[currentResourceType] || "Learning Materials";
+    const descriptions = {
+      video:"Watch your lessons and download available video files.",
+      notes:"Access and download your study notes.",
+      worksheet:"Practise your accounting skills with these worksheets."
+    };
 
-    document.getElementById("resource-panel").classList.add("visible");
+    document.getElementById("topic-selection-view").style.display = "none";
+    document.getElementById("resource-page").style.display = "block";
+
+    document.getElementById("resource-page-title").textContent =
+      titles[currentResourceType] || "LEARNING MATERIALS.";
+
+    document.getElementById("resource-page-description").textContent =
+      descriptions[currentResourceType] || "Your learning resources.";
+
+    document.getElementById("resource-grade-label").textContent =
+      formatGrade(learner.grade) + " / " + currentTopic.toUpperCase();
+
+    document.getElementById("resource-count").textContent = "";
 
     await loadResources();
 
-    document.getElementById("resource-panel").scrollIntoView({
-      behavior:"smooth",
-      block:"start"
-    });
+    window.scrollTo({ top:0, behavior:"smooth" });
 
   });
 
 });
 
+
+/* =========================================
+   RETURN TO TOPIC RESOURCE CATEGORIES
+========================================= */
+
 document.getElementById("back-to-resources").addEventListener("click", () => {
 
-  document.getElementById("resource-panel").classList.remove("visible");
-
-  document.querySelectorAll(".resource-choice").forEach(card => {
-    card.classList.remove("active");
+  // Stop any playing videos before leaving the resource page.
+  document.querySelectorAll(".video-player").forEach(video => {
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
   });
+
+  document.getElementById("resource-page").style.display = "none";
+  document.getElementById("topic-selection-view").style.display = "block";
+
+  document.getElementById("resource-list").innerHTML = "";
+  document.getElementById("resource-count").textContent = "";
+
+  window.scrollTo({ top:0, behavior:"smooth" });
 
 });
 
@@ -1297,6 +1542,7 @@ document.getElementById("back-to-resources").addEventListener("click", () => {
 ========================================= */
 
 async function loadResources() {
+
   const list = document.getElementById("resource-list");
 
   list.innerHTML = "";
@@ -1327,6 +1573,8 @@ async function loadResources() {
   }
 
   if (!data || data.length === 0) {
+    document.getElementById("resource-count").textContent = "0 RESOURCES";
+
     list.innerHTML = `
       <div class="empty-state">
         No ${escapeHTML(currentResourceType)} have been published
@@ -1336,7 +1584,11 @@ async function loadResources() {
     return;
   }
 
+  document.getElementById("resource-count").textContent =
+    data.length + (data.length === 1 ? " RESOURCE" : " RESOURCES");
+
   for (const resource of data) {
+
     const card = document.createElement("article");
     card.className = "resource-card";
 
@@ -1345,6 +1597,7 @@ async function loadResources() {
     if (resource.external_url) {
       resourceLink = resource.external_url;
     } else if (resource.storage_path) {
+
       const { data: signedData, error: signedError } =
         await db.storage
           .from(RESOURCE_BUCKET)
@@ -1357,52 +1610,126 @@ async function loadResources() {
       }
     }
 
-    let actionHTML = "";
-
-    if (resourceLink) {
-      if (
-        currentResourceType === "video" &&
-        resource.storage_path
-      ) {
-        actionHTML = `
-          <video controls playsinline
-            style="width:100%;margin-top:15px;background:#111;border-radius:9px;"
-            src="${escapeHTML(resourceLink)}">
-          </video>
-        `;
-      } else {
-        actionHTML = `
-          <a class="resource-action"
-             href="${escapeHTML(resourceLink)}"
-             target="_blank"
-             rel="noopener noreferrer">
-            OPEN RESOURCE ↗
-          </a>
-        `;
-      }
-    } else {
-      actionHTML = `
-        <div style="font-size:12px;color:#b33;">
-          This resource is currently unavailable.
-        </div>
-      `;
-    }
-
     const typeLabel = {
       video:"VIDEO LESSON",
       notes:"STUDY NOTES",
       worksheet:"WORKSHEET"
     }[currentResourceType] || "RESOURCE";
 
+    const icon = currentResourceType === "video"
+      ? VIDEO_ICON
+      : FILE_ICON;
+
+    let actionsHTML = "";
+
+    if (resourceLink) {
+
+      if (currentResourceType === "video") {
+
+        actionsHTML = `
+          <div class="resource-actions">
+
+            <button class="resource-open-button play-resource">
+              PLAY ▶
+            </button>
+
+            <a class="download-button"
+               href="${escapeHTML(resourceLink)}"
+               download
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Download ${escapeHTML(resource.title)}"
+               title="Download video">
+              ${DOWNLOAD_ICON}
+            </a>
+
+          </div>
+        `;
+
+      } else {
+
+        actionsHTML = `
+          <div class="resource-actions">
+
+            <a class="resource-open-button"
+               href="${escapeHTML(resourceLink)}"
+               target="_blank"
+               rel="noopener noreferrer">
+              OPEN ↗
+            </a>
+
+            <a class="download-button"
+               href="${escapeHTML(resourceLink)}"
+               download
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Download ${escapeHTML(resource.title)}"
+               title="Download resource">
+              ${DOWNLOAD_ICON}
+            </a>
+
+          </div>
+        `;
+      }
+
+    } else {
+
+      actionsHTML = `
+        <div class="resource-actions">
+          <span style="font-size:10px;color:#b33;">
+            Unavailable
+          </span>
+        </div>
+      `;
+
+    }
+
     card.innerHTML = `
-      <div class="resource-type">${typeLabel}</div>
-      <h3>${escapeHTML(resource.title)}</h3>
-      <p>${escapeHTML(resource.description || "")}</p>
-      ${actionHTML}
+      <div class="resource-file-icon">
+        ${icon}
+      </div>
+
+      <div class="resource-info">
+        <div class="resource-type">${typeLabel}</div>
+        <h3>${escapeHTML(resource.title)}</h3>
+        <p>${escapeHTML(resource.description || "")}</p>
+      </div>
+
+      ${actionsHTML}
+
+      <video class="video-player"
+             controls
+             playsinline
+             preload="none">
+      </video>
     `;
 
     list.appendChild(card);
+
+    // Video playback is activated only when the learner presses PLAY.
+    if (currentResourceType === "video" && resourceLink) {
+
+      const playButton = card.querySelector(".play-resource");
+      const video = card.querySelector(".video-player");
+
+      playButton.addEventListener("click", async () => {
+
+        video.src = resourceLink;
+        video.classList.add("visible");
+
+        try {
+          await video.play();
+        } catch (playError) {
+          console.error("Video playback error:", playError);
+          video.scrollIntoView({ behavior:"smooth", block:"center" });
+        }
+
+      });
+
+    }
+
   }
+
 }
 
 
@@ -1411,6 +1738,7 @@ async function loadResources() {
 ========================================= */
 
 async function loadLearnerDocuments() {
+
   const list = document.getElementById("document-list");
 
   list.innerHTML = "";
@@ -1438,7 +1766,11 @@ async function loadLearnerDocuments() {
   }
 
   if (!data || data.length === 0) {
-    list.innerHTML = "";
+    list.innerHTML = `
+      <div class="empty-state">
+        No personal documents have been uploaded yet.
+      </div>
+    `;
     return;
   }
 
@@ -1455,6 +1787,7 @@ async function loadLearnerDocuments() {
     let action = "";
 
     if (!signedError && signedData?.signedUrl) {
+
       action = `
         <a class="resource-action"
            href="${escapeHTML(signedData.signedUrl)}"
@@ -1463,8 +1796,11 @@ async function loadLearnerDocuments() {
           OPEN DOCUMENT ↗
         </a>
       `;
+
     } else {
+
       action = `<small>Document temporarily unavailable.</small>`;
+
     }
 
     card.innerHTML = `
@@ -1476,7 +1812,9 @@ async function loadLearnerDocuments() {
     `;
 
     list.appendChild(card);
+
   }
+
 }
 
 
@@ -1499,9 +1837,15 @@ document.getElementById("back-to-topics").addEventListener(
   showDashboard
 );
 
+document.getElementById("back-from-space").addEventListener(
+  "click",
+  showDashboard
+);
+
 document.getElementById("logoutButton").addEventListener(
   "click",
   async function() {
+
     this.disabled = true;
     this.textContent = "SIGNING OUT...";
 
@@ -1516,6 +1860,7 @@ document.getElementById("logoutButton").addEventListener(
     }
 
     window.location.replace("index.html");
+
   }
 );
 
@@ -1525,9 +1870,11 @@ document.getElementById("logoutButton").addEventListener(
 ========================================= */
 
 db.auth.onAuthStateChange((event) => {
+
   if (event === "SIGNED_OUT") {
     window.location.replace("index.html");
   }
+
 });
 
 
@@ -1541,4 +1888,3 @@ initialiseLearner();
 
 </body>
 </html>
- 
