@@ -757,7 +757,7 @@ footer small {
       <p>Choose the learning material you want to access.</p>
     </div>
 
-    <div class="resource-choice-grid" id="resource-choice-grid">
+    <div class="resource-choice-grid">
 
       <button class="resource-choice" data-type="video">
         <span class="resource-icon">▶</span>
@@ -830,7 +830,7 @@ const SUPABASE_URL =
   "https://rdhovwwtrxtutbwucfqy.supabase.co";
 
 const SUPABASE_ANON_KEY =
-  "sb_publishable_K4lnENZ22gqDzOpqQc-8gA_JQ1";
+  "sb_publishable_K4lnENZ22gqDzOpqQc-8gA_JScDXQ1";
 
 const RESOURCE_BUCKET = "powerplay-learning";
 const DOCUMENT_BUCKET = "learner-space";
@@ -908,12 +908,6 @@ function escapeHTML(value) {
   })[char]);
 }
 
-function showLoading(message) {
-  const loading = document.getElementById("page-loading");
-  loading.textContent = message;
-  loading.style.display = "flex";
-}
-
 function showDiagnostic(title, details, userId) {
   const loading = document.getElementById("page-loading");
 
@@ -989,11 +983,7 @@ async function initialiseLearner() {
       await db.auth.getSession();
 
     if (sessionError) {
-      showDiagnostic(
-        "SESSION ERROR",
-        sessionError.message,
-        ""
-      );
+      showDiagnostic("SESSION ERROR", sessionError.message, "");
       return;
     }
 
