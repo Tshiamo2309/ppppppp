@@ -2379,6 +2379,19 @@ updateResourceTopics();
 /* START APPLICATION */
 
 checkSession();
+  (async function checkAdminRole() {
+    const { data, error } = await db.auth.getSession();
+
+    alert(
+        error
+            ? "Session error: " + error.message
+            : "Logged in as: " + (data.session?.user?.email || "No user") +
+              "\nApp Metadata: " +
+              JSON.stringify(data.session?.user?.app_metadata || {}) +
+              "\nAdmin role: " +
+              (data.session?.user?.app_metadata?.role || "NOT FOUND")
+    );
+})();
 
 </script>
 
