@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#d0d0d0">
+<title>PowerPlay | Learner Login</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --green:#176b45;
+  --deep:#123d2c;
+  --background:#f5f8f6;
+  --white:#fff;
+  --text:#263a30;
+  --muted:#78877e;
+  --border:#e3ebe5;
+  --logo-grey:#d0d0d0;
+}
+
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;min-height:100%;margin:0;overflow:hidden}
+body{
+  height:100vh;
+  height:100dvh;
+  min-height:0;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  background:var(--background);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+
+header{
+  background:var(--logo-grey);
+  padding:4px 6%;
+  min-height:65px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  border-bottom:1px solid #c5c5c5;
+}
+.header-logo{
+  width:105px;
+  height:55px;
+  object-fit:contain;
+  display:block;
+}
+.header-label{
+  color:var(--green);
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+main{
+  width:100%;
+  max-width:1150px;
+  margin:0 auto;
+  padding:12px 18px;
+  flex:1;
+  min-height:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+#loginSection{
+  width:90%;
+  max-width:576px;
+  margin:0 auto;
+  background:var(--logo-grey);
+  border:1px solid #c5c5c5;
+  border-radius:22px;
+  padding:clamp(22px,4.5vw,49px);
+  box-shadow:0 10px 30px rgba(0,0,0,.065);
+}
+.login-card{
+  text-align:center;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  padding:0;
+  margin:0;
+}
+.login-card .logo{
+  width:min(225px,75%);
+  height:130px;
+  object-fit:contain;
+  display:block;
+  margin:0 auto 18px;
+}
+.login-card h1{
+  margin:0 0 12px;
+  color:var(--deep);
+  font-size:clamp(21.5px,3.6vw,28.8px);
+  font-weight:600;
+  line-height:1.2;
+}
+.login-card .intro{
+  color:#52645a;
+  font-size:13.5px;
+  font-weight:500;
+  line-height:1.55;
+  max-width:423px;
+  margin:0 auto 25px;
+}
+#loginForm{text-align:left}
+label{
+  display:block;
+  color:var(--text);
+  font-size:12.6px;
+  font-weight:600;
+  margin:0 0 7px;
+}
+input{
+  display:block;
+  width:100%;
+  min-height:52px;
+  padding:13.5px 16px;
+  margin:0 0 21px;
+  border:1px solid #dce5de;
+  border-radius:13px;
+  background:#fff;
+  color:#263a30;
+  font:500 14.4px Arial,sans-serif;
+  outline:none;
+}
+input::placeholder{color:#87918b}
+input:focus{
+  border-color:var(--green);
+  box-shadow:0 0 0 3px rgba(23,107,69,.12);
+}
+.primary-button{
+  display:block;
+  width:100%;
+  min-height:52px;
+  padding:13.5px 18px;
+  border:0;
+  border-radius:12px;
+  background:var(--green);
+  color:#fff;
+  font-size:14.4px;
+  font-weight:500;
+  cursor:pointer;
+  font-weight:700;
+  transition:background .2s ease;
+}
+.primary-button:hover{background:#125a39}
+.primary-button:disabled{opacity:.65;cursor:wait;transform:none}
+#message{
+  display:block;
+  min-height:0;
+  height:0;
+  padding:0;
+  margin:0;
+  visibility:hidden;
+  margin:16px 0 0;
+  padding:12px 14px;
+  border-radius:10px;
+  font-size:11.7px;
+  font-weight:500;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+  text-align:center;
+  position:absolute;
+  left:12%;
+  right:12%;
+  bottom:12px;
+  z-index:2;
+}
+#loginSection{position:relative}
+.error{visibility:visible!important;background:#fff0f0!important;color:#a33333}
+.info{visibility:visible!important;background:#edf6ef!important;color:#176b45}
+footer{
+  width:100%;
+  text-align:center;
+  padding:25px 15px 32px;
+  color:var(--muted);
+  font-size:10.8px;
+  font-weight:500;
+  line-height:1.8;
+}
+footer strong{color:var(--green);font-weight:700}
+
+@media(max-width:600px){
+  header{min-height:58px;padding:4px 15px}
+  .header-logo{width:85px;height:48px}
+  .header-label{font-size:9px;letter-spacing:1.4px}
+  main{margin:0 auto;padding:10px 15px;align-items:center;min-height:0}
+  #loginSection{width:90%;margin:0 auto;padding:22.5px 19px;border-radius:18px}
+  .login-card .logo{height:103px;margin-bottom:11px}
+  .login-card .intro{font-size:12.6px;margin-bottom:21px}
+  input{min-height:49.5px;margin-bottom:18px}
+  .primary-button{min-height:49.5px}
+  footer{padding:10px 12px 12px;flex:0 0 auto}
+}
+@media(max-height:700px){
+  header{min-height:48px;padding:2px 15px}
+  .header-logo{height:42px}
+  main{padding-top:6px;padding-bottom:6px}
+  #loginSection{padding:16px 19px}
+  .login-card .logo{height:75px;margin-bottom:6px}
+  .login-card h1{font-size:21px;margin-bottom:7px}
+  .login-card .intro{font-size:11.8px;line-height:1.4;margin-bottom:12px}
+  input{min-height:43px;padding:10px 13px;margin-bottom:12px}
+  .primary-button{min-height:44px;padding:10px 14px}
+  footer{padding:6px 10px 8px;font-size:9.5px}
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <img src="assets/powerplay-logo.png" alt="PowerPlay Education" class="header-logo">
+  <div class="header-label">Learner Portal</div>
+</header>
+
+<main>
+  <section id="loginSection" aria-label="Learner sign in">
+    <div class="login-card">
+      <img src="assets/powerplay-logo.png" alt="PowerPlay Logo" class="logo">
+      <h1>Learner Sign In</h1>
+      <p class="intro">Welcome to PowerPlay. Enter your learner ID and access code to continue to your learning platform.</p>
+
+      <form id="loginForm" autocomplete="on" aria-label="Learner sign in">
+        <label for="learnerId">Learner ID</label>
+        <input type="text" id="learnerId" placeholder="Enter your learner ID" aria-label="Learner ID" maxlength="100" required autocomplete="username">
+
+        <label for="accessCode">Access Code</label>
+        <input type="password" id="accessCode" placeholder="Enter your access code" aria-label="Access Code" maxlength="100" required autocomplete="current-password">
+
+        <button id="loginButton" class="primary-button" type="submit">Sign In to PowerPlay</button>
+      </form>
+
+      <div id="message" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>POWERPLAY EDUCATION</strong> · LEARN. UNDERSTAND. EXCEL.<br>
+  LEARNER PORTAL
+</footer>
+
+<script>
+"use strict";
+
+// SUPABASE CONNECTION
+const SUPABASE_URL =
+  "https://rdhovwwtrxtutbwucfqy.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_K4lnENZ22gqDzOpqQc-8gA_JScDXQ1J";
+
+// Separate learner session from administrator session.
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY,
+  {
+    auth: {
+      storageKey: "powerplay-learner-auth",
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: false
+    }
+  }
+);
+
+const form = document.getElementById("loginForm");
+const button = document.getElementById("loginButton");
+const message = document.getElementById("message");
+
+function showMessage(text, type) {
+  message.textContent = text;
+  message.className = type;
+}
+
+// Check whether a learner is already signed in.
+async function checkExistingSession() {
+  try {
+    const { data, error } = await db.auth.getSession();
+
+    if (error) throw error;
+
+    if (data.session) {
+      window.location.replace("home.html");
+    }
+  } catch (error) {
+    console.error("Session check:", error);
+  }
+}
+
+// LEARNER LOGIN
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  message.className = "";
+  message.textContent = "";
+
+  const learnerId =
+    document.getElementById("learnerId").value.trim();
+
+  const accessCode =
+    document.getElementById("accessCode").value.trim();
+
+  if (!learnerId || !accessCode) {
+    showMessage(
+      "Please enter your learner ID and access code.",
+      "error"
+    );
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Verifying details...";
+
+  try {
+
+    // Call the deployed learner verification function.
+    const { data, error } = await db.functions.invoke(
+      "verify-learner-access",
+      {
+        body: {
+          learner_id: learnerId,
+          access_code: accessCode
+        }
+      }
+    );
+
+    if (error) {
+      let errorMessage = error.message;
+
+      try {
+        if (error.context) {
+          const response = await error.context.clone().json();
+
+          if (response.error) {
+            errorMessage = response.error;
+          }
+        }
+      } catch (_) {}
+
+      throw new Error(errorMessage);
+    }
+
+    if (!data || data.success !== true || !data.session) {
+      throw new Error(
+        data?.error || "Learner authentication failed."
+      );
+    }
+
+    if (
+      !data.session.access_token ||
+      !data.session.refresh_token
+    ) {
+      throw new Error("The server did not return a valid session.");
+    }
+
+    // Save the learner's Supabase authentication session.
+    const { data: sessionData, error: sessionError } =
+      await db.auth.setSession({
+        access_token: data.session.access_token,
+        refresh_token: data.session.refresh_token
+      });
+
+    if (sessionError) {
+      throw sessionError;
+    }
+
+    if (!sessionData.session) {
+      throw new Error("Could not establish learner session.");
+    }
+
+    showMessage(
+      "Welcome to PowerPlay! Opening your learning platform...",
+      "info"
+    );
+
+    // Redirect to the existing PowerPlay website.
+    window.location.replace("home.html");
+
+  } catch (error) {
+
+    console.error("PowerPlay learner login:", error);
+
+    showMessage(
+      error.message || "Login failed. Please try again.",
+      "error"
+    );
+
+    button.disabled = false;
+    button.textContent = "Sign In to PowerPlay";
+  }
+});
+
+// INITIALISE
+checkExistingSession();
+
+</script>
+
+</body>
+</html>
