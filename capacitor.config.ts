@@ -4,7 +4,6 @@ const config: CapacitorConfig = {
   appId: 'com.powerplay.education',
   appName: 'PowerPlay',
   webDir: 'www',
-  bundledWebRuntime: false,
   server: {
     androidScheme: 'https'
   }
