@@ -68,7 +68,8 @@ jobs:
       - name: Generate the native Android project
         run: |
           npm run build:mobile -- --admin
-          npx cap add android --config capacitor.admin.config.ts
+          cp capacitor.admin.config.ts capacitor.config.ts
+          npx cap add android
 
       - name: Build installable debug APK
         working-directory: android
