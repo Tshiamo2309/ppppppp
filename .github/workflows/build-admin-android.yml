@@ -57,6 +57,12 @@ jobs:
       - name: Install TypeScript for Capacitor config
         run: npm install --no-save typescript
 
+      - name: Generate the native Android project
+        run: |
+          npm run build:mobile -- --admin
+          cp capacitor.admin.config.ts capacitor.config.ts
+          npx cap add android
+
       - name: Prepare TS Admin PowerPlay app icon
         run: |
           sudo apt-get update
@@ -65,11 +71,6 @@ jobs:
           npm install --no-save @capacitor/assets
           npx capacitor-assets generate --android
 
-      - name: Generate the native Android project
-        run: |
-          npm run build:mobile -- --admin
-          cp capacitor.admin.config.ts capacitor.config.ts
-          npx cap add android
 
       - name: Build installable debug APK
         working-directory: android
