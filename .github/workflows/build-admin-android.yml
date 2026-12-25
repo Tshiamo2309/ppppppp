@@ -1,4 +1,5 @@
 name: Build TS Admin PowerPlay Android APK
+# Launcher icons are generated after the native project is created.
 
 on:
   workflow_dispatch:
