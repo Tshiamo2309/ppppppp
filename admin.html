@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#d0d0d0">
-<title>PowerPlay | Administration</title>
+<title>TS Admin PowerPlay | Administration</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -22,12 +22,12 @@
   --logo-grey:#d0d0d0;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--background);color:var(--text);font-family:Arial,sans-serif}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--background);color:var(--text);font-family:Arial,sans-serif}
 .hidden{display:none!important}
 header{background:var(--logo-grey);padding:4px 6%;min-height:65px;display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid #c5c5c5}
 .logo{width:105px;height:55px;object-fit:contain;display:block}
 .header-label{color:var(--green);font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
-main{max-width:1150px;margin:35px auto;padding:0 18px}
+main{width:100%;max-width:1150px;flex:1;margin:35px auto;padding:0 18px}
 .card{background:white;border:1px solid var(--border);border-radius:17px;padding:25px;margin-bottom:22px;box-shadow:0 5px 20px rgba(20,60,40,.035)}
 h1,h2,h3,p{margin-top:0}
 h2{font-size:19px;margin-bottom:8px}
@@ -82,7 +82,7 @@ th{color:var(--muted);background:#f8faf8;font-size:11px;text-transform:uppercase
 .resource-published{background:#e8f4ed;color:#176b45}
 .resource-unpublished{background:#fff2df;color:#98651b}
 .upload-info{background:#e8f4ed;border:1px solid #c9e3d2;border-radius:10px;padding:14px;margin-top:15px;font-size:12px;line-height:1.7;color:#123d2c}
-footer{text-align:center;padding:25px 12px 30px;color:#718078;font-size:11px;letter-spacing:.4px;line-height:1.8}
+footer{margin-top:auto;flex:0 0 auto;text-align:center;padding:18px 12px calc(18px + env(safe-area-inset-bottom));color:#718078;font-size:11px;letter-spacing:.4px;line-height:1.8}
 footer strong{color:#176b45;font-weight:700}
 .pp-footer-subtitle{color:#929d96;font-size:10px;margin-top:3px}
 
