@@ -57,6 +57,9 @@ jobs:
       - name: Install JavaScript dependencies
         run: npm install
 
+      - name: Install TypeScript for Capacitor config
+        run: npm install --no-save typescript
+
       - name: Generate the native Android project
         run: npm run android:add
 
