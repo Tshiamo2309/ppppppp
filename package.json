@@ -7,7 +7,8 @@
     "build:mobile": "node scripts/copy-mobile-web.mjs",
     "android:add": "npm run build:mobile && cap add android",
     "android:sync": "npm run build:mobile && cap sync android",
-    "android:open": "cap open android"
+    "android:open": "cap open android",
+    "android:add:admin": "npm run build:mobile -- --admin && cap add android --config capacitor.admin.config.ts"
   },
   "dependencies": {
     "@capacitor/android": "^8.0.0",
