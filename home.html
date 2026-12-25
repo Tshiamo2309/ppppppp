@@ -68,24 +68,6 @@ main{max-width:1500px;margin:0 0 0 238px;padding:48px 4.5% 72px;min-height:78vh}
 .topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .topic-card{min-height:82px;padding:20px 20px;border:1px solid var(--line);border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;transition:background .18s,border-color .18s,transform .18s;box-shadow:none;color:var(--ink);overflow:hidden;position:relative}
 .topic-card:hover{transform:translateY(-2px);border-color:#b9cdbf;box-shadow:0 7px 18px rgba(16,62,43,.055);background:#fff}
-.topic-card{min-height:190px;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:0;position:relative;overflow:hidden;border-radius:13px;background:#fff;border:1px solid rgba(16,62,43,.12);color:var(--ink);box-shadow:0 3px 12px rgba(16,62,43,.05)}
-.topic-photo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;object-fit:cover!important;object-position:center!important;border:0!important;border-radius:0!important;z-index:0}
-.topic-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(180deg,rgba(8,28,19,0) 0%,rgba(8,28,19,.22) 38%,rgba(8,28,19,.82) 100%);pointer-events:none;z-index:1}
-.topic-copy{position:relative;z-index:2;display:flex;align-items:center;gap:9px;min-height:58px;padding:12px 13px;background:rgba(255,255,255,.97);border-top:1px solid rgba(255,255,255,.7);color:#123d2b}
-.topic-icon{width:25px!important;height:25px!important;flex:0 0 25px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;color:#a77a27!important;visibility:visible!important;opacity:1!important}
-.topic-icon svg{width:23px!important;height:23px!important;display:block!important;visibility:visible!important;opacity:1!important;overflow:visible!important;fill:none!important;stroke:#a77a27!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-.topic-icon svg *{fill:none!important;stroke:#a77a27!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-.topic-card strong{font-family:'Manrope',sans-serif;font-size:13px;line-height:1.3;font-weight:750}
-.topic-arrow{display:none}
-.topic-card:hover .topic-photo{transform:scale(1.045)}
-.topic-card:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(180deg,rgba(8,28,19,0) 0%,rgba(8,28,19,.18) 38%,rgba(8,28,19,.88) 100%);pointer-events:none}
-.topic-copy{position:relative;z-index:1;display:flex;align-items:center;gap:9px;min-height:58px;padding:12px 13px;background:rgba(255,255,255,.96);border-top:1px solid rgba(255,255,255,.5);color:#123d2b}
-.topic-icon{width:23px;height:23px;flex:0 0 23px;display:inline-flex;align-items:center;justify-content:center;color:#a77a27}
-.topic-icon svg{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.topic-card strong{font-family:'Manrope',sans-serif;font-size:13px;line-height:1.3;font-weight:750}
-.topic-arrow{display:none}
-.topic-copy{flex:1;min-width:0;display:flex;align-items:center}
-
 .topic-card strong{font-family:'Manrope',sans-serif;font-size:14px;line-height:1.45;font-weight:700}
 .topic-arrow{width:28px;height:28px;flex:0 0 28px;display:flex;align-items:center;justify-content:center;background:#f4f7f4;color:var(--green-dark);border-radius:50%;font-size:16px;transition:.18s}
 .topic-card:hover .topic-arrow{background:var(--gold);color:var(--green-dark)}
@@ -109,15 +91,13 @@ footer small{font-size:9px;color:var(--muted);text-transform:uppercase;letter-sp
   .page-heading{padding:0 0 25px;margin-bottom:25px}
   .page-heading h1{font-size:clamp(34px,9vw,48px);letter-spacing:-1.7px}
   .topic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .topic-card{min-height:156px;border-radius:11px}
-  .topic-copy{min-height:54px;padding:9px;gap:7px}
-  .topic-icon{width:20px!important;height:20px!important;flex-basis:20px!important}
-  .topic-icon svg{width:19px!important;height:19px!important}
-  .topic-card strong{font-size:10px;line-height:1.3}
+  .topic-card{min-height:88px;padding:14px;align-items:flex-start}
+  .topic-card strong{font-size:12px}
+  .topic-arrow{width:24px;height:24px;flex-basis:24px;font-size:14px}
   .section-heading{align-items:flex-start;flex-direction:column;gap:6px}
   footer{margin-left:0;padding:20px 5%}
 }
-@media(max-width:360px){.sidebar-nav button{padding:9px;font-size:10px}}
+@media(max-width:360px){.sidebar-nav button{padding:9px;font-size:10px}.topic-card{padding:14px}}
 
 /* TOPIC VIEW */
 
@@ -595,11 +575,6 @@ footer small {
   .resource-actions{gap:5px}
   .document-card{align-items:flex-start;flex-direction:column}
 }
-
-/* Keep topic photos fully opaque without changing the original tile design */
-.topic-photo{opacity:1!important;filter:none!important;visibility:visible!important}
-.topic-card:after{background:transparent!important;opacity:0!important}
-
 </style>
 </head>
 
@@ -1051,6 +1026,7 @@ const TOPIC_GRAPHICS = [
 function renderTopics() {
   const topics = getTopicsForGrade(learner.grade);
   const grid = document.getElementById("topic-grid");
+
   grid.innerHTML = "";
 
   if (!topics.length) {
@@ -1063,35 +1039,17 @@ function renderTopics() {
     return;
   }
 
-  const topicVisuals = [
-    {match:/concepts|principles|unique transactions/,photo:"https://www.inghengcredit.com/images/blog/aeon-kick-starts-2026-with-pat-rising-22-to-rm83-million.jpg",icon:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2M8 18h8"/>'},
-    {match:/equation/,photo:"https://www.beyondyourbrand.co.uk/templates/yootheme/cache/9e/man-hand-coins-computer-working-deskxa-9ec6f3d9.jpeg",icon:'<path d="M12 3v18M5 7h14M7 7l-3 6h6L7 7Zm10 0-3 6h6l-3-6ZM8 21h8"/>'},
-    {match:/journal|revision|examination/,photo:"https://images.pexels.com/photos/8296948/pexels-photo-8296948.jpeg?cs=srgb&dl=pexels-mikhail-nilov-8296948.jpg&fm=jpg",icon:'<path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h4"/>'},
-    {match:/general ledger|ledger/,photo:"https://professionalmultiservicesinc.com/portal/assets/svc-books.png",icon:'<path d="M4 5h16v15H4zM4 9h16M10 9v11M15 9v11M7 7h.01M13 7h.01"/>'},
-    {match:/trial balance/,photo:"https://d1xku9q9yh4klq.cloudfront.net/creatives-generated/7f2c8d76-dd36-4778-9505-32d529324d19/3ac1e655-9f5f-41ec-b1ae-cf98b68a8a7f.png",icon:'<path d="M4 4h16v16H4zM8 8h8M8 12h3m2 0h3M8 16h3m2 0h3"/>'},
-    {match:/financial statements|final accounts|cash flow/,photo:"https://koala.sh/api/image/v2-17d9xj-lhg8p.jpg?dream=&height=1024&width=1536",icon:'<path d="M4 19V5M4 19h17M8 16v-4m4 4V8m4 8V5m4 11v-7"/>'},
-    {match:/analysis|interpretation/,photo:"https://cdn.prod.website-files.com/62342b519367452b95fffd1c/697be878f89f1b435b9a475e_Ecommerce%20Fulfillment%20Pricing%20Explained_%20ShipBob%20Costs%2C%20and%20fees.jpg",icon:'<path d="M4 19V5M4 19h17M7 15l4-4 3 2 6-7"/><path d="M16 6h4v4"/>'},
-    {match:/fixed assets/,photo:"https://zentroo.com/assets/benefits/feat_purchase.jpg",icon:'<path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/>'},
-    {match:/manufacturing/,photo:"https://images.pexels.com/photos/5953729/pexels-photo-5953729.jpeg?cs=srgb&dl=pexels-shvetsa-5953729.jpg&fm=jpg",icon:'<path d="M3 21V9l9-6 9 6v12M7 21v-8h10v8M10 16h4"/>'},
-    {match:/inventory/,photo:"https://images.pexels.com/photos/5156696/pexels-photo-5156696.jpeg?cs=srgb&dl=pexels-maorattias-5156696.jpg&fm=jpg",icon:'<path d="m3 7 9-4 9 4-9 4-9-4Z"/><path d="M3 7v10l9 4 9-4V7M12 11v10M7.5 5l9 4"/>'},
-    {match:/reconciliation/,photo:"https://lirp.cdn-website.com/42b376f8/dms3rep/multi/opt/ARCS%2Bbank%2Brec-1920w.jpg",icon:'<path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h3m3 0 1.5 1.5L19 13"/>'},
-    {match:/vat|value-added tax/,photo:"https://www.moneydonut.co.uk/sites/default/files/vat-4833966911.jpg",icon:'<path d="M6 3h12v18H6zM9 8h6M9 12h2m4 0h.01M9 16h6"/>'},
-    {match:/budget/,photo:"https://verbsup.com/media/images/set_aside.width-1200.jpg",icon:'<path d="M4 5h16v15H4zM8 3v4m8-4v4M4 9h16M8 13h3m2 0h3M8 17h3"/>'}
-  ];
-
-  topics.forEach(topic => {
+  topics.forEach((topic, index) => {
     const card = document.createElement("button");
     card.className = "topic-card";
-    const label = String(topic).toLowerCase();
-    const visual = topicVisuals.find(item => item.match.test(label)) || topicVisuals[0];
+
     card.innerHTML = `
-      <img class="topic-photo" src="${visual.photo}" alt="" loading="lazy" referrerpolicy="no-referrer">
-      <span class="topic-copy">
-        <span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false">${visual.icon}</svg></span>
-        <strong>${escapeHTML(topic)}</strong>
-      </span>
+      <strong>${escapeHTML(topic)}</strong>
+      <span class="topic-arrow" aria-hidden="true">→</span>
     `;
+
     card.addEventListener("click", () => openTopic(topic));
+
     grid.appendChild(card);
   });
 }
