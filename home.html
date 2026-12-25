@@ -951,7 +951,17 @@ footer small {
   .resource-open-button {padding:7px;font-size:7px;}
   .download-button {width:30px;height:30px;}
 }
+
+.install-app-button{border:1px solid var(--green);background:var(--green);color:#fff;padding:10px 13px;border-radius:8px;font-size:10px;font-weight:800;white-space:nowrap;transition:.2s}
+.install-app-button:hover{background:var(--green-dark);color:#fff}
+@media(max-width:760px){.install-app-button{padding:9px 10px;font-size:9px}}
 </style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
 </head>
 
 <body>
@@ -965,6 +975,7 @@ footer small {
   </div>
 
   <div class="header-right">
+    <button type="button" class="install-app-button" id="installAppButton">Install app</button>
     <span id="learner-name"></span>
     <button id="logoutButton">Sign Out ↗</button>
   </div>
@@ -2393,6 +2404,7 @@ initialiseLearner();
 
 </script>
 
+<script src="./assets/pwa.js" defer></script>
 </body>
 </html>
  
