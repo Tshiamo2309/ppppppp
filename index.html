@@ -243,24 +243,13 @@ footer strong{color:var(--green);font-weight:700}
   footer{padding:6px 10px 8px;font-size:9.5px}
 }
 
-
-.header-actions{display:flex;align-items:center;gap:14px}
-.install-app-button{border:1px solid #176b45;background:#176b45;color:#fff;padding:10px 15px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
-.install-app-button:hover{background:#123d2c}
-@media(max-width:600px){.header-actions{gap:8px}.install-app-button{padding:8px 10px;font-size:10px}.header-label{font-size:9px}}
 </style>
-
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="mobile-web-app-capable" content="yes">
 </head>
 <body>
 
 <header>
   <img src="assets/powerplay-logo.png" alt="PowerPlay Education" class="header-logo">
-  <div class="header-actions"><button type="button" class="install-app-button" id="installAppButton">Install app</button><div class="header-label">Learner Portal</div></div>
+  <div class="header-label">Learner Portal</div>
 </header>
 
 <main>
@@ -448,6 +437,5 @@ checkExistingSession();
 
 </script>
 
-<script src="./assets/pwa.js" defer></script>
 </body>
 </html>
