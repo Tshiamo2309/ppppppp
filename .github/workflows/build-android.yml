@@ -1,4 +1,4 @@
-name: Build PowerPlay Android APK
+name: Build TS PowerPlay Android APK
 
 on:
   workflow_dispatch:
@@ -10,8 +10,11 @@ on:
       - 'scripts/**'
       - '.github/workflows/build-android.yml'
       - 'index.html'
+      - 'admin.html'
+      - 'capacitor.admin.config.ts'
       - 'home.html'
       - 'assets/**'
+      - 'resources/**'
       - 'grade-11/**'
       - 'grade-12/**'
 
@@ -60,6 +63,14 @@ jobs:
       - name: Install TypeScript for Capacitor config
         run: npm install --no-save typescript
 
+      - name: Prepare TS PowerPlay app icon
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+          APP_ICON_BACKGROUND=white bash scripts/prepare-mobile-icon.sh
+          npm install --no-save @capacitor/assets
+          npx capacitor-assets generate --android
+
       - name: Generate the native Android project
         run: npm run android:add
 
@@ -70,7 +81,7 @@ jobs:
       - name: Upload PowerPlay APK
         uses: actions/upload-artifact@v4
         with:
-          name: PowerPlay-Android-APK
+          name: TS-PowerPlay-Android-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
