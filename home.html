@@ -15,15 +15,16 @@
 :root {
   --green:#176b45;
   --green-dark:#103e2b;
-  --lime:#d9ff38;
+  --lime:#d6ad55;
+  --gold:#d6ad55;
   --ink:#202720;
-  --muted:#727a73;
-  --paper:#d4d7d4;
+  --muted:#68746b;
+  --paper:#ffffff;
   --white:#ffffff;
-  --line:#c1c7c1;
-  --dark:#202923;
-  --tile:#eef0ed;
-  --shadow:0 5px 18px rgba(20,40,25,.055);
+  --line:#e2e9e3;
+  --dark:#103e2b;
+  --tile:#ffffff;
+  --shadow:0 10px 28px rgba(16,62,43,.075);
 }
 
 * {
@@ -37,6 +38,17 @@ body {
   background:var(--paper);
   color:var(--ink);
   min-height:100vh;
+  position:relative;
+}
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.42;
+  background-image:radial-gradient(rgba(23,107,69,.12) .8px,transparent .8px);
+  background-size:22px 22px;
 }
 
 button {font:inherit;cursor:pointer;}
@@ -98,8 +110,9 @@ header {
   justify-content:space-between;
   align-items:center;
   padding:12px 6%;
-  background:var(--paper);
+  background:rgba(255,255,255,.94);
   border-bottom:1px solid var(--line);
+  box-shadow:0 3px 16px rgba(16,62,43,.035);
   gap:15px;
 }
 
@@ -134,8 +147,8 @@ header {
 }
 
 .header-right button {
-  border:1px solid #b9c0b9;
-  background:#e9ebe8;
+  border:1px solid var(--line);
+  background:#fff;
   color:var(--ink);
   padding:10px 15px;
   border-radius:8px;
@@ -171,12 +184,14 @@ main {
 .page-heading {
   position:relative;
   overflow:hidden;
-  background:var(--dark);
+  background:linear-gradient(118deg,#103e2b 0%,#176b45 68%,#1d7650 100%);
   color:white;
-  border-radius:17px;
+  border:1px solid rgba(214,173,85,.35);
+  border-radius:20px;
   padding:36px 38px;
   margin-bottom:28px;
-  box-shadow:var(--shadow);
+  box-shadow:0 18px 42px rgba(16,62,43,.16);
+  isolation:isolate;
 }
 
 .page-heading:before {
@@ -186,12 +201,13 @@ main {
   height:290px;
   right:-65px;
   top:-120px;
-  border:1px solid rgba(217,255,56,.25);
+  border:1px solid rgba(214,173,85,.48);
   border-radius:50%;
   box-shadow:
-    0 0 0 28px rgba(217,255,56,.035),
-    0 0 0 58px rgba(217,255,56,.025),
-    0 0 0 88px rgba(217,255,56,.02);
+    0 0 0 28px rgba(214,173,85,.09),
+    0 0 0 58px rgba(214,173,85,.055),
+    0 0 0 88px rgba(214,173,85,.035);
+  animation:hero-orbit 24s linear infinite;
 }
 
 .page-heading:after {
@@ -201,8 +217,9 @@ main {
   height:130px;
   right:12%;
   bottom:-90px;
-  background:rgba(23,107,69,.4);
+  background:rgba(214,173,85,.2);
   transform:rotate(45deg);
+  animation:hero-float 7s ease-in-out infinite;
 }
 
 .page-heading .eyebrow {color:var(--lime);}
@@ -232,8 +249,8 @@ main {
   display:flex;
   gap:7px;
   margin-bottom:32px;
-  background:var(--paper);
-  border-bottom:1px solid #bfc5bf;
+  background:rgba(255,255,255,.9);
+  border-bottom:1px solid var(--line);
   padding-bottom:13px;
 }
 
@@ -284,7 +301,7 @@ main {
 .topic-card {
   min-height:105px;
   padding:13px 15px;
-  border:1px solid #c5cbc5;
+  border:1px solid var(--line);
   border-radius:11px;
   background:var(--tile);
   display:grid;
@@ -310,7 +327,8 @@ main {
   font-size:10px;
   font-weight:800;
   color:var(--green);
-  background:#dce8df;
+  background:#f5efdf;
+  color:#8c6824;
   width:32px;
   height:32px;
   border-radius:8px;
@@ -333,7 +351,7 @@ main {
   align-items:center;
   justify-content:center;
   border-radius:8px;
-  background:#263b30;
+  background:linear-gradient(145deg,#103e2b,#176b45);
   overflow:hidden;
 }
 
@@ -349,15 +367,15 @@ main {
   display:flex;
   align-items:center;
   justify-content:center;
-  background:#dce8df;
-  color:var(--green);
+  background:#f5efdf;
+  color:#8c6824;
   border-radius:50%;
   font-size:15px;
   transition:.2s;
 }
 
 .topic-card:hover .topic-arrow {
-  background:var(--lime);
+  background:var(--gold);
   color:var(--green-dark);
   transform:rotate(45deg);
 }
@@ -431,7 +449,7 @@ main {
 
 .resource-choice:hover {
   border-color:var(--green);
-  background:#e1ebe3;
+  background:#fffaf0;
   transform:translateY(-2px);
 }
 
@@ -443,7 +461,7 @@ main {
   align-items:center;
   border-radius:9px;
   background:var(--green-dark);
-  color:var(--lime);
+  color:var(--gold);
   font-size:17px;
 }
 
@@ -479,12 +497,13 @@ main {
   position:absolute;
   width:160px;
   height:160px;
-  border:1px solid rgba(217,255,56,.3);
+  border:1px solid rgba(214,173,85,.45);
   border-radius:50%;
   right:-35px;
   top:-75px;
-  box-shadow:0 0 0 22px rgba(217,255,56,.035),
-             0 0 0 45px rgba(217,255,56,.025);
+  box-shadow:0 0 0 22px rgba(214,173,85,.08),
+             0 0 0 45px rgba(214,173,85,.045);
+  animation:hero-orbit 28s linear infinite;
 }
 
 .resource-page-heading .eyebrow {color:var(--lime);}
@@ -628,7 +647,7 @@ main {
 
 .download-button:hover {
   background:var(--lime);
-  border-color:var(--lime);
+  border-color:var(--gold);
 }
 
 .download-button svg {
@@ -820,6 +839,26 @@ footer small {
   letter-spacing:1px;
 }
 
+
+/* POWERPLAY BRAND DETAILS */
+@keyframes hero-orbit { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+@keyframes hero-float { 0%,100% { transform:translateY(0) rotate(45deg); } 50% { transform:translateY(-16px) rotate(58deg); } }
+.page-heading:after { border-radius:22px; }
+.topic-card, .resource-choice, .resource-card, .document-card, .space-record {
+  border-radius:14px;
+  box-shadow:0 7px 22px rgba(16,62,43,.055);
+}
+.topic-card:hover, .resource-choice:hover, .resource-card:hover {
+  box-shadow:0 13px 28px rgba(16,62,43,.11);
+}
+.topic-number, .topic-arrow, .resource-icon, .resource-file-icon {
+  border:1px solid rgba(214,173,85,.32);
+}
+@media (prefers-reduced-motion:reduce) {
+  .page-heading:before, .page-heading:after, .resource-page-heading:after { animation:none!important; }
+  *, *:before, *:after { scroll-behavior:auto!important; transition:none!important; }
+}
+
 /* MOBILE */
 
 @media(max-width:760px) {
@@ -976,7 +1015,7 @@ footer small {
 
   <div class="page-heading">
     <div class="eyebrow">YOUR ACCOUNTING LEARNING SPACE</div>
-    <h1>LET'S GET<br>TO WORK.</h1>
+    <h1 id="welcome-heading">WELCOME BACK,<br><span id="greeting-name">LEARNER</span>.</h1>
     <p>
       Welcome to your PowerPlay learning space.
       Choose a topic to explore your lessons, study notes and worksheets.
@@ -1524,8 +1563,10 @@ async function initialiseLearner() {
 
     learner = learnerData;
 
-    document.getElementById("learner-name").textContent =
-      learner.learner_name || "Learner";
+    const learnerFullName = String(learner.learner_name || "Learner").trim();
+    const learnerFirstName = learnerFullName.split(/\s+/)[0] || "Learner";
+    document.getElementById("learner-name").textContent = learnerFullName;
+    document.getElementById("greeting-name").textContent = learnerFirstName;
 
     document.getElementById("grade-label").textContent =
       formatGrade(learner.grade) + " ACCOUNTING";
