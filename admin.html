@@ -1521,6 +1521,89 @@ checkSession();
     fpeSubjectSelect.addEventListener("change",refreshFpeTopics);
     fpeGenerator.querySelector("#fpeGeneratorClose").addEventListener("click",() => fpeGenerator.classList.remove("is-open"));
     fpeGenerator.querySelector("#fpeGeneratorCancel").addEventListener("click",() => fpeGenerator.classList.remove("is-open"));
+    const fpeDocumentWorkspace = document.createElement("section");
+    fpeDocumentWorkspace.className = "fpe-document-workspace";
+    fpeDocumentWorkspace.innerHTML = `
+      <div class="fpe-document-tabs" role="tablist" aria-label="Assessment document sections">
+        <button type="button" class="fpe-document-tab active" data-fpe-doc-tab="cover">1. Cover &amp; Instructions</button>
+        <button type="button" class="fpe-document-tab" data-fpe-doc-tab="questions">2. Questions</button>
+        <button type="button" class="fpe-document-tab" data-fpe-doc-tab="formula">3. Formula Sheet</button>
+        <button type="button" class="fpe-document-tab preview-tab" data-fpe-doc-tab="preview">Preview Assessment</button>
+      </div>
+      <section class="fpe-document-panel active" data-fpe-doc-panel="cover"><p class="fpe-panel-intro">A4 cover page. Generator information is inserted automatically.</p><div class="fpe-paper-stack" id="fpeCoverEditorPaper"></div></section>
+      <section class="fpe-document-panel" data-fpe-doc-panel="questions"><p class="fpe-panel-intro">Questions begin on page 2. This A4 section is intentionally blank for now.</p><div class="fpe-paper-stack"><div class="fpe-a4-page fpe-blank-page"><div class="fpe-blank-page-label">QUESTIONS</div><div class="fpe-page-number">2</div></div></div></section>
+      <section class="fpe-document-panel" data-fpe-doc-panel="formula"><p class="fpe-panel-intro">The formula sheet is the final section and is intentionally blank for now.</p><div class="fpe-paper-stack"><div class="fpe-a4-page fpe-blank-page"><div class="fpe-blank-page-label">FORMULA SHEET</div><div class="fpe-page-number">3</div></div></div></section>
+      <section class="fpe-document-panel" data-fpe-doc-panel="preview"><div class="fpe-preview-heading"><h3 id="fpePreviewTitle">Preview Assessment</h3><span>Live A4 document preview</span></div><p class="fpe-panel-intro">All sections appear together here and update as generator details change.</p><div id="fpePrintArea"><div class="fpe-paper-stack" id="fpeFullDocumentPreview"></div></div><div class="fpe-generator-actions" style="margin-top:14px"><button type="button" id="fpePrintDocument">Print / Save as PDF</button></div></section>
+    `;
+    fpeGenerator.appendChild(fpeDocumentWorkspace);
+
+    const fpeInstructions = [
+      "Answer ALL the questions.",
+      "A special ANSWER BOOK is provided in which to answer ALL questions.",
+      "A Financial Indicator Formula Sheet is attached at the end of this question paper.",
+      "Show ALL workings to earn part-marks.",
+      "You may use a non-programmable calculator.",
+      "You may use a dark pencil or blue/black ink to answer questions.",
+      "Where applicable, show ALL calculations to ONE decimal point.",
+      "Write neatly and legibly."
+    ];
+    function fpeEscape(value) {
+      return String(value ?? "").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+    }
+    function fpeFormatDate(value) {
+      if(!value) return "Not specified";
+      const p=value.split("-");
+      return p.length===3 ? p[2]+"/"+p[1]+"/"+p[0] : value;
+    }
+    function fpeBuildCover() {
+      const topics=Array.from(fpeTopicSelect.selectedOptions).map(o=>o.value).filter(Boolean);
+      const kind=fpeGeneratorMode==="assessment"?"ASSESSMENT":"ACTIVITY";
+      const fields=[
+        ["Grade",fpeGradeSelect.value||"Grade"],
+        ["Subject",fpeSubjectSelect.value||"Subject"],
+        ["Topic(s)",topics.length?topics.join("; "):"To be selected"],
+        ["Subtopic",fpeGenerator.querySelector("#fpeSubtopic").value.trim()||"—"],
+        ["Date",fpeFormatDate(fpeGenerator.querySelector("#fpeDate").value)],
+        ["Total marks",fpeGenerator.querySelector("#fpeMarks").value?fpeGenerator.querySelector("#fpeMarks").value+" marks":"—"]
+      ];
+      const objective=fpeGenerator.querySelector("#fpeObjective").value.trim()||"—";
+      return `<div class="fpe-a4-page cover-page">
+        <img class="fpe-cover-logo" src="assets/powerplay-logo.png" alt="PowerPlay Education logo">
+        <h1 class="fpe-cover-title">POWERPLAY</h1><p class="fpe-cover-subtitle">${kind}</p>
+        <table class="fpe-cover-details"><tbody>${fields.map(([k,v])=>"<tr><td>"+fpeEscape(k)+"</td><td>"+fpeEscape(v)+"</td></tr>").join("")}</tbody></table>
+        <div class="fpe-cover-objective"><strong>${kind==="ASSESSMENT"?"ASSESSMENT OBJECTIVE":"ACTIVITY OBJECTIVE"}</strong>${fpeEscape(objective)}</div>
+        <h2 class="fpe-instructions-title">INSTRUCTIONS AND INFORMATION</h2>
+        <p class="fpe-instructions-intro">Read the following instructions carefully and follow them precisely.</p>
+        <ol class="fpe-instructions-list">${fpeInstructions.map(x=>"<li>"+fpeEscape(x)+"</li>").join("")}</ol>
+        <div class="fpe-teacher-name">Mr T.A Sole</div><div class="fpe-page-number">1</div>
+      </div>`;
+    }
+    function fpeRefreshDocument() {
+      const cover=fpeBuildCover();
+      const questions='<div class="fpe-a4-page fpe-blank-page"><div class="fpe-blank-page-label">QUESTIONS</div><div class="fpe-page-number">2</div></div>';
+      const formula='<div class="fpe-a4-page fpe-blank-page"><div class="fpe-blank-page-label">FORMULA SHEET</div><div class="fpe-page-number">3</div></div>';
+      fpeGenerator.querySelector("#fpeCoverEditorPaper").innerHTML=cover;
+      fpeGenerator.querySelector("#fpeFullDocumentPreview").innerHTML=cover+questions+formula;
+      const title="Preview "+(fpeGeneratorMode==="assessment"?"Assessment":"Activity");
+      fpeGenerator.querySelector("#fpePreviewTitle").textContent=title;
+      fpeDocumentWorkspace.querySelector('[data-fpe-doc-tab="preview"]').textContent=title;
+    }
+    function fpeOpenDocumentTab(name) {
+      fpeDocumentWorkspace.querySelectorAll("[data-fpe-doc-tab]").forEach(b=>b.classList.toggle("active",b.dataset.fpeDocTab===name));
+      fpeDocumentWorkspace.querySelectorAll("[data-fpe-doc-panel]").forEach(p=>p.classList.toggle("active",p.dataset.fpeDocPanel===name));
+      if(name==="preview") fpeRefreshDocument();
+    }
+    fpeDocumentWorkspace.addEventListener("click",event=>{
+      const tab=event.target.closest("[data-fpe-doc-tab]");
+      if(tab) fpeOpenDocumentTab(tab.dataset.fpeDocTab);
+    });
+    fpeGenerator.querySelector("#fpeGeneratorForm").addEventListener("input",fpeRefreshDocument);
+    fpeTopicSelect.addEventListener("change",fpeRefreshDocument);
+    fpeGradeSelect.addEventListener("change",fpeRefreshDocument);
+    fpeSubjectSelect.addEventListener("change",fpeRefreshDocument);
+    fpeGenerator.querySelector("#fpePrintDocument").addEventListener("click",()=>window.print());
+    fpeRefreshDocument();
+
     fpeGenerator.querySelector("#fpeGeneratorForm").addEventListener("submit",event => {
       event.preventDefault();
       const selectedTopics = Array.from(fpeTopicSelect.selectedOptions).map(option => option.value).filter(Boolean);
@@ -1532,7 +1615,11 @@ checkSession();
         alert("An activity must have exactly one topic.");
         return;
       }
-      alert("Your details have been captured for the next generator stage. Question generation and saving will be added next.");
+      fpeDocumentWorkspace.classList.add("is-open");
+      fpeRefreshDocument();
+      fpeOpenDocumentTab("cover");
+      fpeGenerator.querySelector("#fpeGeneratorContinue").textContent = "Update document";
+      fpeDocumentWorkspace.scrollIntoView({behavior:"smooth",block:"start"});
     });
 
 
@@ -1658,6 +1745,40 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .fpe-generator-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:3px}
 .fpe-generator-actions button{min-width:125px}
 @media(max-width:600px){.fpe-generator{padding:16px}.fpe-form-grid{grid-template-columns:1fr;gap:0}.fpe-form-field.full{grid-column:auto}.fpe-generator-head{gap:8px}.fpe-generator-head h3{font-size:16px}}
+
+
+/* FPE ASSESSMENT DOCUMENT BUILDER */
+.fpe-document-workspace{display:none;margin-top:22px}.fpe-document-workspace.is-open{display:block}
+.fpe-document-tabs{display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid #dfe8e1;padding-bottom:10px;margin-bottom:14px}
+.fpe-document-tab{background:#edf3ef;color:#365342;border:1px solid #e0e9e2;padding:10px 13px;border-radius:9px;font-size:11px;font-weight:700}
+.fpe-document-tab.active{background:#176b45;color:#fff;border-color:#176b45}
+.fpe-document-tab.preview-tab{margin-left:auto;background:#173d2c;color:#fff;border-color:#173d2c}
+.fpe-document-tab.preview-tab.active{background:#c49a43;border-color:#c49a43;color:#142d20}
+.fpe-document-panel{display:none}.fpe-document-panel.active{display:block}
+.fpe-panel-intro{font-size:12px;color:#6f7d74;margin:0 0 12px;line-height:1.5}
+.fpe-paper-stack{display:flex;flex-direction:column;align-items:center;gap:18px;padding:18px;background:#edf1ee;border-radius:12px;overflow:auto}
+.fpe-a4-page{width:210mm;min-height:297mm;background:#fff;color:#171717;box-shadow:0 4px 18px rgba(0,0,0,.12);padding:19mm 18mm 17mm;position:relative;flex:0 0 auto;font-family:Arial,sans-serif}
+.fpe-a4-page.cover-page{display:flex;flex-direction:column}
+.fpe-cover-logo{display:block;width:65mm;height:32mm;object-fit:contain;margin:0 auto 9mm}
+.fpe-cover-title{text-align:center;font-size:19pt;font-weight:800;letter-spacing:.5px;margin:0 0 4mm;color:#173d2c}
+.fpe-cover-subtitle{text-align:center;font-size:11pt;font-weight:700;margin:0 0 9mm;text-transform:uppercase}
+.fpe-cover-details{width:100%;border-collapse:collapse;margin:0 0 9mm;font-size:10.5pt}
+.fpe-cover-details td{border:1px solid #777;padding:3.1mm 3.4mm;vertical-align:top}
+.fpe-cover-details td:first-child{width:34%;font-weight:700;background:#f5f7f5}
+.fpe-cover-objective{border:1px solid #777;padding:4mm;margin-bottom:9mm;font-size:10pt;line-height:1.5}
+.fpe-cover-objective strong{display:block;margin-bottom:2mm}
+.fpe-instructions-title{text-align:center;font-size:12pt;font-weight:800;margin:0 0 4mm;text-decoration:underline}
+.fpe-instructions-intro{font-size:10pt;margin:0 0 3mm;line-height:1.5}
+.fpe-instructions-list{padding-left:7mm;margin:0;font-size:10pt;line-height:1.65}
+.fpe-instructions-list li{padding-left:1mm;margin-bottom:1.3mm}
+.fpe-teacher-name{margin-top:auto;padding-top:12mm;text-align:right;font-size:10pt;font-weight:700}
+.fpe-page-number{position:absolute;bottom:9mm;left:0;right:0;text-align:center;font-size:9pt;color:#555}
+.fpe-blank-page{position:relative}.fpe-blank-page-label{font-size:9pt;color:#aaa;text-align:center;margin-top:2mm}
+.fpe-preview-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.fpe-preview-heading h3{font-size:15px;margin:0;color:#244b35}.fpe-preview-heading span{font-size:11px;color:#718078}
+@media(max-width:760px){.fpe-document-tab{flex:1 1 calc(50% - 7px);text-align:center}.fpe-document-tab.preview-tab{margin-left:0}.fpe-paper-stack{align-items:flex-start;padding:10px}.fpe-a4-page{transform-origin:top left;zoom:.48;margin-bottom:-154mm}}
+@media(min-width:761px) and (max-width:1050px){.fpe-a4-page{zoom:.72;margin-bottom:-83mm}}
+@media print{@page{size:A4;margin:0}body *{visibility:hidden!important}#fpePrintArea,#fpePrintArea *{visibility:visible!important}#fpePrintArea{display:block!important;position:absolute;left:0;top:0;width:100%}.fpe-paper-stack{display:block!important;padding:0!important;background:#fff!important;overflow:visible!important}.fpe-a4-page{width:210mm!important;height:297mm!important;min-height:297mm!important;box-shadow:none!important;margin:0!important;zoom:1!important;transform:none!important;page-break-after:always;break-after:page}.fpe-a4-page:last-child{page-break-after:auto;break-after:auto}}
 
 /* FOCAL POINT EDUCATION — ADMIN LANDING PAGE */
 .fpe-landing{display:flex;flex-direction:column;gap:18px}
