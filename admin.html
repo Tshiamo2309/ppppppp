@@ -1309,6 +1309,7 @@ checkSession();
         <button class="pp-nav-button" data-page="spaces"><span>▤</span> Learner Spaces</button>
         <button class="pp-nav-button" data-page="assessments"><span>✓</span> Assessments & Marks</button>
         <button class="pp-nav-button" data-page="library"><span>▣</span> Learning Library</button>
+        <button class="pp-nav-button" data-page="fpe"><span>✦</span> FPE Assessment Tool</button>
         <button class="pp-nav-button" data-page="settings"><span>⚙</span> Settings</button>
       </nav>
       <div class="pp-sidebar-footer">POWERPLAY EDUCATION<br><small>Learn. Understand. Excel.</small></div>
@@ -1347,6 +1348,7 @@ checkSession();
     const spacesPage = createPage("spaces","Individual Learner Spaces");
     const assessmentsPage = createPage("assessments","Assessments & Marks");
     const libraryPage = createPage("library","Learning Library");
+    const fpePage = createPage("fpe","FPE Assessment Tool");
     const settingsPage = createPage("settings","Administrator Settings");
 
     if(welcome) overviewPage.appendChild(welcome);
@@ -1357,6 +1359,39 @@ checkSession();
     if(spacesCard) spacesPage.appendChild(spacesCard);
     if(assessmentsCard) assessmentsPage.appendChild(assessmentsCard);
     if(libraryCard) libraryPage.appendChild(libraryCard);
+
+    fpePage.querySelector(".pp-page-heading p").textContent = "Focal Point Education · Assessment and activity workspace.";
+    const fpeLanding = document.createElement("div");
+    fpeLanding.className = "fpe-landing";
+    fpeLanding.innerHTML = `
+      <section class="fpe-welcome">
+        <div class="fpe-eyebrow">FOCAL POINT EDUCATION</div>
+        <h2>FPE Assessment Tool</h2>
+        <p>Create, organise and manage classroom assessments and learning activities in one place.</p>
+      </section>
+      <section class="fpe-tile-grid" aria-label="FPE tools">
+        <article class="fpe-tile fpe-assessment-tile">
+          <div class="fpe-tile-top"><span class="fpe-tile-icon">▤</span><span class="fpe-tile-tag">MULTI-TOPIC</span></div>
+          <h3>Generate an Assessment</h3>
+          <p>Build one assessment using questions from multiple selected topics.</p>
+          <span class="fpe-tile-status">GENERATOR COMING SOON</span>
+        </article>
+        <article class="fpe-tile fpe-activity-tile">
+          <div class="fpe-tile-top"><span class="fpe-tile-icon">✎</span><span class="fpe-tile-tag">SINGLE TOPIC</span></div>
+          <h3>Generate an Activity</h3>
+          <p>Create a focused classroom activity based on one selected topic.</p>
+          <span class="fpe-tile-status">GENERATOR COMING SOON</span>
+        </article>
+        <article class="fpe-tile fpe-library-tile">
+          <div class="fpe-tile-top"><span class="fpe-tile-icon">▣</span><span class="fpe-tile-tag">SAVED RESOURCES</span></div>
+          <h3>Assessment &amp; Activity Library</h3>
+          <p>Keep previously generated assessments and activities organised and easy to find.</p>
+          <span class="fpe-tile-status">LIBRARY COMING SOON</span>
+        </article>
+      </section>
+      <div class="fpe-note"><strong>Your FPE workspace</strong><span>The generator and library features will be developed in the next stage. This first stage establishes the dashboard and navigation.</span></div>
+    `;
+    fpePage.appendChild(fpeLanding);
 
     const settingsCard = document.createElement("div");
     settingsCard.className = "card";
@@ -1376,7 +1411,7 @@ checkSession();
     function openPage(pageName) {
       const pages = {
         overview:"Overview",learners:"Learners",spaces:"Learner Spaces",
-        assessments:"Assessments & Marks",library:"Learning Library",settings:"Settings"
+        assessments:"Assessments & Marks",library:"Learning Library",fpe:"FPE Assessment Tool",settings:"Settings"
       };
       if(!pages[pageName]) return;
       document.querySelectorAll(".pp-page").forEach(page => page.classList.remove("active"));
@@ -1457,6 +1492,30 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
   header{gap:8px}
   #logoutButton.pp-header-logout{padding:9px 11px;font-size:11px}
 }
+
+/* FOCAL POINT EDUCATION — ADMIN LANDING PAGE */
+.fpe-landing{display:flex;flex-direction:column;gap:18px}
+.fpe-welcome{position:relative;overflow:hidden;background:linear-gradient(125deg,#102f23 0%,#176b45 68%,#2b8059 100%);border-radius:18px;padding:30px;color:#fff}
+.fpe-welcome:after{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(255,255,255,.14);border-radius:50%;right:-65px;top:-105px;box-shadow:0 0 0 25px rgba(255,255,255,.035),0 0 0 55px rgba(255,255,255,.025)}
+.fpe-eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:#c8e7d3;margin-bottom:12px}
+.fpe-welcome h2{font-size:clamp(23px,4vw,31px);margin:0 0 9px;position:relative;z-index:1;color:#fff}
+.fpe-welcome p{font-size:13px;line-height:1.7;max-width:570px;color:#e0eee5;margin:0;position:relative;z-index:1}
+.fpe-tile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fpe-tile{background:#fff;border:1px solid #e3ebe5;border-radius:16px;padding:21px;min-height:205px;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 5px 18px rgba(20,60,40,.035)}
+.fpe-tile-top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px}
+.fpe-tile-icon{width:43px;height:43px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:23px;font-weight:700}
+.fpe-tile-tag{font-size:9px;letter-spacing:1px;font-weight:800;color:#718078;background:#f2f6f3;padding:7px 9px;border-radius:20px}
+.fpe-tile h3{font-size:17px;color:#183d2b;margin:0 0 8px}
+.fpe-tile p{font-size:12px;line-height:1.65;color:#718078;margin:0 0 17px}
+.fpe-tile-status{margin-top:auto;font-size:9px;font-weight:800;letter-spacing:1px;color:#78877e}
+.fpe-assessment-tile .fpe-tile-icon{background:#e8f4ed;color:#176b45}
+.fpe-activity-tile .fpe-tile-icon{background:#f5f0e4;color:#94702d}
+.fpe-library-tile{grid-column:1/-1;min-height:175px;background:linear-gradient(120deg,#f1f4f7,#fff);border-color:#e1e7ed}
+.fpe-library-tile .fpe-tile-icon{background:#e4eaf0;color:#354b65}
+.fpe-note{display:flex;flex-direction:column;gap:5px;background:#f0f6f2;border:1px solid #dcebe1;border-radius:12px;padding:15px 17px;color:#315540;font-size:12px;line-height:1.6}
+.fpe-note span{color:#63766a}
+@media(max-width:600px){.fpe-welcome{padding:24px 21px}.fpe-tile-grid{grid-template-columns:1fr;gap:11px}.fpe-tile{min-height:180px;padding:18px}.fpe-library-tile{grid-column:auto}.fpe-tile-top{margin-bottom:16px}}
+
 </style>
 
 <script>
