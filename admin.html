@@ -1391,7 +1391,150 @@ checkSession();
       </section>
       <div class="fpe-note"><strong>Your FPE workspace</strong><span>The generator and library features will be developed in the next stage. This first stage establishes the dashboard and navigation.</span></div>
     `;
+
     fpePage.appendChild(fpeLanding);
+
+    const fpeGenerator = document.createElement("section");
+    fpeGenerator.className = "fpe-generator";
+    fpeGenerator.id = "fpeGeneratorPanel";
+    fpeGenerator.setAttribute("aria-live","polite");
+    fpeGenerator.innerHTML = `
+      <div class="fpe-generator-head">
+        <div><h3 id="fpeGeneratorTitle">Generate an Assessment</h3><p id="fpeGeneratorDescription">Set the assessment details before moving to question generation.</p></div>
+        <button type="button" class="fpe-generator-close" id="fpeGeneratorClose">Close</button>
+      </div>
+      <div class="fpe-generator-notice">This information panel will remain the standard layout for both generators. Topic choices are filtered by grade and subject.</div>
+      <form id="fpeGeneratorForm">
+        <div class="fpe-form-grid">
+          <div class="fpe-form-field">
+            <label for="fpeGrade">Grade</label>
+            <select id="fpeGrade" required><option value="">Select grade</option><option value="Grade 12">Grade 12</option><option value="Grade 11">Grade 11</option></select>
+          </div>
+          <div class="fpe-form-field">
+            <label for="fpeSubject">Subject</label>
+            <select id="fpeSubject" required><option value="Accounting">Accounting</option></select>
+          </div>
+          <div class="fpe-form-field full">
+            <label for="fpeTopic">Topic <span id="fpeTopicMode">(select one or more)</span></label>
+            <select id="fpeTopic" required disabled><option value="">Select grade first</option></select>
+            <p class="fpe-field-hint" id="fpeTopicHint">Choose a grade and subject to load the available curriculum topics.</p>
+          </div>
+          <div class="fpe-form-field full">
+            <label for="fpeSubtopic">Subtopic</label>
+            <input id="fpeSubtopic" type="text" maxlength="200" placeholder="Enter the subtopic manually">
+          </div>
+          <div class="fpe-form-field">
+            <label for="fpeDate">Date</label>
+            <input id="fpeDate" type="date" required>
+          </div>
+          <div class="fpe-form-field">
+            <label for="fpeMarks">Total marks</label>
+            <input id="fpeMarks" type="number" min="1" step="1" required placeholder="e.g. 50">
+          </div>
+          <div class="fpe-form-field full">
+            <label for="fpeObjective">Assessment / Activity objective</label>
+            <textarea id="fpeObjective" rows="3" maxlength="1200" required placeholder="Describe what learners should demonstrate or achieve..."></textarea>
+          </div>
+        </div>
+        <div class="fpe-generator-actions">
+          <button type="button" class="secondary" id="fpeGeneratorCancel">Cancel</button>
+          <button type="submit" id="fpeGeneratorContinue">Continue</button>
+        </div>
+      </form>
+    `;
+    fpePage.appendChild(fpeGenerator);
+
+    let fpeGeneratorMode = "assessment";
+    const fpeTopicSelect = fpeGenerator.querySelector("#fpeTopic");
+    const fpeGradeSelect = fpeGenerator.querySelector("#fpeGrade");
+    const fpeSubjectSelect = fpeGenerator.querySelector("#fpeSubject");
+    const fpeAssessmentTopics = [
+      "Companies: Concepts & Unique Transactions",
+      "Companies: Final Accounts & Adjustments",
+      "Financial Statements & Cash Flow",
+      "Companies: Analysis & Interpretation",
+      "Inventory Valuation",
+      "Fixed Assets",
+      "Internal Control & Auditing",
+      "Cost Accounting (Manufacturing)",
+      "Reconciliations",
+      "Value-Added Tax (VAT)",
+      "Budgeting",
+      "Revision & Examination Preparation"
+    ];
+
+    function refreshFpeTopics() {
+      const grade = fpeGradeSelect.value;
+      const subject = fpeSubjectSelect.value;
+      fpeTopicSelect.innerHTML = "";
+      fpeTopicSelect.multiple = fpeGeneratorMode === "assessment";
+      fpeTopicSelect.required = true;
+      fpeGenerator.querySelector("#fpeTopicMode").textContent =
+        fpeGeneratorMode === "assessment" ? "(select one or more)" : "(select one)";
+      if(!grade || !subject) {
+        fpeTopicSelect.disabled = true;
+        fpeTopicSelect.innerHTML = '<option value="">Select grade and subject first</option>';
+        fpeGenerator.querySelector("#fpeTopicHint").textContent = "Choose a grade and subject to load the available curriculum topics.";
+        return;
+      }
+      if(grade === "Grade 12" && subject === "Accounting") {
+        fpeTopicSelect.disabled = false;
+        fpeTopicSelect.innerHTML = fpeAssessmentTopics.map(topic =>
+          '<option value="' + topic.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;") + '">' +
+          topic.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;") + '</option>'
+        ).join("");
+        fpeGenerator.querySelector("#fpeTopicHint").textContent =
+          fpeGeneratorMode === "assessment" ? "Select multiple topics. Use Ctrl/Command or tap to select more than one." : "Select one topic for this activity.";
+      } else {
+        fpeTopicSelect.disabled = true;
+        fpeTopicSelect.innerHTML = '<option value="">Grade 11 topic list not configured yet</option>';
+        fpeGenerator.querySelector("#fpeTopicHint").textContent =
+          "The current PowerPlay curriculum data contains the Grade 12 Accounting topic list only. Grade 11 topics will populate here once that list is added.";
+      }
+    }
+
+    function openFpeGenerator(mode) {
+      fpeGeneratorMode = mode;
+      fpeGenerator.querySelector("#fpeGeneratorTitle").textContent =
+        mode === "assessment" ? "Generate an Assessment" : "Generate an Activity";
+      fpeGenerator.querySelector("#fpeGeneratorDescription").textContent =
+        mode === "assessment" ? "Select multiple topics and enter the assessment details." : "Select one topic and enter the activity details.";
+      refreshFpeTopics();
+      fpeGenerator.classList.add("is-open");
+      fpeGenerator.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+
+    fpeLanding.querySelector(".fpe-assessment-tile").setAttribute("role","button");
+    fpeLanding.querySelector(".fpe-assessment-tile").setAttribute("tabindex","0");
+    fpeLanding.querySelector(".fpe-assessment-tile").setAttribute("aria-label","Open assessment generator");
+    fpeLanding.querySelector(".fpe-activity-tile").setAttribute("role","button");
+    fpeLanding.querySelector(".fpe-activity-tile").setAttribute("tabindex","0");
+    fpeLanding.querySelector(".fpe-activity-tile").setAttribute("aria-label","Open activity generator");
+    fpeLanding.querySelector(".fpe-assessment-tile").addEventListener("click",() => openFpeGenerator("assessment"));
+    fpeLanding.querySelector(".fpe-activity-tile").addEventListener("click",() => openFpeGenerator("activity"));
+    [".fpe-assessment-tile",".fpe-activity-tile"].forEach(selector => {
+      fpeLanding.querySelector(selector).addEventListener("keydown",event => {
+        if(event.key === "Enter" || event.key === " ") { event.preventDefault(); fpeLanding.querySelector(selector).click(); }
+      });
+    });
+    fpeGradeSelect.addEventListener("change",refreshFpeTopics);
+    fpeSubjectSelect.addEventListener("change",refreshFpeTopics);
+    fpeGenerator.querySelector("#fpeGeneratorClose").addEventListener("click",() => fpeGenerator.classList.remove("is-open"));
+    fpeGenerator.querySelector("#fpeGeneratorCancel").addEventListener("click",() => fpeGenerator.classList.remove("is-open"));
+    fpeGenerator.querySelector("#fpeGeneratorForm").addEventListener("submit",event => {
+      event.preventDefault();
+      const selectedTopics = Array.from(fpeTopicSelect.selectedOptions).map(option => option.value).filter(Boolean);
+      if(!selectedTopics.length) {
+        alert("Please select at least one topic.");
+        return;
+      }
+      if(fpeGeneratorMode === "activity" && selectedTopics.length !== 1) {
+        alert("An activity must have exactly one topic.");
+        return;
+      }
+      alert("Your details have been captured for the next generator stage. Question generation and saving will be added next.");
+    });
+
 
     const settingsCard = document.createElement("div");
     settingsCard.className = "card";
@@ -1492,6 +1635,29 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
   header{gap:8px}
   #logoutButton.pp-header-logout{padding:9px 11px;font-size:11px}
 }
+
+
+/* FPE GENERATOR — FIXED TWO-COLUMN FORM */
+.fpe-tile{cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.fpe-tile:hover{transform:translateY(-2px);border-color:#b9d8c4;box-shadow:0 9px 24px rgba(20,60,40,.08)}
+.fpe-tile:focus-within{outline:3px solid rgba(23,107,69,.16)}
+.fpe-generator{display:none;background:#fff;border:1px solid #dfe9e2;border-radius:16px;padding:22px;margin-top:4px;box-shadow:0 8px 25px rgba(20,60,40,.05)}
+.fpe-generator.is-open{display:block}
+.fpe-generator-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:17px}
+.fpe-generator-head h3{font-size:18px;color:#153f2c;margin:0 0 5px}
+.fpe-generator-head p{font-size:12px;color:#718078;margin:0;line-height:1.5}
+.fpe-generator-close{background:#edf3ef;color:#315540;padding:8px 12px;font-size:12px;white-space:nowrap}
+.fpe-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.fpe-form-field{min-width:0}
+.fpe-form-field.full{grid-column:1/-1}
+.fpe-form-field label{font-size:12px;color:#344b3d;margin-bottom:6px}
+.fpe-form-field input,.fpe-form-field select,.fpe-form-field textarea{margin-bottom:13px;padding:11px 12px;font-size:13px;background:#fbfdfb}
+.fpe-form-field select[multiple]{min-height:116px}
+.fpe-field-hint{font-size:10px;color:#78877e;margin:-7px 0 12px;line-height:1.45}
+.fpe-generator-notice{padding:10px 12px;background:#f4f7f4;border:1px solid #e5ece6;border-radius:9px;color:#68786e;font-size:11px;line-height:1.5;margin:0 0 13px}
+.fpe-generator-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:3px}
+.fpe-generator-actions button{min-width:125px}
+@media(max-width:600px){.fpe-generator{padding:16px}.fpe-form-grid{grid-template-columns:1fr;gap:0}.fpe-form-field.full{grid-column:auto}.fpe-generator-head{gap:8px}.fpe-generator-head h3{font-size:16px}}
 
 /* FOCAL POINT EDUCATION — ADMIN LANDING PAGE */
 .fpe-landing{display:flex;flex-direction:column;gap:18px}
