@@ -1662,12 +1662,12 @@ checkSession();
     layout.appendChild(content);
     dashboard.appendChild(layout);
 
-    function openPage(pageName) {
+    function openPage(pageName, syncUrl=true) {
       const pages = {
         overview:"Overview",learners:"Learners",spaces:"Learner Spaces",
         assessments:"Assessments & Marks",library:"Learning Library",fpe:"FPE Assessment Tool",settings:"Settings"
       };
-      if(!pages[pageName]) return;
+      if(!pages[pageName]) pageName="overview";
       document.querySelectorAll(".pp-page").forEach(page => page.classList.remove("active"));
       document.querySelectorAll(".pp-nav-button").forEach(button => {
         button.classList.toggle("active",button.dataset.page === pageName);
@@ -1675,6 +1675,10 @@ checkSession();
       const selectedPage = document.getElementById("pp-page-" + pageName);
       if(selectedPage) selectedPage.classList.add("active");
       document.getElementById("ppCurrentPageTitle").textContent = pages[pageName];
+      if(syncUrl) {
+        const nextHash="#admin/"+pageName;
+        if(window.location.hash!==nextHash) window.history.pushState({adminPage:pageName},"",nextHash);
+      }
       window.scrollTo({top:0,behavior:"smooth"});
     }
 
@@ -1686,7 +1690,12 @@ checkSession();
       const button = event.target.closest("[data-page]");
       if(button) openPage(button.dataset.page);
     });
-    openPage("overview");
+    window.addEventListener("popstate",()=>{
+      const match=window.location.hash.match(/^#admin\/(overview|learners|spaces|assessments|library|fpe|settings)$/);
+      openPage(match?match[1]:"overview",false);
+    });
+    const initialMatch=window.location.hash.match(/^#admin\/(overview|learners|spaces|assessments|library|fpe|settings)$/);
+    openPage(initialMatch?initialMatch[1]:"overview",false);
   }
 
   buildAdminPages();
