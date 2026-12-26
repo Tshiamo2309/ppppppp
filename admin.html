@@ -1519,21 +1519,22 @@ checkSession();
     });
     fpeGradeSelect.addEventListener("change",refreshFpeTopics);
     fpeSubjectSelect.addEventListener("change",refreshFpeTopics);
-    fpeGenerator.querySelector("#fpeGeneratorClose").addEventListener("click",() => fpeGenerator.classList.remove("is-open"));
-    fpeGenerator.querySelector("#fpeGeneratorCancel").addEventListener("click",() => fpeGenerator.classList.remove("is-open"));
+    fpeGenerator.querySelector("#fpeGeneratorClose").addEventListener("click",() => {fpeGenerator.classList.remove("is-open","is-document-view");fpeDocumentWorkspace.classList.remove("is-open");});
+    fpeGenerator.querySelector("#fpeGeneratorCancel").addEventListener("click",() => {fpeGenerator.classList.remove("is-open","is-document-view");fpeDocumentWorkspace.classList.remove("is-open");});
     const fpeDocumentWorkspace = document.createElement("section");
     fpeDocumentWorkspace.className = "fpe-document-workspace";
     fpeDocumentWorkspace.innerHTML = `
+      <div class="fpe-workspace-toolbar"><button type="button" class="secondary" id="fpeBackToGenerator">← Back to generator</button><span id="fpeWorkspaceHeading">Assessment workspace</span></div>
       <div class="fpe-document-tabs" role="tablist" aria-label="Assessment document sections">
         <button type="button" class="fpe-document-tab active" data-fpe-doc-tab="cover">1. Cover &amp; Instructions</button>
         <button type="button" class="fpe-document-tab" data-fpe-doc-tab="questions">2. Questions</button>
         <button type="button" class="fpe-document-tab" data-fpe-doc-tab="formula">3. Formula Sheet</button>
         <button type="button" class="fpe-document-tab preview-tab" data-fpe-doc-tab="preview">Preview Assessment</button>
       </div>
-      <section class="fpe-document-panel active" data-fpe-doc-panel="cover"><p class="fpe-panel-intro">A4 cover page. Generator information is inserted automatically.</p><div class="fpe-paper-stack" id="fpeCoverEditorPaper"></div></section>
-      <section class="fpe-document-panel" data-fpe-doc-panel="questions"><p class="fpe-panel-intro">Questions begin on page 2. This A4 section is intentionally blank for now.</p><div class="fpe-paper-stack"><div class="fpe-a4-page fpe-blank-page"><div class="fpe-blank-page-label">QUESTIONS</div><div class="fpe-page-number">2</div></div></div></section>
-      <section class="fpe-document-panel" data-fpe-doc-panel="formula"><p class="fpe-panel-intro">The formula sheet is the final section and is intentionally blank for now.</p><div class="fpe-paper-stack"><div class="fpe-a4-page fpe-blank-page"><div class="fpe-blank-page-label">FORMULA SHEET</div><div class="fpe-page-number">3</div></div></div></section>
-      <section class="fpe-document-panel" data-fpe-doc-panel="preview"><div class="fpe-preview-heading"><h3 id="fpePreviewTitle">Preview Assessment</h3><span>Live A4 document preview</span></div><p class="fpe-panel-intro">All sections appear together here and update as generator details change.</p><div id="fpePrintArea"><div class="fpe-paper-stack" id="fpeFullDocumentPreview"></div></div><div class="fpe-generator-actions" style="margin-top:14px"><button type="button" id="fpePrintDocument">Print / Save as PDF</button></div></section>
+      <section class="fpe-document-panel active" data-fpe-doc-panel="cover"><p class="fpe-panel-intro">A4 cover page. Generator information is inserted automatically.</p><div class="fpe-section-actions"><button type="button" class="secondary" data-fpe-section-preview="cover">Preview Cover &amp; Instructions</button></div><div class="fpe-paper-stack" id="fpeCoverEditorPaper"></div></section>
+      <section class="fpe-document-panel" data-fpe-doc-panel="questions"><p class="fpe-panel-intro">Questions begin on page 2. This A4 section is intentionally blank for now.</p><div class="fpe-section-actions"><button type="button" class="secondary" data-fpe-section-preview="questions">Preview Questions</button></div><div class="fpe-paper-stack" id="fpeQuestionsEditorPaper"><div class="fpe-a4-page fpe-blank-page"><div class="fpe-blank-page-label">QUESTIONS</div><div class="fpe-page-number">2</div></div></div></section>
+      <section class="fpe-document-panel" data-fpe-doc-panel="formula"><p class="fpe-panel-intro">The formula sheet is the final section and is intentionally blank for now.</p><div class="fpe-section-actions"><button type="button" class="secondary" data-fpe-section-preview="formula">Preview Formula Sheet</button></div><div class="fpe-paper-stack" id="fpeFormulaEditorPaper"><div class="fpe-a4-page fpe-blank-page"><div class="fpe-blank-page-label">FORMULA SHEET</div><div class="fpe-page-number">3</div></div></div></section>
+      <section class="fpe-document-panel" data-fpe-doc-panel="preview"><div class="fpe-preview-heading"><h3 id="fpePreviewTitle">Preview Assessment</h3><span>Live A4 document preview</span></div><p class="fpe-panel-intro">All sections appear together here and update as generator details change.</p><div id="fpePrintArea"><div class="fpe-paper-stack" id="fpeFullDocumentPreview"></div></div><div class="fpe-generator-actions" style="margin-top:14px"><button type="button" id="fpePrintDocument">Print / Save as PDF</button><button type="button" class="secondary" id="fpePopupFullPreview">Open pop-up preview</button></div></section>
     `;
     fpeGenerator.appendChild(fpeDocumentWorkspace);
 
@@ -1584,6 +1585,8 @@ checkSession();
       const formula='<div class="fpe-a4-page fpe-blank-page"><div class="fpe-blank-page-label">FORMULA SHEET</div><div class="fpe-page-number">3</div></div>';
       fpeGenerator.querySelector("#fpeCoverEditorPaper").innerHTML=cover;
       fpeGenerator.querySelector("#fpeFullDocumentPreview").innerHTML=cover+questions+formula;
+      fpeGenerator.querySelector("#fpeQuestionsEditorPaper").innerHTML=questions;
+      fpeGenerator.querySelector("#fpeFormulaEditorPaper").innerHTML=formula;
       const title="Preview "+(fpeGeneratorMode==="assessment"?"Assessment":"Activity");
       fpeGenerator.querySelector("#fpePreviewTitle").textContent=title;
       fpeDocumentWorkspace.querySelector('[data-fpe-doc-tab="preview"]').textContent=title;
@@ -1593,9 +1596,25 @@ checkSession();
       fpeDocumentWorkspace.querySelectorAll("[data-fpe-doc-panel]").forEach(p=>p.classList.toggle("active",p.dataset.fpeDocPanel===name));
       if(name==="preview") fpeRefreshDocument();
     }
+    function fpeOpenPopupPreview(section) {
+      fpeRefreshDocument();
+      const map={cover:["Cover & Instructions",fpeGenerator.querySelector("#fpeCoverEditorPaper").innerHTML],questions:["Questions",fpeGenerator.querySelector("#fpeQuestionsEditorPaper").innerHTML],formula:["Formula Sheet",fpeGenerator.querySelector("#fpeFormulaEditorPaper").innerHTML],full:[fpeGeneratorMode==="assessment"?"Assessment":"Activity",fpeGenerator.querySelector("#fpeFullDocumentPreview").innerHTML]};
+      const item=map[section]; if(!item) return;
+      const modal=document.getElementById("ppPreviewModal"),body=document.getElementById("ppPreviewBody"),download=document.getElementById("ppPreviewDownload");
+      document.getElementById("ppPreviewTitle").textContent=item[0]+" preview";
+      download.style.display="none";
+      const doc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}body{margin:0;padding:18px;background:#edf1ee;font-family:Arial,sans-serif}.preview-pages{display:flex;flex-direction:column;align-items:center;gap:18px}.fpe-a4-page{width:210mm;min-height:297mm;background:#fff;color:#171717;box-shadow:0 4px 18px rgba(0,0,0,.12);padding:19mm 18mm 17mm;position:relative;flex:0 0 auto;font-family:Arial,sans-serif}.cover-page{display:flex;flex-direction:column}.fpe-cover-logo{display:block;width:65mm;height:32mm;object-fit:contain;margin:0 auto 9mm}.fpe-cover-title{text-align:center;font-size:19pt;font-weight:800;letter-spacing:.5px;margin:0 0 4mm;color:#173d2c}.fpe-cover-subtitle{text-align:center;font-size:11pt;font-weight:700;margin:0 0 9mm;text-transform:uppercase}.fpe-cover-details{width:100%;border-collapse:collapse;margin:0 0 9mm;font-size:10.5pt}.fpe-cover-details td{border:1px solid #777;padding:3.1mm 3.4mm;vertical-align:top}.fpe-cover-details td:first-child{width:34%;font-weight:700;background:#f5f7f5}.fpe-cover-objective{border:1px solid #777;padding:4mm;margin-bottom:9mm;font-size:10pt;line-height:1.5}.fpe-cover-objective strong{display:block;margin-bottom:2mm}.fpe-instructions-title{text-align:center;font-size:12pt;font-weight:800;margin:0 0 4mm;text-decoration:underline}.fpe-instructions-intro{font-size:10pt;margin:0 0 3mm;line-height:1.5}.fpe-instructions-list{padding-left:7mm;margin:0;font-size:10pt;line-height:1.65}.fpe-instructions-list li{padding-left:1mm;margin-bottom:1.3mm}.fpe-teacher-name{margin-top:auto;padding-top:12mm;text-align:right;font-size:10pt;font-weight:700}.fpe-page-number{position:absolute;bottom:9mm;left:0;right:0;text-align:center;font-size:9pt;color:#555}.fpe-blank-page{position:relative}.fpe-blank-page-label{font-size:9pt;color:#aaa;text-align:center;margin-top:2mm}@page{size:A4;margin:0}@media(max-width:700px){body{padding:8px}.fpe-a4-page{transform:scale(.55);transform-origin:top center;margin-bottom:-130mm}}</style></head><body><div class="preview-pages">'+item[1]+'</div></body></html>';
+      body.innerHTML="";
+      const frame=document.createElement("iframe");frame.title=item[0]+" preview";frame.style.cssText="width:100%;height:100%;min-height:500px;border:0;background:#edf1ee";frame.srcdoc=doc;body.appendChild(frame);
+      modal.classList.add("is-open");modal.setAttribute("aria-hidden","false");document.body.classList.add("pp-preview-open");document.getElementById("ppPreviewClose").focus();
+    }
     fpeDocumentWorkspace.addEventListener("click",event=>{
       const tab=event.target.closest("[data-fpe-doc-tab]");
-      if(tab) fpeOpenDocumentTab(tab.dataset.fpeDocTab);
+      if(tab){fpeOpenDocumentTab(tab.dataset.fpeDocTab);return;}
+      const preview=event.target.closest("[data-fpe-section-preview]");
+      if(preview){fpeOpenPopupPreview(preview.dataset.fpeSectionPreview);return;}
+      if(event.target.closest("#fpeBackToGenerator")){fpeGenerator.classList.remove("is-document-view");fpeDocumentWorkspace.classList.remove("is-open");return;}
+      if(event.target.closest("#fpePopupFullPreview"))fpeOpenPopupPreview("full");
     });
     fpeGenerator.querySelector("#fpeGeneratorForm").addEventListener("input",fpeRefreshDocument);
     fpeTopicSelect.addEventListener("change",fpeRefreshDocument);
@@ -1616,10 +1635,12 @@ checkSession();
         return;
       }
       fpeDocumentWorkspace.classList.add("is-open");
+      fpeGenerator.classList.add("is-document-view");
+      fpeGenerator.querySelector("#fpeWorkspaceHeading").textContent = fpeGeneratorMode==="assessment"?"Assessment workspace":"Activity workspace";
       fpeRefreshDocument();
       fpeOpenDocumentTab("cover");
       fpeGenerator.querySelector("#fpeGeneratorContinue").textContent = "Update document";
-      fpeDocumentWorkspace.scrollIntoView({behavior:"smooth",block:"start"});
+      window.scrollTo({top:fpeDocumentWorkspace.getBoundingClientRect().top+window.scrollY-12,behavior:"smooth"});
     });
 
 
@@ -1748,7 +1769,13 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 
 
 /* FPE ASSESSMENT DOCUMENT BUILDER */
-.fpe-document-workspace{display:none;margin-top:22px}.fpe-document-workspace.is-open{display:block}
+.fpe-document-workspace{display:none;margin-top:0}.fpe-document-workspace.is-open{display:block}
+.fpe-generator.is-document-view{padding:0;border:0;box-shadow:none;background:transparent;margin-top:0}
+.fpe-generator.is-document-view>.fpe-generator-head,.fpe-generator.is-document-view>.fpe-generator-notice,.fpe-generator.is-document-view>#fpeGeneratorForm{display:none}
+.fpe-workspace-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:14px 16px;background:#fff;border:1px solid #dfe9e2;border-radius:12px}
+.fpe-workspace-toolbar span{font-size:14px;font-weight:700;color:#173d2c}
+.fpe-section-actions{display:flex;justify-content:flex-end;margin:0 0 12px}
+.fpe-section-actions button{width:auto;font-size:12px;padding:9px 13px}
 .fpe-document-tabs{display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid #dfe8e1;padding-bottom:10px;margin-bottom:14px}
 .fpe-document-tab{background:#edf3ef;color:#365342;border:1px solid #e0e9e2;padding:10px 13px;border-radius:9px;font-size:11px;font-weight:700}
 .fpe-document-tab.active{background:#176b45;color:#fff;border-color:#176b45}
