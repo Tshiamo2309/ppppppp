@@ -1582,7 +1582,7 @@ checkSession();
     function fpeRefreshDocument() {
       const cover=fpeBuildCover();
       const questions='<div class="fpe-a4-page fpe-blank-page"><div class="fpe-blank-page-label">QUESTIONS</div><div class="fpe-page-number">2</div></div>';
-      const formula=fpeGeneratorMode==="assessment" ? '<div class="fpe-a4-page fpe-formula-image-page"><img src="assets/accounting-financial-indicator-formula-sheet.jpg" alt="Grade 12 Accounting Financial Indicator Formula Sheet" class="fpe-formula-sheet-image"></div>' : "";
+      const formula=fpeGeneratorMode==="assessment" ? '<div class="fpe-a4-page fpe-formula-image-page"><img src="assets/accounting-financial-indicator-formula-sheet.jpg" alt="Grade 12 Accounting Financial Indicator Formula Sheet" class="fpe-formula-sheet-image" onerror="this.outerHTML=\'<p class=&quot;fpe-formula-missing&quot;>Formula sheet image is not available. Please add the supplied formula sheet to the portal assets.</p>\'"></div>' : "";
       fpeGenerator.querySelector("#fpeCoverEditorPaper").innerHTML=cover;
       fpeGenerator.querySelector("#fpeFullDocumentPreview").innerHTML=cover+questions+formula;
       fpeGenerator.querySelector("#fpeQuestionsEditorPaper").innerHTML=questions;
@@ -1675,9 +1675,10 @@ checkSession();
       const selectedPage = document.getElementById("pp-page-" + pageName);
       if(selectedPage) selectedPage.classList.add("active");
       document.getElementById("ppCurrentPageTitle").textContent = pages[pageName];
+      try { window.localStorage.setItem("powerplay_admin_last_page",pageName); } catch(e) {}
       if(syncUrl) {
         const nextHash="#admin/"+pageName;
-        if(window.location.hash!==nextHash) window.history.pushState({adminPage:pageName},"",nextHash);
+        if(window.location.hash!==nextHash) window.history.replaceState({adminPage:pageName},"",nextHash);
       }
       window.scrollTo({top:0,behavior:"smooth"});
     }
@@ -1695,7 +1696,12 @@ checkSession();
       openPage(match?match[1]:"overview",false);
     });
     const initialMatch=window.location.hash.match(/^#admin\/(overview|learners|spaces|assessments|library|fpe|settings)$/);
-    openPage(initialMatch?initialMatch[1]:"overview",false);
+    let savedPage="overview";
+    try {
+      const stored=window.localStorage.getItem("powerplay_admin_last_page");
+      if(["overview","learners","spaces","assessments","library","fpe","settings"].includes(stored)) savedPage=stored;
+    } catch(e) {}
+    openPage(initialMatch?initialMatch[1]:savedPage,false);
   }
 
   buildAdminPages();
