@@ -1582,7 +1582,7 @@ checkSession();
     function fpeRefreshDocument() {
       const cover=fpeBuildCover();
       const questions='<div class="fpe-a4-page fpe-blank-page"><div class="fpe-blank-page-label">QUESTIONS</div><div class="fpe-page-number">2</div></div>';
-      const formula=fpeGeneratorMode==="assessment" ? '<div class="fpe-a4-page fpe-formula-image-page"><img src="assets/accounting-financial-indicator-formula-sheet.jpg" alt="Grade 12 Accounting Financial Indicator Formula Sheet" class="fpe-formula-sheet-image" onerror="this.outerHTML=\'<p class=&quot;fpe-formula-missing&quot;>Formula sheet image is not available. Please add the supplied formula sheet to the portal assets.</p>\'"></div>' : "";
+      const formula=fpeGeneratorMode==="assessment" ? '<div class="fpe-a4-page fpe-formula-image-page"><img src="assets/Screenshot_20261226_104836.jpg" alt="Grade 12 Accounting Financial Indicator Formula Sheet" class="fpe-formula-sheet-image" onerror="this.outerHTML=\'<p class=&quot;fpe-formula-missing&quot;>Formula sheet image is not available. Please add the supplied formula sheet to the portal assets.</p>\'"></div>' : "";
       fpeGenerator.querySelector("#fpeCoverEditorPaper").innerHTML=cover;
       fpeGenerator.querySelector("#fpeFullDocumentPreview").innerHTML=cover+questions+formula;
       fpeGenerator.querySelector("#fpeQuestionsEditorPaper").innerHTML=questions;
@@ -1696,12 +1696,13 @@ checkSession();
       openPage(match?match[1]:"overview",false);
     });
     const initialMatch=window.location.hash.match(/^#admin\/(overview|learners|spaces|assessments|library|fpe|settings)$/);
-    let savedPage="overview";
+    let savedPage=null;
     try {
       const stored=window.localStorage.getItem("powerplay_admin_last_page");
       if(["overview","learners","spaces","assessments","library","fpe","settings"].includes(stored)) savedPage=stored;
     } catch(e) {}
-    openPage(initialMatch?initialMatch[1]:savedPage,false);
+    // The last user-selected page takes priority over a stale overview hash on refresh.
+    openPage(savedPage || (initialMatch ? initialMatch[1] : "overview"),false);
   }
 
   buildAdminPages();
