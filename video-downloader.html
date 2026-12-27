@@ -20,12 +20,12 @@ iframe{width:100%;height:100%;border:0;background:#fff}
 </head>
 <body>
 <main class="shell">
-<header class="head"><h2>Video Downloader</h2><p>Open a website in the built-in browser. Download extraction for individual video platforms will be connected as a separate service.</p></header>
+<header class="head"><h2>Video Downloader</h2><p>Open websites in the built-in browser with pop-up windows and unsolicited new tabs restricted.</p></header>
 <section class="panel">
 <form id="browse" class="bar"><input id="site" type="url" placeholder="Enter website address (https://…)" aria-label="Website address" required><button type="submit">Open website</button></form>
 <div class="bar" style="margin-top:8px"><button id="external" class="secondary" type="button" disabled>Open in new tab ↗</button><span id="status" class="hint" style="align-self:center">Enter a website address to begin.</span></div>
-<div class="tools"><button id="back" class="secondary" type="button" disabled>← Back</button><button id="forward" class="secondary" type="button" disabled>Forward →</button><button id="reload" class="secondary" type="button" disabled>Reload</button><button id="fullscreen" class="secondary" type="button" disabled>Full screen</button></div><div class="frame" id="frameWrap"><iframe id="browser" title="Website browser" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-read; clipboard-write; accelerometer; gyroscope; web-share" allowfullscreen></iframe></div>
-<p class="hint">The embedded browser now allows normal iframe scripts, forms, media playback, fullscreen and picture-in-picture. Some websites still prohibit iframe embedding or restrict playback; use “Open in new tab” for those sites. This tool does not bypass DRM, logins, paywalls or site restrictions.</p>
+<div class="tools"><button id="back" class="secondary" type="button" disabled>← Back</button><button id="forward" class="secondary" type="button" disabled>Forward →</button><button id="reload" class="secondary" type="button" disabled>Reload</button><button id="fullscreen" class="secondary" type="button" disabled>Full screen</button></div><div class="frame" id="frameWrap"><iframe id="browser" title="Website browser" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-forms allow-scripts allow-same-origin allow-downloads allow-presentation" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-read; clipboard-write; accelerometer; gyroscope; web-share" allowfullscreen></iframe></div>
+<p class="hint">Pop-up windows and unsolicited new tabs are blocked inside this browser. Some sites may still show advertisements within the page itself; removing those requires a maintained ad-filter service and may affect site functionality. Some sites may require pop-ups or refuse embedding; use “Open in new tab” if needed.</p>
 </section>
 <section class="panel">
 <h3 style="font-size:15px;margin:0 0 10px">Video download</h3>
