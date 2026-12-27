@@ -1310,6 +1310,7 @@ checkSession();
         <button class="pp-nav-button" data-page="assessments"><span>✓</span> Assessments & Marks</button>
         <button class="pp-nav-button" data-page="library"><span>▣</span> Learning Library</button>
         <button class="pp-nav-button" data-page="fpe"><span>✦</span> FPE Assessment Tool</button>
+        <button class="pp-nav-button" data-page="video"><span>▶</span> Video Downloader</button>
         <button class="pp-nav-button" data-page="settings"><span>⚙</span> Settings</button>
       </nav>
       <div class="pp-sidebar-footer">POWERPLAY EDUCATION<br><small>Learn. Understand. Excel.</small></div>
@@ -1349,6 +1350,12 @@ checkSession();
     const assessmentsPage = createPage("assessments","Assessments & Marks");
     const libraryPage = createPage("library","Learning Library");
     const fpePage = createPage("fpe","FPE Assessment Tool");
+    const videoPage = createPage("video","Video Downloader");
+    const videoFrame = document.createElement("iframe");
+    videoFrame.src = "video-downloader.html";
+    videoFrame.title = "PowerPlay Video Downloader";
+    videoFrame.style.cssText = "display:block;width:100%;height:calc(100vh - 170px);min-height:650px;border:0;border-radius:12px;background:#f6f9f7;";
+    videoPage.appendChild(videoFrame);
     const settingsPage = createPage("settings","Administrator Settings");
 
     if(welcome) overviewPage.appendChild(welcome);
@@ -1665,7 +1672,7 @@ checkSession();
     function openPage(pageName, syncUrl=true) {
       const pages = {
         overview:"Overview",learners:"Learners",spaces:"Learner Spaces",
-        assessments:"Assessments & Marks",library:"Learning Library",fpe:"FPE Assessment Tool",settings:"Settings"
+        assessments:"Assessments & Marks",library:"Learning Library",fpe:"FPE Assessment Tool",video:"Video Downloader",settings:"Settings"
       };
       if(!pages[pageName]) pageName="overview";
       document.querySelectorAll(".pp-page").forEach(page => page.classList.remove("active"));
@@ -1692,14 +1699,14 @@ checkSession();
       if(button) openPage(button.dataset.page);
     });
     window.addEventListener("popstate",()=>{
-      const match=window.location.hash.match(/^#admin\/(overview|learners|spaces|assessments|library|fpe|settings)$/);
+      const match=window.location.hash.match(/^#admin\/(overview|learners|spaces|assessments|library|fpe|video|settings)$/);
       openPage(match?match[1]:"overview",false);
     });
-    const initialMatch=window.location.hash.match(/^#admin\/(overview|learners|spaces|assessments|library|fpe|settings)$/);
+    const initialMatch=window.location.hash.match(/^#admin\/(overview|learners|spaces|assessments|library|fpe|video|settings)$/);
     let savedPage=null;
     try {
       const stored=window.localStorage.getItem("powerplay_admin_last_page");
-      if(["overview","learners","spaces","assessments","library","fpe","settings"].includes(stored)) savedPage=stored;
+      if(["overview","learners","spaces","assessments","library","fpe","video","settings"].includes(stored)) savedPage=stored;
     } catch(e) {}
     // The last user-selected page takes priority over a stale overview hash on refresh.
     openPage(savedPage || (initialMatch ? initialMatch[1] : "overview"),false);
