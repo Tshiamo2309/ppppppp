@@ -6,7 +6,7 @@ const base = resolve(root, 'android/app/src/main');
 const javaDir = resolve(base, 'java/com/powerplay/admin');
 await mkdir(javaDir, { recursive: true });
 
-const plugin = String.raw\`package com.powerplay.admin;
+const plugin = String.raw`package com.powerplay.admin;
 
 import android.content.Intent;
 import com.getcapacitor.Plugin;
@@ -26,9 +26,9 @@ public class PowerPlayBrowserPlugin extends Plugin {
             call.resolve();
         });
     }
-}\`;
+}`;
 
-const activity = String.raw\`package com.powerplay.admin;
+const activity = String.raw`package com.powerplay.admin;
 
 import android.app.Activity;
 import android.os.Bundle;
@@ -234,9 +234,9 @@ public class PowerPlayBrowserActivity extends Activity {
         if (web != null) { web.stopLoading(); web.destroy(); }
         super.onDestroy();
     }
-}\`;
+}`;
 
-const mainActivity = String.raw\`package com.powerplay.admin;
+const mainActivity = String.raw`package com.powerplay.admin;
 
 import com.getcapacitor.BridgeActivity;
 
@@ -246,7 +246,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(PowerPlayBrowserPlugin.class);
         super.onCreate(savedInstanceState);
     }
-}\`;
+}`;
 
 await writeFile(resolve(javaDir, 'PowerPlayBrowserPlugin.java'), plugin);
 await writeFile(resolve(javaDir, 'PowerPlayBrowserActivity.java'), activity);
