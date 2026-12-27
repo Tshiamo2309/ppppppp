@@ -2,47 +2,80 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PowerPlay Video Downloader</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123d2c">
+<title>PowerPlay Web Browser</title>
 <style>
-*{box-sizing:border-box}body{margin:0;padding:18px;background:#f6f9f7;color:#173d2c;font:14px Arial,sans-serif}
-.shell{max-width:1100px;margin:0 auto}.head{margin:0 0 16px}.head h2{font-size:20px;margin:0 0 6px}.head p{font-size:12px;color:#718078;margin:0;line-height:1.5}
-.panel{background:#fff;border:1px solid #e1eae4;border-radius:12px;padding:16px;margin-bottom:14px}
-.bar{display:flex;gap:8px}.bar input{flex:1;min-width:0}
-input{width:100%;padding:12px;border:1px solid #d7e2da;border-radius:8px;font:inherit}
-button{border:0;border-radius:8px;background:#176b45;color:#fff;font-weight:700;padding:11px 16px;cursor:pointer}
-button.secondary{background:#e8f4ed;color:#176b45}
-.tools{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.tools button{padding:9px 12px}.frame{height:min(68vh,680px);min-height:350px;border:1px solid #e1eae4;border-radius:9px;overflow:hidden;background:#f1f5f2;margin-top:12px}
-iframe{width:100%;height:100%;border:0;background:#fff}
-.hint{font-size:11px;color:#78877e;line-height:1.55;margin:10px 0 0}
-@media(max-width:560px){body{padding:10px}.panel{padding:12px}.bar{flex-direction:column}.bar button{width:100%}.frame{height:58vh;min-height:320px}}
+:root{color-scheme:light}*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f4f7f5;color:#173d2c;font:14px Arial,sans-serif}
+.app{height:100dvh;display:flex;flex-direction:column;background:#f4f7f5}
+.toolbar{flex:0 0 auto;padding:10px 12px;background:#123d2c;color:#fff;display:flex;flex-direction:column;gap:9px;padding-top:max(10px,env(safe-area-inset-top))}
+.brand{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:14px}
+.brand small{font-weight:400;opacity:.78;font-size:11px}
+.address{display:flex;gap:7px;min-width:0}
+.address input{flex:1;min-width:0;border:1px solid #d6e1da;border-radius:8px;padding:11px 12px;font-size:14px;outline:none}
+button{border:0;border-radius:8px;padding:10px 12px;background:#e4f1e9;color:#145c3b;font-weight:700;cursor:pointer;white-space:nowrap}
+.address button{background:#d7efdf}
+.controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.controls button{font-size:12px;padding:8px 11px}
+#status{margin-left:auto;font-size:11px;opacity:.8;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frame{flex:1;min-height:0;background:#fff;position:relative}
+iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;color:#52645a;background:#fff}
+.start strong{font-size:19px;color:#173d2c;margin-bottom:8px}
+.start p{max-width:360px;line-height:1.55;font-size:13px}
+#exitFull{display:none}
+.app:fullscreen{width:100vw;height:100dvh}
+@media(max-width:520px){.toolbar{padding-left:9px;padding-right:9px}.brand{font-size:13px}.controls{gap:5px}.controls button{padding:8px 9px;font-size:11px}.address input{font-size:13px}}
 </style>
 </head>
 <body>
-<main class="shell">
-<header class="head"><h2>Video Downloader</h2><p>Open websites in the built-in browser with pop-up windows and unsolicited new tabs restricted.</p></header>
-<section class="panel">
-<form id="browse" class="bar"><input id="site" type="url" placeholder="Enter website address (https://…)" aria-label="Website address" required><button type="submit">Open website</button></form>
-<div class="bar" style="margin-top:8px"><button id="external" class="secondary" type="button" disabled>Open in new tab ↗</button><span id="status" class="hint" style="align-self:center">Enter a website address to begin.</span></div>
-<div class="tools"><button id="back" class="secondary" type="button" disabled>← Back</button><button id="forward" class="secondary" type="button" disabled>Forward →</button><button id="reload" class="secondary" type="button" disabled>Reload</button><button id="fullscreen" class="secondary" type="button" disabled>Full screen</button></div><div class="frame" id="frameWrap"><iframe id="browser" title="Website browser" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-forms allow-scripts allow-same-origin allow-downloads allow-presentation" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-read; clipboard-write; accelerometer; gyroscope; web-share" allowfullscreen></iframe></div>
-<p class="hint">Pop-up windows and unsolicited new tabs are blocked inside this browser. Some sites may still show advertisements within the page itself; removing those requires a maintained ad-filter service and may affect site functionality. Some sites may require pop-ups or refuse embedding; use “Open in new tab” if needed.</p>
-</section>
-<section class="panel">
-<h3 style="font-size:15px;margin:0 0 10px">Video download</h3>
-<form id="download" class="bar"><input id="media" type="url" placeholder="Paste a direct video file URL (.mp4, .webm…)" aria-label="Direct video URL" required><button type="submit">Download</button></form>
-<p id="downloadStatus" class="hint">Direct media-file links only in this initial version. Multi-site extraction requires a dedicated backend service.</p>
-</section>
+<main class="app" id="app">
+  <header class="toolbar">
+    <div class="brand"><span>POWERPLAY · WEB</span><small>Private in-app browsing view</small></div>
+    <form class="address" id="goForm">
+      <input id="address" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter website address or search" aria-label="Website address">
+      <button type="submit">Go</button>
+    </form>
+    <nav class="controls" aria-label="Browser controls">
+      <button type="button" id="back" disabled>← Back</button>
+      <button type="button" id="forward" disabled>Forward →</button>
+      <button type="button" id="refresh" disabled>↻ Reload</button>
+      <button type="button" id="home">Home</button>
+      <button type="button" id="full">⛶ Full screen</button>
+      <button type="button" id="exitFull">Exit full screen</button>
+      <span id="status">Ready</span>
+    </nav>
+  </header>
+  <section class="frame" id="frame">
+    <div class="start" id="start"><strong>Browse inside PowerPlay</strong><p>Enter a website above. Pages open inside this panel, rather than as normal Chrome tabs.</p></div>
+    <iframe id="page" title="PowerPlay embedded website" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-read; clipboard-write; accelerometer; gyroscope; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </section>
 </main>
 <script>
-let currentUrl="";
-const site=document.getElementById("site"),browser=document.getElementById("browser"),status=document.getElementById("status"),external=document.getElementById("external");
-document.getElementById("browse").addEventListener("submit",e=>{e.preventDefault();try{const u=new URL(site.value.trim());if(!["http:","https:"].includes(u.protocol))throw Error();currentUrl=u.href;browser.src=currentUrl;external.disabled=false;["back","forward","reload","fullscreen"].forEach(id=>document.getElementById(id).disabled=false);status.textContent="Opening "+u.hostname+"…";}catch(_){status.textContent="Enter a valid website address."}});
-external.addEventListener("click",()=>{if(currentUrl)window.open(currentUrl,"_blank","noopener,noreferrer")});
-document.getElementById("back").addEventListener("click",()=>{try{browser.contentWindow.history.back()}catch(_){status.textContent="This website does not allow in-frame navigation controls."}});
-document.getElementById("forward").addEventListener("click",()=>{try{browser.contentWindow.history.forward()}catch(_){status.textContent="This website does not allow in-frame navigation controls."}});
-document.getElementById("reload").addEventListener("click",()=>{try{browser.contentWindow.location.reload()}catch(_){browser.src=currentUrl}});
-document.getElementById("fullscreen").addEventListener("click",()=>{const f=document.getElementById("frameWrap");if(f.requestFullscreen)f.requestFullscreen().catch(()=>status.textContent="Full screen is unavailable in this view.")});
-document.getElementById("download").addEventListener("submit",e=>{e.preventDefault();const out=document.getElementById("downloadStatus");try{const u=new URL(document.getElementById("media").value.trim());if(!["http:","https:"].includes(u.protocol)||! /\.(mp4|webm|ogg|ogv|mov|m4v)(?:$)/i.test(u.pathname))throw Error();const a=document.createElement("a");a.href=u.href;a.download="";a.rel="noopener noreferrer";a.target="_blank";document.body.appendChild(a);a.click();a.remove();out.textContent="Download request sent. The source website may control whether the file downloads or opens."}catch(_){out.textContent="Enter a direct video-file URL, not a webpage URL."}});
+const app=document.getElementById('app'), address=document.getElementById('address'), page=document.getElementById('page'), status=document.getElementById('status'), start=document.getElementById('start');
+let current='';
+function normalise(value){
+  let v=value.trim(); if(!v) return '';
+  if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(v)){
+    if(v.includes('.')&&!/\s/.test(v)) v='https://'+v;
+    else v='https://www.google.com/search?q='+encodeURIComponent(v);
+  }
+  const u=new URL(v); if(!['http:','https:'].includes(u.protocol)) throw new Error('Only http and https websites are supported'); return u.href;
+}
+function navigate(value){
+  try{const url=normalise(value);if(!url) return;current=url;address.value=url;page.src=url;start.style.display='none';status.textContent='Opening '+new URL(url).hostname;['back','forward','refresh'].forEach(id=>document.getElementById(id).disabled=false);}
+  catch(e){status.textContent=e.message||'Enter a valid website or search';}
+}
+document.getElementById('goForm').addEventListener('submit',e=>{e.preventDefault();navigate(address.value)});
+document.getElementById('back').addEventListener('click',()=>{try{page.contentWindow.history.back()}catch(_){status.textContent='This page does not expose in-frame history controls'}});
+document.getElementById('forward').addEventListener('click',()=>{try{page.contentWindow.history.forward()}catch(_){status.textContent='This page does not expose in-frame history controls'}});
+document.getElementById('refresh').addEventListener('click',()=>{if(current){try{page.contentWindow.location.reload()}catch(_){page.src=current}}});
+document.getElementById('home').addEventListener('click',()=>{page.removeAttribute('src');current='';address.value='';start.style.display='flex';status.textContent='Ready';['back','forward','refresh'].forEach(id=>document.getElementById(id).disabled=true)});
+document.getElementById('full').addEventListener('click',async()=>{try{await app.requestFullscreen();}catch(_){status.textContent='Fullscreen is not available in this browser'}});
+document.getElementById('exitFull').addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen()});
+document.addEventListener('fullscreenchange',()=>{document.getElementById('full').style.display=document.fullscreenElement?'none':'';document.getElementById('exitFull').style.display=document.fullscreenElement?'':'none'});
+page.addEventListener('load',()=>{if(current)status.textContent='Loaded · '+new URL(current).hostname});
 </script>
 </body>
 </html>
