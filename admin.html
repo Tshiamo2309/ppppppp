@@ -1373,9 +1373,9 @@ checkSession();
       </div>
       <div class="pp-browser-frame-wrap">
         <div id="ppBrowserStart" class="pp-browser-start"><strong>Browse inside PowerPlay</strong><span>Enter a website address above to open it here.</span></div>
-        <iframe id="ppBrowserFrame" title="Website opened inside PowerPlay" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-read; clipboard-write; accelerometer; gyroscope; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <iframe id="ppBrowserFrame" title="Website opened inside PowerPlay" sandbox="allow-forms allow-scripts allow-same-origin allow-downloads allow-presentation" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-read; clipboard-write; accelerometer; gyroscope; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
-      <p class="pp-browser-note">If the viewing area stays blank, the website is blocking embedded display. Use <strong>Open in new tab</strong> to view it normally in your browser. This dashboard cannot override a website's framing restrictions.</p>
+      <p class="pp-browser-note">PowerPlay blocks pop-up windows and attempts by embedded pages to take over the dashboard. Some in-page ads may still appear, and some websites may need pop-ups for sign-in or playback. Use <strong>Open in new tab</strong> for sites that do not work correctly here.</p>
     `;
     const browserStyle = document.createElement("style");
     browserStyle.textContent = `
