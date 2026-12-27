@@ -140,7 +140,7 @@ public class PowerPlayBrowserActivity extends Activity {
         settings.setMediaPlaybackRequiresUserGesture(false);
         settings.setSupportMultipleWindows(false);
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
-        settings.set mixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
+        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, true);
         web.setWebViewClient(new WebViewClient() {
@@ -259,7 +259,7 @@ if (!manifest.includes('android.permission.INTERNET')) {
   manifest = manifest.replace(/<application/, '<uses-permission android:name="android.permission.INTERNET" />\n    <application');
 }
 if (!manifest.includes('PowerPlayBrowserActivity')) {
-  manifest = manifest.replace(/<\/application>/, '        <activity android:name=".PowerPlayBrowserActivity" android:exported="false" android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:theme="@style/AppTheme.NoActionBar" />\n    </application>');
+  manifest = manifest.replace(/<\/application>/, '        <activity android:name=".PowerPlayBrowserActivity" android:exported="false" android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:theme="@android:style/Theme.Material.Light.NoActionBar" />\n    </application>');
 }
 await writeFile(manifestPath, manifest);
 console.log('Installed PowerPlay native WebView browser.');
