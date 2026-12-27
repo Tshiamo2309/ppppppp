@@ -1310,7 +1310,7 @@ checkSession();
         <button class="pp-nav-button" data-page="assessments"><span>✓</span> Assessments & Marks</button>
         <button class="pp-nav-button" data-page="library"><span>▣</span> Learning Library</button>
         <button class="pp-nav-button" data-page="fpe"><span>✦</span> FPE Assessment Tool</button>
-        <button class="pp-nav-button" data-page="video"><span>▶</span> Video Downloader</button>
+        <button class="pp-nav-button" data-page="video"><span>◎</span> Website Browser</button>
         <button class="pp-nav-button" data-page="settings"><span>⚙</span> Settings</button>
       </nav>
       <div class="pp-sidebar-footer">POWERPLAY EDUCATION<br><small>Learn. Understand. Excel.</small></div>
@@ -1350,45 +1350,53 @@ checkSession();
     const assessmentsPage = createPage("assessments","Assessments & Marks");
     const libraryPage = createPage("library","Learning Library");
     const fpePage = createPage("fpe","FPE Assessment Tool");
-    const videoPage = createPage("video","Video Downloader");
-    const videoFrame = document.createElement("iframe");
-    videoFrame.src = "video-downloader.html";
-    videoFrame.title = "PowerPlay Video Downloader";
-    videoFrame.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-read; clipboard-write";
-    videoFrame.allowFullscreen = true;
-    const videoWrap = document.createElement("div");
-    videoWrap.style.cssText = "width:100%;";
-    const videoExpand = document.createElement("button");
-    videoExpand.type = "button";
-    videoExpand.textContent = "⛶ Expand to phone screen";
-    videoExpand.style.cssText = "display:block;margin:0 0 10px auto;padding:10px 14px;border:0;border-radius:8px;background:#176b45;color:#fff;font-weight:700;cursor:pointer;";
-    videoWrap.appendChild(videoExpand);
-    videoFrame.style.cssText = "display:block;width:100%;height:calc(100dvh - 190px);min-height:420px;border:0;border-radius:12px;background:#f6f9f7;";
-    videoWrap.appendChild(videoFrame);
-    videoPage.appendChild(videoWrap);
-    videoExpand.addEventListener("click", async () => {
+    const videoPage = createPage("video","Website Browser");
+    const browserCard = document.createElement("div");
+    browserCard.style.cssText = "max-width:760px;margin:20px auto;padding:24px;border:1px solid #dfe9e3;border-radius:16px;background:#fff;box-shadow:0 8px 28px rgba(20,60,40,.06);";
+    const browserHeading = document.createElement("h2");
+    browserHeading.textContent = "Open a website";
+    browserHeading.style.cssText = "margin:0 0 8px;color:#174b34;font-size:22px;";
+    const browserDescription = document.createElement("p");
+    browserDescription.textContent = "Open websites in the built-in PowerPlay browser. Your browsing session stays inside the admin app and is separate from Chrome history.";
+    browserDescription.style.cssText = "margin:0 0 18px;color:#66756c;line-height:1.55;";
+    const browserAddressRow = document.createElement("div");
+    browserAddressRow.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;";
+    const browserAddress = document.createElement("input");
+    browserAddress.type = "url";
+    browserAddress.placeholder = "Enter a website or search term";
+    browserAddress.autocomplete = "url";
+    browserAddress.style.cssText = "flex:1;min-width:180px;height:48px;padding:0 14px;border:1px solid #ccd9d0;border-radius:9px;font-size:15px;outline-color:#176b45;";
+    const browserOpen = document.createElement("button");
+    browserOpen.type = "button";
+    browserOpen.textContent = "Open Browser";
+    browserOpen.style.cssText = "height:48px;padding:0 18px;border:0;border-radius:9px;background:#176b45;color:#fff;font-weight:700;cursor:pointer;";
+    const browserHint = document.createElement("p");
+    browserHint.textContent = "The full browser opens as a separate screen in the Android app. Website policies may still restrict certain content, and basic ad filtering cannot remove every advert.";
+    browserHint.style.cssText = "margin:16px 0 0;color:#849188;font-size:12px;line-height:1.5;";
+    const openNativeBrowser = async () => {
+      const value = browserAddress.value.trim();
+      const nativeBrowser = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.PowerPlayBrowser;
+      if (!nativeBrowser || typeof nativeBrowser.open !== "function") {
+        browserHint.textContent = "The native browser is available in the TS Admin PowerPlay Android app. Please use the Android app build; it cannot run as a full browser inside the website.";
+        return;
+      }
       try {
-        if (!document.fullscreenElement) {
-          await videoWrap.requestFullscreen();
-          videoWrap.style.cssText = "position:fixed;inset:0;z-index:99999;width:100vw;height:100dvh;background:#f6f9f7;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);";
-          videoExpand.textContent = "✕ Exit full screen";
-          videoExpand.style.cssText += "flex:0 0 auto;margin:8px 10px;";
-          videoFrame.style.cssText = "display:block;flex:1;width:100%;height:100%;min-height:0;border:0;border-radius:0;background:#f6f9f7;";
-        } else {
-          await document.exitFullscreen();
-        }
-      } catch (err) {
-        videoExpand.textContent = "Full screen unavailable in this browser";
+        await nativeBrowser.open({ url: value || "https://www.google.com" });
+      } catch (error) {
+        browserHint.textContent = "The browser could not be opened. Please close and reopen the admin app, then try again.";
       }
+    };
+    browserOpen.addEventListener("click", openNativeBrowser);
+    browserAddress.addEventListener("keydown", event => {
+      if (event.key === "Enter") openNativeBrowser();
     });
-    document.addEventListener("fullscreenchange", () => {
-      if (!document.fullscreenElement) {
-        videoWrap.style.cssText = "width:100%;";
-        videoExpand.textContent = "⛶ Expand to phone screen";
-        videoExpand.style.cssText = "display:block;margin:0 0 10px auto;padding:10px 14px;border:0;border-radius:8px;background:#176b45;color:#fff;font-weight:700;cursor:pointer;";
-        videoFrame.style.cssText = "display:block;width:100%;height:calc(100dvh - 190px);min-height:420px;border:0;border-radius:12px;background:#f6f9f7;";
-      }
-    });
+    browserCard.appendChild(browserHeading);
+    browserCard.appendChild(browserDescription);
+    browserAddressRow.appendChild(browserAddress);
+    browserAddressRow.appendChild(browserOpen);
+    browserCard.appendChild(browserAddressRow);
+    browserCard.appendChild(browserHint);
+    videoPage.appendChild(browserCard);
     const settingsPage = createPage("settings","Administrator Settings");
 
     if(welcome) overviewPage.appendChild(welcome);
@@ -1705,7 +1713,7 @@ checkSession();
     function openPage(pageName, syncUrl=true) {
       const pages = {
         overview:"Overview",learners:"Learners",spaces:"Learner Spaces",
-        assessments:"Assessments & Marks",library:"Learning Library",fpe:"FPE Assessment Tool",video:"Video Downloader",settings:"Settings"
+        assessments:"Assessments & Marks",library:"Learning Library",fpe:"FPE Assessment Tool",video:"Website Browser",settings:"Settings"
       };
       if(!pages[pageName]) pageName="overview";
       document.querySelectorAll(".pp-page").forEach(page => page.classList.remove("active"));
