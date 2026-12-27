@@ -1351,52 +1351,178 @@ checkSession();
     const libraryPage = createPage("library","Learning Library");
     const fpePage = createPage("fpe","FPE Assessment Tool");
     const videoPage = createPage("video","Website Browser");
-    const browserCard = document.createElement("div");
-    browserCard.style.cssText = "max-width:760px;margin:20px auto;padding:24px;border:1px solid #dfe9e3;border-radius:16px;background:#fff;box-shadow:0 8px 28px rgba(20,60,40,.06);";
-    const browserHeading = document.createElement("h2");
-    browserHeading.textContent = "Open a website";
-    browserHeading.style.cssText = "margin:0 0 8px;color:#174b34;font-size:22px;";
-    const browserDescription = document.createElement("p");
-    browserDescription.textContent = "Open websites in the built-in PowerPlay browser, powered by Android WebView. Your browsing session stays inside the admin app and is separate from Chrome history.";
-    browserDescription.style.cssText = "margin:0 0 18px;color:#66756c;line-height:1.55;";
-    const browserAddressRow = document.createElement("div");
-    browserAddressRow.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;";
-    const browserAddress = document.createElement("input");
-    browserAddress.type = "url";
-    browserAddress.placeholder = "Enter a website or search term";
-    browserAddress.autocomplete = "url";
-    browserAddress.style.cssText = "flex:1;min-width:180px;height:48px;padding:0 14px;border:1px solid #ccd9d0;border-radius:9px;font-size:15px;outline-color:#176b45;";
-    const browserOpen = document.createElement("button");
-    browserOpen.type = "button";
-    browserOpen.textContent = "Open Browser";
-    browserOpen.style.cssText = "height:48px;padding:0 18px;border:0;border-radius:9px;background:#176b45;color:#fff;font-weight:700;cursor:pointer;";
-    const browserHint = document.createElement("p");
-    browserHint.textContent = "The full browser opens as a separate screen in the Android app. Website policies may still restrict certain content, and basic ad filtering cannot remove every advert.";
-    browserHint.style.cssText = "margin:16px 0 0;color:#849188;font-size:12px;line-height:1.5;";
-    const openNativeBrowser = async () => {
-      const value = browserAddress.value.trim();
-      const nativeBrowser = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.PowerPlayBrowser;
-      if (!nativeBrowser || typeof nativeBrowser.open !== "function") {
-        browserHint.textContent = "The native browser is available in the TS Admin PowerPlay Android app. Please use the Android app build; it cannot run as a full browser inside the website.";
-        return;
+    const browserCard = document.createElement("section");
+    browserCard.id = "ppWebBrowser";
+    browserCard.className = "pp-web-browser";
+    browserCard.innerHTML = `
+      <div class="pp-web-browser-head">
+        <div><h2>PowerPlay Web Browser</h2><p>Browse compatible websites inside this dashboard.</p></div>
+        <button type="button" id="ppBrowserExpand" class="pp-browser-expand">⛶ Full screen</button>
+      </div>
+      <form id="ppBrowserAddressForm" class="pp-browser-address">
+        <input id="ppBrowserAddress" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter a website address or search">
+        <button type="submit">Go</button>
+      </form>
+      <div class="pp-browser-toolbar" aria-label="Browser controls">
+        <button type="button" id="ppBrowserBack" disabled>← Back</button>
+        <button type="button" id="ppBrowserForward" disabled>Forward →</button>
+        <button type="button" id="ppBrowserReload" disabled>↻ Reload</button>
+        <button type="button" id="ppBrowserHome">Home</button>
+        <span id="ppBrowserStatus" role="status" aria-live="polite">Ready</span>
+      </div>
+      <div class="pp-browser-frame-wrap">
+        <div id="ppBrowserStart" class="pp-browser-start"><strong>Browse inside PowerPlay</strong><span>Enter a website address above to open it here.</span></div>
+        <iframe id="ppBrowserFrame" title="Website opened inside PowerPlay" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-read; clipboard-write; accelerometer; gyroscope; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <p class="pp-browser-note">Some websites prevent themselves from opening inside another website. Those sites cannot be forced to load here. Advertisements served within a website also cannot be reliably removed by this embedded viewer.</p>
+    `;
+    const browserStyle = document.createElement("style");
+    browserStyle.textContent = `
+      #ppWebBrowser{width:100%;background:#fff;border:1px solid #dfe9e3;border-radius:15px;padding:16px;box-shadow:0 6px 22px rgba(20,60,40,.045)}
+      #ppWebBrowser .pp-web-browser-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+      #ppWebBrowser .pp-web-browser-head h2{margin:0 0 5px;color:#174b34;font-size:19px}
+      #ppWebBrowser .pp-web-browser-head p{margin:0;color:#718078;font-size:12px}
+      #ppWebBrowser .pp-browser-address{display:flex;gap:8px;margin:0 0 9px}
+      #ppWebBrowser .pp-browser-address input{flex:1;min-width:0;margin:0;height:45px;padding:0 12px;border:1px solid #ccd9d0;border-radius:8px;font-size:14px}
+      #ppWebBrowser button{min-height:40px;padding:9px 13px;border:0;border-radius:8px;background:#176b45;color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
+      #ppWebBrowser button:disabled{opacity:.4;cursor:not-allowed}
+      #ppWebBrowser .pp-browser-expand{background:#e8f4ed;color:#176b45}
+      #ppWebBrowser .pp-browser-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+      #ppWebBrowser .pp-browser-toolbar button{background:#edf3ef;color:#174b34;padding:8px 11px;min-height:36px}
+      #ppWebBrowser #ppBrowserStatus{margin-left:auto;min-width:0;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#718078;font-size:11px}
+      #ppWebBrowser .pp-browser-frame-wrap{height:min(68vh,720px);min-height:360px;position:relative;background:#fff;border:1px solid #dfe9e3;border-radius:9px;overflow:hidden}
+      #ppWebBrowser #ppBrowserFrame{display:block;width:100%;height:100%;border:0;background:#fff}
+      #ppWebBrowser .pp-browser-start{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:25px;text-align:center;color:#718078;background:#fff}
+      #ppWebBrowser .pp-browser-start strong{font-size:18px;color:#174b34}
+      #ppWebBrowser .pp-browser-start span{font-size:12px;line-height:1.5}
+      #ppWebBrowser .pp-browser-note{margin:10px 0 0;color:#849188;font-size:11px;line-height:1.5}
+      #ppWebBrowser.pp-browser-expanded{position:fixed;inset:0;z-index:100000;width:100vw;height:100vh;height:100dvh;max-width:none;margin:0;padding: max(9px,env(safe-area-inset-top)) 9px max(9px,env(safe-area-inset-bottom));border:0;border-radius:0;display:flex;flex-direction:column;overflow:hidden;background:#f7faf8;box-shadow:none}
+      #ppWebBrowser.pp-browser-expanded .pp-web-browser-head{flex:0 0 auto;margin-bottom:8px}
+      #ppWebBrowser.pp-browser-expanded .pp-web-browser-head h2{font-size:16px}
+      #ppWebBrowser.pp-browser-expanded .pp-web-browser-head p{display:none}
+      #ppWebBrowser.pp-browser-expanded .pp-browser-address{flex:0 0 auto}
+      #ppWebBrowser.pp-browser-expanded .pp-browser-toolbar{flex:0 0 auto;margin-bottom:7px}
+      #ppWebBrowser.pp-browser-expanded .pp-browser-frame-wrap{height:auto;min-height:0;flex:1 1 auto}
+      #ppWebBrowser.pp-browser-expanded .pp-browser-note{display:none}
+      @media(max-width:520px){
+        #ppWebBrowser{padding:12px}
+        #ppWebBrowser .pp-web-browser-head h2{font-size:16px}
+        #ppWebBrowser .pp-browser-address input{font-size:13px}
+        #ppWebBrowser .pp-browser-toolbar{gap:5px}
+        #ppWebBrowser .pp-browser-toolbar button{padding:8px 9px;font-size:11px}
+        #ppWebBrowser .pp-browser-frame-wrap{height:62vh;min-height:330px}
+        #ppWebBrowser.pp-browser-expanded{padding-left:7px;padding-right:7px}
+        #ppWebBrowser.pp-browser-expanded .pp-browser-toolbar button{padding:8px 8px}
+        #ppWebBrowser #ppBrowserStatus{max-width:100%;margin-left:0;flex-basis:100%}
       }
-      try {
-        await nativeBrowser.open({ url: value || "https://www.google.com" });
-      } catch (error) {
-        browserHint.textContent = "The browser could not be opened. Please close and reopen the admin app, then try again.";
-      }
-    };
-    browserOpen.addEventListener("click", openNativeBrowser);
-    browserAddress.addEventListener("keydown", event => {
-      if (event.key === "Enter") openNativeBrowser();
-    });
-    browserCard.appendChild(browserHeading);
-    browserCard.appendChild(browserDescription);
-    browserAddressRow.appendChild(browserAddress);
-    browserAddressRow.appendChild(browserOpen);
-    browserCard.appendChild(browserAddressRow);
-    browserCard.appendChild(browserHint);
+    `;
+    videoPage.appendChild(browserStyle);
     videoPage.appendChild(browserCard);
+
+    const browserAddress = browserCard.querySelector("#ppBrowserAddress");
+    const browserFrame = browserCard.querySelector("#ppBrowserFrame");
+    const browserStatus = browserCard.querySelector("#ppBrowserStatus");
+    const browserStart = browserCard.querySelector("#ppBrowserStart");
+    const browserBack = browserCard.querySelector("#ppBrowserBack");
+    const browserForward = browserCard.querySelector("#ppBrowserForward");
+    const browserReload = browserCard.querySelector("#ppBrowserReload");
+    const browserExpand = browserCard.querySelector("#ppBrowserExpand");
+    let browserHasLoaded = false;
+    let browserCanForward = false;
+    let browserCurrentUrl = "";
+
+    function ppNormaliseBrowserAddress(value) {
+      let address = String(value || "").trim();
+      if(!address) return "";
+      if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(address)) {
+        if(address.includes(".") && !/\s/.test(address)) address = "https://" + address;
+        else address = "https://www.google.com/search?q=" + encodeURIComponent(address);
+      }
+      const parsed = new URL(address);
+      if(!["http:","https:"].includes(parsed.protocol)) throw new Error("Only http and https websites are supported.");
+      return parsed.href;
+    }
+
+    function ppBrowserNavigate(value) {
+      try {
+        const url = ppNormaliseBrowserAddress(value);
+        if(!url) return;
+        browserCurrentUrl = url;
+        browserAddress.value = url;
+        browserHasLoaded = false;
+        browserCanForward = false;
+        browserStart.style.display = "none";
+        browserStatus.textContent = "Loading " + new URL(url).hostname + "…";
+        browserBack.disabled = true;
+        browserForward.disabled = true;
+        browserReload.disabled = false;
+        browserFrame.src = url;
+      } catch(error) {
+        browserStatus.textContent = error.message || "Enter a valid website address.";
+      }
+    }
+
+    browserCard.querySelector("#ppBrowserAddressForm").addEventListener("submit",event => {
+      event.preventDefault();
+      ppBrowserNavigate(browserAddress.value);
+    });
+    browserBack.addEventListener("click",() => {
+      if(!browserHasLoaded) return;
+      try {
+        browserFrame.contentWindow.history.back();
+        browserCanForward = true;
+        browserForward.disabled = false;
+        browserStatus.textContent = "Going back…";
+      } catch(error) {
+        browserStatus.textContent = "This website does not allow in-frame back navigation.";
+      }
+    });
+    browserForward.addEventListener("click",() => {
+      if(!browserCanForward) return;
+      try {
+        browserFrame.contentWindow.history.forward();
+        browserStatus.textContent = "Going forward…";
+      } catch(error) {
+        browserStatus.textContent = "Forward navigation is unavailable on this page.";
+      }
+    });
+    browserReload.addEventListener("click",() => {
+      if(!browserCurrentUrl) return;
+      try { browserFrame.contentWindow.location.reload(); }
+      catch(error) { browserFrame.src = browserCurrentUrl; }
+      browserStatus.textContent = "Reloading…";
+    });
+    browserCard.querySelector("#ppBrowserHome").addEventListener("click",() => {
+      browserFrame.removeAttribute("src");
+      browserCurrentUrl = "";
+      browserAddress.value = "";
+      browserHasLoaded = false;
+      browserCanForward = false;
+      browserBack.disabled = true;
+      browserForward.disabled = true;
+      browserReload.disabled = true;
+      browserStart.style.display = "flex";
+      browserStatus.textContent = "Ready";
+    });
+    browserExpand.addEventListener("click",() => {
+      const expanded = browserCard.classList.toggle("pp-browser-expanded");
+      browserExpand.textContent = expanded ? "✕ Exit full screen" : "⛶ Full screen";
+      document.body.style.overflow = expanded ? "hidden" : "";
+    });
+    browserFrame.addEventListener("load",() => {
+      if(!browserCurrentUrl) return;
+      browserHasLoaded = true;
+      browserBack.disabled = false;
+      browserReload.disabled = false;
+      browserStatus.textContent = "Loaded · " + new URL(browserCurrentUrl).hostname;
+    });
+    document.addEventListener("keydown",event => {
+      if(event.key === "Escape" && browserCard.classList.contains("pp-browser-expanded")) {
+        browserCard.classList.remove("pp-browser-expanded");
+        browserExpand.textContent = "⛶ Full screen";
+        document.body.style.overflow = "";
+      }
+    });
     const settingsPage = createPage("settings","Administrator Settings");
 
     if(welcome) overviewPage.appendChild(welcome);
