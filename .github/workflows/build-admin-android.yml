@@ -63,6 +63,7 @@ jobs:
           npm run build:mobile -- --admin
           cp capacitor.admin.config.ts capacitor.config.ts
           npx cap add android
+          node scripts/install-native-browser.mjs
 
       - name: Prepare TS Admin PowerPlay app icon
         run: |
