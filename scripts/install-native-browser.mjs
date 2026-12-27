@@ -212,7 +212,7 @@ public class PowerPlayBrowserActivity extends Activity {
         if (value == null || value.trim().isEmpty()) return;
         String target = value.trim();
         if (!target.matches("(?i)^https?://.*")) {
-            if (target.matches("(?i)^[a-z0-9.-]+\\\\.[a-z]{2,}([/:?#].*)?$")) target = "https://" + target;
+            if (target.matches("(?i)^[a-z0-9.-]+\\.[a-z]{2,}([/:?#].*)?$")) target = "https://" + target;
             else target = "https://www.google.com/search?q=" + Uri.encode(target);
         }
         web.loadUrl(target);
