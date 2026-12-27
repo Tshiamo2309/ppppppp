@@ -60,6 +60,8 @@ public class PowerPlayBrowserActivity extends Activity {
     private View customView;
     private WebChromeClient.CustomViewCallback customViewCallback;
     private FrameLayout root;
+    private Button backButton, forwardButton, fullButton;
+    private boolean immersiveMode = false;
     private static final Set<String> BLOCKED = new HashSet<>(Arrays.asList(
         "doubleclick.net","googlesyndication.com","googleadservices.com",
         "adservice.google.com","adnxs.com","popads.net","popcash.net",
@@ -117,10 +119,11 @@ public class PowerPlayBrowserActivity extends Activity {
         controls.setGravity(Gravity.CENTER);
         controls.setPadding(0, dp(7), 0, 0);
         bar.addView(controls, new LinearLayout.LayoutParams(-1, dp(42)));
-        addControl(controls, "‹", () -> { if (web.canGoBack()) web.goBack(); });
-        addControl(controls, "›", () -> { if (web.canGoForward()) web.goForward(); });
-        addControl(controls, "↻", () -> web.reload());
+        backButton = addControl(controls, "‹ Back", () -> { if (web != null && web.canGoBack()) web.goBack(); });
+        forwardButton = addControl(controls, "Forward ›", () -> { if (web != null && web.canGoForward()) web.goForward(); });
+        addControl(controls, "↻", () -> { if (web != null) web.reload(); });
         addControl(controls, "Home", () -> loadAddress("https://www.google.com"));
+        fullButton = addControl(controls, "⛶ Full", this::toggleImmersiveMode);
         addControl(controls, "✕", this::finish);
 
         status = new TextView(this);
@@ -164,10 +167,10 @@ public class PowerPlayBrowserActivity extends Activity {
                 return super.shouldInterceptRequest(view, request);
             }
             @Override public void onPageStarted(WebView view, String url, Bitmap icon) {
-                address.setText(url); status.setText("Loading…");
+                address.setText(url); status.setText("Loading…"); updateNavigationButtons();
             }
             @Override public void onPageFinished(WebView view, String url) {
-                address.setText(url); status.setText(view.getTitle() == null ? url : view.getTitle());
+                address.setText(url); status.setText(view.getTitle() == null ? url : view.getTitle()); updateNavigationButtons();
             }
             @Override public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
                 if (request.isForMainFrame()) status.setText("Unable to load page. Check your connection or address.");
@@ -197,11 +200,43 @@ public class PowerPlayBrowserActivity extends Activity {
         b.setBackgroundColor(Color.rgb(25, 105, 69));
         return b;
     }
-    private void addControl(LinearLayout row, String label, Runnable action) {
+    private Button addControl(LinearLayout row, String label, Runnable action) {
         Button b = button(label);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -1, 1);
         lp.setMargins(dp(2), 0, dp(2), 0);
         row.addView(b, lp); b.setOnClickListener(v -> action.run());
+        return b;
+    }
+    private void updateNavigationButtons() {
+        if (backButton != null && web != null) backButton.setEnabled(web.canGoBack());
+        if (forwardButton != null && web != null) forwardButton.setEnabled(web.canGoForward());
+    }
+    private void toggleImmersiveMode() {
+        immersiveMode = !immersiveMode;
+        applyImmersiveMode();
+        if (fullButton != null) fullButton.setText(immersiveMode ? "⛶ Exit" : "⛶ Full");
+    }
+    private void applyImmersiveMode() {
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+            android.view.WindowInsetsController controller = getWindow().getInsetsController();
+            if (controller != null) {
+                if (immersiveMode) {
+                    controller.hide(android.view.WindowInsets.Type.statusBars() | android.view.WindowInsets.Type.navigationBars());
+                    controller.setSystemBarsBehavior(android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                } else {
+                    controller.show(android.view.WindowInsets.Type.statusBars() | android.view.WindowInsets.Type.navigationBars());
+                }
+            }
+        } else {
+            int flags = immersiveMode
+                ? (View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_LAYOUT_STABLE)
+                : View.SYSTEM_UI_FLAG_LAYOUT_STABLE;
+            getWindow().getDecorView().setSystemUiVisibility(flags);
+        }
+    }
+    @Override public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus && immersiveMode && customView == null) applyImmersiveMode();
     }
     private void submitAddress() {
         String value = address.getText().toString().trim();
@@ -228,7 +263,9 @@ public class PowerPlayBrowserActivity extends Activity {
     }
     @Override public void onBackPressed() {
         if (customView != null) { hideCustomView(); return; }
-        if (web != null && web.canGoBack()) web.goBack(); else super.onBackPressed();
+        if (immersiveMode) { immersiveMode = false; applyImmersiveMode(); if (fullButton != null) fullButton.setText("⛶ Full"); return; }
+        if (web != null && web.canGoBack()) { web.goBack(); updateNavigationButtons(); }
+        else super.onBackPressed();
     }
     @Override protected void onDestroy() {
         if (web != null) { web.stopLoading(); web.destroy(); }
