@@ -64,6 +64,7 @@ jobs:
           cp capacitor.admin.config.ts capacitor.config.ts
           npx cap add android
           node scripts/install-native-browser.mjs
+          echo "Native PowerPlay WebView browser installed for the admin APK."
 
       - name: Prepare TS Admin PowerPlay app icon
         run: |
