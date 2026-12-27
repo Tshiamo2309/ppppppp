@@ -12,7 +12,7 @@
 input{width:100%;padding:12px;border:1px solid #d7e2da;border-radius:8px;font:inherit}
 button{border:0;border-radius:8px;background:#176b45;color:#fff;font-weight:700;padding:11px 16px;cursor:pointer}
 button.secondary{background:#e8f4ed;color:#176b45}
-.frame{height:min(62vh,620px);min-height:350px;border:1px solid #e1eae4;border-radius:9px;overflow:hidden;background:#f1f5f2;margin-top:12px}
+.tools{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.tools button{padding:9px 12px}.frame{height:min(68vh,680px);min-height:350px;border:1px solid #e1eae4;border-radius:9px;overflow:hidden;background:#f1f5f2;margin-top:12px}
 iframe{width:100%;height:100%;border:0;background:#fff}
 .hint{font-size:11px;color:#78877e;line-height:1.55;margin:10px 0 0}
 @media(max-width:560px){body{padding:10px}.panel{padding:12px}.bar{flex-direction:column}.bar button{width:100%}.frame{height:58vh;min-height:320px}}
@@ -24,8 +24,8 @@ iframe{width:100%;height:100%;border:0;background:#fff}
 <section class="panel">
 <form id="browse" class="bar"><input id="site" type="url" placeholder="Enter website address (https://…)" aria-label="Website address" required><button type="submit">Open website</button></form>
 <div class="bar" style="margin-top:8px"><button id="external" class="secondary" type="button" disabled>Open in new tab ↗</button><span id="status" class="hint" style="align-self:center">Enter a website address to begin.</span></div>
-<div class="frame"><iframe id="browser" title="Website browser" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-forms allow-scripts allow-same-origin allow-downloads allow-popups allow-popups-to-escape-sandbox"></iframe></div>
-<p class="hint">Some websites block embedded browsers. Use “Open in new tab” if a website does not display. This browser does not bypass site restrictions or protected video streams.</p>
+<div class="tools"><button id="back" class="secondary" type="button" disabled>← Back</button><button id="forward" class="secondary" type="button" disabled>Forward →</button><button id="reload" class="secondary" type="button" disabled>Reload</button><button id="fullscreen" class="secondary" type="button" disabled>Full screen</button></div><div class="frame" id="frameWrap"><iframe id="browser" title="Website browser" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-read; clipboard-write; accelerometer; gyroscope; web-share" allowfullscreen></iframe></div>
+<p class="hint">The embedded browser now allows normal iframe scripts, forms, media playback, fullscreen and picture-in-picture. Some websites still prohibit iframe embedding or restrict playback; use “Open in new tab” for those sites. This tool does not bypass DRM, logins, paywalls or site restrictions.</p>
 </section>
 <section class="panel">
 <h3 style="font-size:15px;margin:0 0 10px">Video download</h3>
@@ -36,8 +36,12 @@ iframe{width:100%;height:100%;border:0;background:#fff}
 <script>
 let currentUrl="";
 const site=document.getElementById("site"),browser=document.getElementById("browser"),status=document.getElementById("status"),external=document.getElementById("external");
-document.getElementById("browse").addEventListener("submit",e=>{e.preventDefault();try{const u=new URL(site.value.trim());if(!["http:","https:"].includes(u.protocol))throw Error();currentUrl=u.href;browser.src=currentUrl;external.disabled=false;status.textContent="Opening "+u.hostname+"…"}catch(_){status.textContent="Enter a valid website address."}});
+document.getElementById("browse").addEventListener("submit",e=>{e.preventDefault();try{const u=new URL(site.value.trim());if(!["http:","https:"].includes(u.protocol))throw Error();currentUrl=u.href;browser.src=currentUrl;external.disabled=false;["back","forward","reload","fullscreen"].forEach(id=>document.getElementById(id).disabled=false);status.textContent="Opening "+u.hostname+"…";}catch(_){status.textContent="Enter a valid website address."}});
 external.addEventListener("click",()=>{if(currentUrl)window.open(currentUrl,"_blank","noopener,noreferrer")});
+document.getElementById("back").addEventListener("click",()=>{try{browser.contentWindow.history.back()}catch(_){status.textContent="This website does not allow in-frame navigation controls."}});
+document.getElementById("forward").addEventListener("click",()=>{try{browser.contentWindow.history.forward()}catch(_){status.textContent="This website does not allow in-frame navigation controls."}});
+document.getElementById("reload").addEventListener("click",()=>{try{browser.contentWindow.location.reload()}catch(_){browser.src=currentUrl}});
+document.getElementById("fullscreen").addEventListener("click",()=>{const f=document.getElementById("frameWrap");if(f.requestFullscreen)f.requestFullscreen().catch(()=>status.textContent="Full screen is unavailable in this view.")});
 document.getElementById("download").addEventListener("submit",e=>{e.preventDefault();const out=document.getElementById("downloadStatus");try{const u=new URL(document.getElementById("media").value.trim());if(!["http:","https:"].includes(u.protocol)||! /\.(mp4|webm|ogg|ogv|mov|m4v)(?:$)/i.test(u.pathname))throw Error();const a=document.createElement("a");a.href=u.href;a.download="";a.rel="noopener noreferrer";a.target="_blank";document.body.appendChild(a);a.click();a.remove();out.textContent="Download request sent. The source website may control whether the file downloads or opens."}catch(_){out.textContent="Enter a direct video-file URL, not a webpage URL."}});
 </script>
 </body>
