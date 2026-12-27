@@ -1310,7 +1310,6 @@ checkSession();
         <button class="pp-nav-button" data-page="assessments"><span>✓</span> Assessments & Marks</button>
         <button class="pp-nav-button" data-page="library"><span>▣</span> Learning Library</button>
         <button class="pp-nav-button" data-page="fpe"><span>✦</span> FPE Assessment Tool</button>
-        <button class="pp-nav-button" data-page="video"><span>▶</span> Video Downloader</button>
         <button class="pp-nav-button" data-page="settings"><span>⚙</span> Settings</button>
       </nav>
       <div class="pp-sidebar-footer">POWERPLAY EDUCATION<br><small>Learn. Understand. Excel.</small></div>
@@ -1350,79 +1349,6 @@ checkSession();
     const assessmentsPage = createPage("assessments","Assessments & Marks");
     const libraryPage = createPage("library","Learning Library");
     const fpePage = createPage("fpe","FPE Assessment Tool");
-    const videoPage = createPage("video","Video Downloader");
-    videoPage.querySelector(".pp-page-heading p").textContent = "Browse supported websites and download media you are authorised to save.";
-    const videoWorkspace = document.createElement("div");
-    videoWorkspace.className = "pp-video-workspace";
-    videoWorkspace.innerHTML = `
-      <div class="pp-video-intro"><div class="pp-video-intro-icon">▶</div><div><h3>Your video workspace</h3><p>Open a video website in the built-in browser, then use a supported direct media link to download content you have permission to save.</p></div></div>
-      <div class="pp-video-browser card">
-        <div class="pp-video-section-head"><div><h3>Website browser</h3><p class="small">Browse inside the administration portal.</p></div><span class="pp-video-pill">IN-PORTAL BROWSER</span></div>
-        <form id="ppVideoBrowseForm" class="pp-video-address"><input id="ppVideoWebsiteUrl" type="url" inputmode="url" placeholder="https://www.example.com" aria-label="Website address" required><button type="submit">Open website</button></form>
-        <div class="pp-video-browser-tools"><span id="ppVideoBrowserStatus">Enter a website address to begin.</span><button type="button" id="ppVideoOpenExternal" class="secondary" disabled>Open externally ↗</button></div>
-        <div class="pp-video-frame-wrap"><div id="ppVideoBrowserEmpty"><div class="pp-video-empty-icon">◎</div><strong>Your browser window is ready</strong><span>Enter a website address above.</span></div><iframe id="ppVideoBrowserFrame" title="Video Downloader website browser" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" sandbox="allow-forms allow-scripts allow-same-origin allow-presentation allow-downloads allow-popups allow-popups-to-escape-sandbox"></iframe></div>
-        <p class="pp-video-note">Some websites prevent embedded browsing. If a page does not load, use “Open externally”. Website security restrictions cannot be overridden by this portal.</p>
-      </div>
-      <div class="card pp-video-download-card">
-        <div class="pp-video-section-head"><div><h3>Download a video</h3><p class="small">Use a direct media-file URL from a source that permits downloading.</p></div><span class="pp-video-pill">DIRECT MEDIA</span></div>
-        <label for="ppVideoMediaUrl">Video or media URL</label><input id="ppVideoMediaUrl" type="url" inputmode="url" placeholder="https://example.com/video.mp4">
-        <div class="pp-video-download-grid"><div><label for="ppVideoFileName">Save as (optional)</label><input id="ppVideoFileName" type="text" maxlength="120" placeholder="my-video.mp4"></div><div class="pp-video-download-action"><button type="button" id="ppVideoDownloadButton">↓ Download video</button></div></div>
-        <div id="ppVideoDownloadStatus" class="pp-video-download-status" role="status">Ready for a direct MP4, WebM, OGG or other downloadable media link.</div>
-        <p class="pp-video-note">This first version downloads direct media files. It does not extract videos from webpage URLs, bypass DRM, paywalls, login restrictions or a site's download controls. Multi-site extraction needs a separate server-side downloader service.</p>
-      </div>
-      <div class="card pp-video-history-card"><div class="pp-video-section-head"><div><h3>Recent downloads</h3><p class="small">Downloads started from this browser session.</p></div><button type="button" id="ppVideoClearHistory" class="secondary">Clear history</button></div><div id="ppVideoHistory"><p class="small">No downloads started yet.</p></div></div>
-    `;
-    videoPage.appendChild(videoWorkspace);
-    const videoStyle = document.createElement("style");
-    videoStyle.textContent = `
-      .pp-video-workspace{display:flex;flex-direction:column;gap:16px}
-      .pp-video-intro{display:flex;align-items:center;gap:15px;padding:20px;background:linear-gradient(120deg,#123d2c,#1c704b);border-radius:15px;color:#fff}
-      .pp-video-intro-icon{width:48px;height:48px;flex:0 0 48px;border-radius:13px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:23px}
-      .pp-video-intro h3{margin:0 0 5px;color:#fff;font-size:17px}.pp-video-intro p{margin:0;color:#d9eee2;font-size:12px;line-height:1.6}
-      .pp-video-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-      .pp-video-section-head h3{margin:0 0 4px;color:#123d2c}.pp-video-section-head .small{margin:0}
-      .pp-video-pill{font-size:9px;letter-spacing:1px;font-weight:800;color:#176b45;background:#e8f4ed;padding:7px 9px;border-radius:20px}
-      .pp-video-address{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px}
-      .pp-video-address input,.pp-video-download-card input{margin:0;min-width:0}
-      .pp-video-address button{white-space:nowrap}
-      .pp-video-browser-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0;font-size:11px;color:#78877e}
-      .pp-video-browser-tools button{padding:8px 11px;font-size:11px}
-      .pp-video-frame-wrap{height:clamp(340px,58vh,650px);position:relative;background:#f3f7f4;border:1px solid #e3ebe5;border-radius:11px;overflow:hidden}
-      #ppVideoBrowserFrame{display:none;width:100%;height:100%;border:0;background:#fff}
-      #ppVideoBrowserEmpty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#78877e;font-size:12px}
-      .pp-video-empty-icon{font-size:40px;color:#176b45}.pp-video-note{font-size:11px;line-height:1.6;color:#78877e;margin:11px 0 0}
-      .pp-video-download-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
-      .pp-video-download-action button{white-space:nowrap}
-      .pp-video-download-status{margin-top:12px;padding:12px;border-radius:9px;background:#f1f6f2;color:#365342;font-size:12px;line-height:1.5}
-      .pp-video-history-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid #e3ebe5;font-size:12px}
-      .pp-video-history-item strong{display:block;overflow-wrap:anywhere}.pp-video-history-item span{color:#78877e;font-size:10px}
-      @media(max-width:600px){.pp-video-intro{align-items:flex-start;padding:16px}.pp-video-address,.pp-video-download-grid{grid-template-columns:1fr}.pp-video-address button,.pp-video-download-action button{width:100%}.pp-video-browser,.pp-video-download-card,.pp-video-history-card{padding:14px}.pp-video-frame-wrap{height:58vh;min-height:330px}}
-    `;
-    document.head.appendChild(videoStyle);
-    const videoFrame = document.getElementById("ppVideoBrowserFrame");
-    const videoUrlInput = document.getElementById("ppVideoWebsiteUrl");
-    let videoExternalUrl = "";
-    document.getElementById("ppVideoBrowseForm").addEventListener("submit",event=>{
-      event.preventDefault();
-      try{const parsed=new URL(videoUrlInput.value.trim());if(!["http:","https:"].includes(parsed.protocol))throw new Error("Use a valid HTTP or HTTPS website address.");videoExternalUrl=parsed.href;document.getElementById("ppVideoBrowserEmpty").style.display="none";videoFrame.style.display="block";videoFrame.src=parsed.href;document.getElementById("ppVideoOpenExternal").disabled=false;document.getElementById("ppVideoBrowserStatus").textContent="Attempting to load "+parsed.hostname+"…";}catch(error){document.getElementById("ppVideoBrowserStatus").textContent=error.message;}
-    });
-    videoFrame.addEventListener("load",()=>{if(videoExternalUrl)document.getElementById("ppVideoBrowserStatus").textContent="Page response received. If the content is blank or blocked, open it externally.";});
-    document.getElementById("ppVideoOpenExternal").addEventListener("click",()=>{if(videoExternalUrl)window.open(videoExternalUrl,"_blank","noopener,noreferrer");});
-    const videoHistory=[];
-    function renderVideoHistory(){const target=document.getElementById("ppVideoHistory");target.innerHTML=videoHistory.length?videoHistory.map(item=>'<div class="pp-video-history-item"><div><strong>'+escapeHTML(item.name)+'</strong><span>'+escapeHTML(item.host)+' · '+escapeHTML(item.time)+'</span></div><span>Started</span></div>').join(""):'<p class="small">No downloads started yet.</p>';}
-    document.getElementById("ppVideoClearHistory").addEventListener("click",()=>{videoHistory.length=0;renderVideoHistory();});
-    document.getElementById("ppVideoDownloadButton").addEventListener("click",()=>{
-      const status=document.getElementById("ppVideoDownloadStatus"),raw=document.getElementById("ppVideoMediaUrl").value.trim();
-      if(!raw){status.textContent="Enter a direct media-file URL first.";return;}
-      let media;try{media=new URL(raw);if(!["http:","https:"].includes(media.protocol))throw new Error();}catch(_){status.textContent="Enter a valid HTTP or HTTPS media URL.";return;}
-      const ext=(media.pathname.match(/\.([a-z0-9]{2,5})$/i)||[])[1]?.toLowerCase()||"";
-      if(!["mp4","webm","ogg","ogv","mov","m4v","mp3","m4a"].includes(ext)){status.textContent="This does not look like a direct media-file URL. Paste the actual media file link, not the webpage address.";return;}
-      const requested=document.getElementById("ppVideoFileName").value.trim(),fileName=requested||decodeURIComponent(media.pathname.split("/").pop()||"video."+ext);
-      const link=document.createElement("a");link.href=media.href;link.download=fileName;link.target="_blank";link.rel="noopener noreferrer";document.body.appendChild(link);link.click();link.remove();
-      videoHistory.unshift({name:fileName,host:media.hostname,time:new Date().toLocaleString()});videoHistory.splice(12);renderVideoHistory();
-      status.textContent="Download request sent to your browser. The source server may open the file instead of downloading it, depending on its download headers and permissions.";
-    });
-
     const settingsPage = createPage("settings","Administrator Settings");
 
     if(welcome) overviewPage.appendChild(welcome);
@@ -1739,8 +1665,7 @@ checkSession();
     function openPage(pageName, syncUrl=true) {
       const pages = {
         overview:"Overview",learners:"Learners",spaces:"Learner Spaces",
-        assessments:"Assessments & Marks",library:"Learning Library",fpe:"FPE Assessment Tool",
-        video:"Video Downloader",settings:"Settings"
+        assessments:"Assessments & Marks",library:"Learning Library",fpe:"FPE Assessment Tool",settings:"Settings"
       };
       if(!pages[pageName]) pageName="overview";
       document.querySelectorAll(".pp-page").forEach(page => page.classList.remove("active"));
@@ -1767,14 +1692,14 @@ checkSession();
       if(button) openPage(button.dataset.page);
     });
     window.addEventListener("popstate",()=>{
-      const match=window.location.hash.match(/^#admin\/(overview|learners|spaces|assessments|library|fpe|video|settings)$/);
+      const match=window.location.hash.match(/^#admin\/(overview|learners|spaces|assessments|library|fpe|settings)$/);
       openPage(match?match[1]:"overview",false);
     });
-    const initialMatch=window.location.hash.match(/^#admin\/(overview|learners|spaces|assessments|library|fpe|video|settings)$/);
+    const initialMatch=window.location.hash.match(/^#admin\/(overview|learners|spaces|assessments|library|fpe|settings)$/);
     let savedPage=null;
     try {
       const stored=window.localStorage.getItem("powerplay_admin_last_page");
-      if(["overview","learners","spaces","assessments","library","fpe","video","settings"].includes(stored)) savedPage=stored;
+      if(["overview","learners","spaces","assessments","library","fpe","settings"].includes(stored)) savedPage=stored;
     } catch(e) {}
     // The last user-selected page takes priority over a stale overview hash on refresh.
     openPage(savedPage || (initialMatch ? initialMatch[1] : "overview"),false);
