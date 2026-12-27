@@ -1368,13 +1368,14 @@ checkSession();
         <button type="button" id="ppBrowserForward" disabled>Forward →</button>
         <button type="button" id="ppBrowserReload" disabled>↻ Reload</button>
         <button type="button" id="ppBrowserHome">Home</button>
+        <button type="button" id="ppBrowserOpenExternal" class="pp-browser-external" disabled>Open in new tab ↗</button>
         <span id="ppBrowserStatus" role="status" aria-live="polite">Ready</span>
       </div>
       <div class="pp-browser-frame-wrap">
         <div id="ppBrowserStart" class="pp-browser-start"><strong>Browse inside PowerPlay</strong><span>Enter a website address above to open it here.</span></div>
         <iframe id="ppBrowserFrame" title="Website opened inside PowerPlay" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-read; clipboard-write; accelerometer; gyroscope; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
-      <p class="pp-browser-note">Some websites prevent themselves from opening inside another website. Those sites cannot be forced to load here. Advertisements served within a website also cannot be reliably removed by this embedded viewer.</p>
+      <p class="pp-browser-note">If the viewing area stays blank, the website is blocking embedded display. Use <strong>Open in new tab</strong> to view it normally in your browser. This dashboard cannot override a website's framing restrictions.</p>
     `;
     const browserStyle = document.createElement("style");
     browserStyle.textContent = `
@@ -1426,6 +1427,7 @@ checkSession();
     const browserBack = browserCard.querySelector("#ppBrowserBack");
     const browserForward = browserCard.querySelector("#ppBrowserForward");
     const browserReload = browserCard.querySelector("#ppBrowserReload");
+    const browserOpenExternal = browserCard.querySelector("#ppBrowserOpenExternal");
     const browserExpand = browserCard.querySelector("#ppBrowserExpand");
     let browserHasLoaded = false;
     let browserCanForward = false;
@@ -1456,6 +1458,7 @@ checkSession();
         browserBack.disabled = true;
         browserForward.disabled = true;
         browserReload.disabled = false;
+        browserOpenExternal.disabled = false;
         browserFrame.src = url;
       } catch(error) {
         browserStatus.textContent = error.message || "Enter a valid website address.";
@@ -1492,6 +1495,10 @@ checkSession();
       catch(error) { browserFrame.src = browserCurrentUrl; }
       browserStatus.textContent = "Reloading…";
     });
+    browserOpenExternal.addEventListener("click",() => {
+      if(!browserCurrentUrl) return;
+      window.open(browserCurrentUrl,"_blank","noopener,noreferrer");
+    });
     browserCard.querySelector("#ppBrowserHome").addEventListener("click",() => {
       browserFrame.removeAttribute("src");
       browserCurrentUrl = "";
@@ -1501,6 +1508,7 @@ checkSession();
       browserBack.disabled = true;
       browserForward.disabled = true;
       browserReload.disabled = true;
+      browserOpenExternal.disabled = true;
       browserStart.style.display = "flex";
       browserStatus.textContent = "Ready";
     });
@@ -1514,7 +1522,7 @@ checkSession();
       browserHasLoaded = true;
       browserBack.disabled = false;
       browserReload.disabled = false;
-      browserStatus.textContent = "Loaded · " + new URL(browserCurrentUrl).hostname;
+      browserStatus.textContent = "Request finished · " + new URL(browserCurrentUrl).hostname + " (display may be blocked by the site)";
     });
     document.addEventListener("keydown",event => {
       if(event.key === "Escape" && browserCard.classList.contains("pp-browser-expanded")) {
