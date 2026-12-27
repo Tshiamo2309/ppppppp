@@ -1356,8 +1356,39 @@ checkSession();
     videoFrame.title = "PowerPlay Video Downloader";
     videoFrame.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-read; clipboard-write";
     videoFrame.allowFullscreen = true;
-    videoFrame.style.cssText = "display:block;width:100%;height:calc(100vh - 170px);min-height:650px;border:0;border-radius:12px;background:#f6f9f7;";
-    videoPage.appendChild(videoFrame);
+    const videoWrap = document.createElement("div");
+    videoWrap.style.cssText = "width:100%;";
+    const videoExpand = document.createElement("button");
+    videoExpand.type = "button";
+    videoExpand.textContent = "⛶ Expand to phone screen";
+    videoExpand.style.cssText = "display:block;margin:0 0 10px auto;padding:10px 14px;border:0;border-radius:8px;background:#176b45;color:#fff;font-weight:700;cursor:pointer;";
+    videoWrap.appendChild(videoExpand);
+    videoFrame.style.cssText = "display:block;width:100%;height:calc(100dvh - 190px);min-height:420px;border:0;border-radius:12px;background:#f6f9f7;";
+    videoWrap.appendChild(videoFrame);
+    videoPage.appendChild(videoWrap);
+    videoExpand.addEventListener("click", async () => {
+      try {
+        if (!document.fullscreenElement) {
+          await videoWrap.requestFullscreen();
+          videoWrap.style.cssText = "position:fixed;inset:0;z-index:99999;width:100vw;height:100dvh;background:#f6f9f7;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);";
+          videoExpand.textContent = "✕ Exit full screen";
+          videoExpand.style.cssText += "flex:0 0 auto;margin:8px 10px;";
+          videoFrame.style.cssText = "display:block;flex:1;width:100%;height:100%;min-height:0;border:0;border-radius:0;background:#f6f9f7;";
+        } else {
+          await document.exitFullscreen();
+        }
+      } catch (err) {
+        videoExpand.textContent = "Full screen unavailable in this browser";
+      }
+    });
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement) {
+        videoWrap.style.cssText = "width:100%;";
+        videoExpand.textContent = "⛶ Expand to phone screen";
+        videoExpand.style.cssText = "display:block;margin:0 0 10px auto;padding:10px 14px;border:0;border-radius:8px;background:#176b45;color:#fff;font-weight:700;cursor:pointer;";
+        videoFrame.style.cssText = "display:block;width:100%;height:calc(100dvh - 190px);min-height:420px;border:0;border-radius:12px;background:#f6f9f7;";
+      }
+    });
     const settingsPage = createPage("settings","Administrator Settings");
 
     if(welcome) overviewPage.appendChild(welcome);
