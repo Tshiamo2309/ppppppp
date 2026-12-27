@@ -1354,6 +1354,8 @@ checkSession();
     const videoFrame = document.createElement("iframe");
     videoFrame.src = "video-downloader.html";
     videoFrame.title = "PowerPlay Video Downloader";
+    videoFrame.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-read; clipboard-write";
+    videoFrame.allowFullscreen = true;
     videoFrame.style.cssText = "display:block;width:100%;height:calc(100vh - 170px);min-height:650px;border:0;border-radius:12px;background:#f6f9f7;";
     videoPage.appendChild(videoFrame);
     const settingsPage = createPage("settings","Administrator Settings");
