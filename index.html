@@ -3,169 +3,210 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f5f8f6">
-<meta name="description" content="PowerPlay ES — digital education software bringing learners, educators and learning resources together.">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="PowerPlay ES is education software bringing learner access, educator tools and digital learning resources together.">
 <title>PowerPlay ES | Education Software</title>
 <style>
-:root{--green:#176b45;--deep:#123d2c;--bg:#f5f8f6;--white:#fff;--text:#263a30;--muted:#718078;--line:#e3ebe5;--soft:#eaf3ed}
+:root{--ink:#080d18;--ink2:#111b2c;--blue:#2478f2;--blue2:#155bd0;--pale:#eaf2ff;--paper:#f6f8fc;--white:#fff;--text:#172235;--muted:#68758a;--line:#e2e8f1;--radius:20px}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--paper);color:var(--text);font-family:Inter,Arial,Helvetica,sans-serif;line-height:1.6}
 a{color:inherit;text-decoration:none}
-.site-header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{max-width:1160px;margin:auto;padding:12px 24px;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+button,a{-webkit-tap-highlight-color:transparent}
+.site-header{position:sticky;top:0;z-index:20;background:rgba(8,13,24,.97);border-bottom:1px solid rgba(255,255,255,.09);backdrop-filter:blur(14px)}
+.nav{max-width:1190px;min-height:76px;margin:auto;padding:10px 25px;display:flex;align-items:center;justify-content:space-between;gap:25px}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
-.brand img{width:88px;height:49px;object-fit:contain}
-.brand-copy{display:flex;flex-direction:column;line-height:1.15}
-.brand-copy strong{font-size:19px;letter-spacing:.2px;color:var(--deep)}
-.brand-copy span{margin-top:5px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
-.nav-links{display:flex;align-items:center;gap:27px;font-size:13px;font-weight:600;color:#52645a}
-.nav-links a:not(.nav-cta):hover{color:var(--green)}
-.nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:var(--green);color:#fff;font-weight:700;transition:background .18s ease,transform .18s ease}
-.nav-cta{padding:11px 19px;font-size:13px}
-.nav-cta:hover,.button:hover{background:#125a39;transform:translateY(-1px)}
-.menu-toggle{display:none;border:1px solid var(--line);background:#fff;color:var(--deep);border-radius:9px;padding:9px 12px;font-size:19px}
-.hero{max-width:1160px;margin:auto;padding:76px 24px 72px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:54px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:var(--soft);color:var(--green);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
-.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
-h1{max-width:650px;margin:20px 0 17px;color:var(--deep);font-size:clamp(38px,5.4vw,65px);line-height:1.06;letter-spacing:-2.5px}
-.hero-copy{max-width:570px;margin:0;color:#64746b;font-size:16px;line-height:1.8}
+.brand img{width:82px;height:52px;object-fit:contain}
+.brand-copy{display:flex;flex-direction:column;line-height:1.1}
+.brand-copy strong{color:#fff;font-size:19px;letter-spacing:.2px}
+.brand-copy span{margin-top:5px;color:#aab7ca;font-size:9px;letter-spacing:2px;text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:29px;color:#c5cede;font-size:12px;font-weight:650}
+.nav-links>a:not(.nav-cta):hover{color:#fff}
+.nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:var(--blue);color:#fff;font-weight:750;transition:background .18s ease,transform .18s ease,box-shadow .18s ease}
+.nav-cta{padding:11px 18px;font-size:12px}
+.nav-cta:hover,.button:hover{background:var(--blue2);transform:translateY(-1px);box-shadow:0 8px 22px rgba(36,120,242,.2)}
+.menu-toggle{display:none;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;border-radius:9px;padding:8px 12px;font-size:20px}
+.hero-wrap{background:var(--ink);color:#fff;overflow:hidden;position:relative}
+.hero-wrap:before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;border:1px solid rgba(72,143,255,.14);right:-180px;top:-300px;box-shadow:0 0 0 65px rgba(36,120,242,.035),0 0 0 130px rgba(36,120,242,.025)}
+.hero{position:relative;z-index:1;max-width:1190px;margin:auto;padding:86px 25px 91px;display:grid;grid-template-columns:1.06fr .94fr;align-items:center;gap:58px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid rgba(111,166,255,.28);border-radius:999px;background:rgba(36,120,242,.12);color:#9fc5ff;font-size:9px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#4c9aff;box-shadow:0 0 12px #4c9aff}
+h1{max-width:690px;margin:22px 0 19px;color:#fff;font-size:clamp(39px,5.4vw,66px);line-height:1.04;letter-spacing:-2.8px}
+h1 span{color:#6aa8ff}
+.hero-copy{max-width:570px;margin:0;color:#b4c0d2;font-size:15px;line-height:1.9}
 .hero-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:29px}
-.button{min-height:48px;padding:0 22px;font-size:13px}
-.button.secondary{background:#fff;color:var(--deep);border:1px solid #dce6df}
-.button.secondary:hover{background:#f0f5f1}
-.hero-note{margin-top:18px;color:#849188;font-size:11px}
-.hero-visual{position:relative;min-height:390px;border-radius:28px;background:linear-gradient(145deg,#e4efe7,#f8fbf9 72%);border:1px solid #e0eae2;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:32px}
-.hero-visual:before,.hero-visual:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(23,107,69,.12)}
-.hero-visual:before{width:340px;height:340px;right:-105px;top:-130px}
-.hero-visual:after{width:260px;height:260px;left:-115px;bottom:-130px}
-.visual-card{position:relative;z-index:1;width:min(100%,365px);padding:25px;background:#fff;border:1px solid #e6eee8;border-radius:19px;box-shadow:0 18px 50px rgba(26,65,43,.10)}
-.visual-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
-.visual-brand{font-size:12px;font-weight:800;color:var(--deep);letter-spacing:.5px}
-.status{padding:5px 9px;background:#eaf5ed;color:var(--green);border-radius:99px;font-size:9px;font-weight:700}
-.visual-title{font-size:20px;font-weight:700;color:var(--deep);margin-bottom:5px}
-.visual-sub{font-size:11px;color:var(--muted);margin-bottom:20px}
-.visual-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #edf1ee}
-.visual-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:11px;background:var(--soft);color:var(--green);font-size:17px}
-.visual-row strong{display:block;font-size:11px;color:var(--text)}
-.visual-row small{display:block;margin-top:2px;font-size:10px;color:var(--muted)}
-.section{padding:76px 24px}
-.section-inner{max-width:1160px;margin:auto}
-.section-heading{text-align:center;max-width:680px;margin:0 auto 38px}
-.kicker{color:var(--green);font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
-h2{margin:10px 0 10px;color:var(--deep);font-size:clamp(27px,3.5vw,39px);line-height:1.2;letter-spacing:-.8px}
-.section-heading p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
+.button{min-height:49px;padding:0 22px;font-size:12px}
+.button.outline{background:transparent;border:1px solid rgba(255,255,255,.24);color:#fff}
+.button.outline:hover{background:rgba(255,255,255,.08);box-shadow:none}
+.hero-caption{margin-top:17px;color:#8391a7;font-size:10px}
+.hero-art{min-height:390px;display:flex;align-items:center;justify-content:center;position:relative}
+.art-glow{position:absolute;width:320px;height:320px;border-radius:50%;background:rgba(36,120,242,.2);filter:blur(70px)}
+.platform-card{position:relative;width:min(100%,400px);padding:23px;background:linear-gradient(150deg,#17243a,#0e1728);border:1px solid rgba(160,190,235,.2);border-radius:20px;box-shadow:0 28px 80px rgba(0,0,0,.35);transform:rotate(1.5deg)}
+.platform-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:17px;border-bottom:1px solid rgba(255,255,255,.1)}
+.platform-brand{font-size:11px;font-weight:850;letter-spacing:1px;color:#fff}
+.live-pill{padding:5px 8px;border-radius:30px;background:rgba(53,145,255,.15);color:#8dbdff;font-size:8px;font-weight:800;letter-spacing:.8px}
+.platform-title{margin:19px 0 3px;color:#fff;font-size:19px;font-weight:750}
+.platform-sub{margin:0 0 16px;color:#93a2b8;font-size:10px}
+.platform-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.08)}
+.platform-icon{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border-radius:10px;background:rgba(36,120,242,.17);color:#8dbdff;font-size:16px}
+.platform-item strong{display:block;color:#f5f8ff;font-size:10px}
+.platform-item small{display:block;margin-top:2px;color:#91a0b6;font-size:9px}
+.floating-tag{position:absolute;right:-4px;bottom:35px;padding:11px 14px;background:#fff;color:var(--ink);border-radius:11px;box-shadow:0 12px 35px rgba(0,0,0,.22);font-size:10px;font-weight:800}
+.floating-tag span{color:var(--blue)}
+.section{padding:78px 25px}
+.section-inner{max-width:1190px;margin:auto}
+.section-heading{max-width:690px;margin:0 auto 39px;text-align:center}
+.kicker{color:var(--blue);font-size:9px;font-weight:850;letter-spacing:1.8px;text-transform:uppercase}
+h2{margin:10px 0 11px;color:var(--ink);font-size:clamp(28px,3.6vw,40px);line-height:1.16;letter-spacing:-1.2px}
+.section-heading p{margin:0;color:var(--muted);font-size:13px;line-height:1.85}
 .services{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.service-card{padding:27px 25px;border:1px solid var(--line);border-radius:17px;background:#fff}
-.service-icon{width:45px;height:45px;display:grid;place-items:center;border-radius:13px;background:var(--soft);color:var(--green);font-size:21px;margin-bottom:19px}
-.service-card h3{margin:0 0 8px;color:var(--deep);font-size:17px}
-.service-card p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.8}
-.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;gap:60px}
-.about-panel{padding:34px;border-radius:22px;background:var(--deep);color:#fff}
-.about-panel .kicker{color:#a9d4b8}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.service-card{min-height:235px;padding:27px 25px;border:1px solid var(--line);border-radius:16px;background:#fff;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.service-card:hover{transform:translateY(-4px);border-color:#b8d2fb;box-shadow:0 15px 35px rgba(25,57,100,.07)}
+.service-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:var(--pale);color:var(--blue);font-size:20px;margin-bottom:19px}
+.service-card h3{margin:0 0 8px;color:var(--ink);font-size:16px}
+.service-card p{margin:0;color:var(--muted);font-size:11.5px;line-height:1.85}
+.service-label{display:inline-block;margin-top:17px;color:var(--blue);font-size:9px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+.audience{background:var(--paper)}
+.audience-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.audience-card{display:flex;gap:18px;padding:24px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.audience-mark{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:var(--ink);color:#fff;font-size:18px}
+.audience-card h3{margin:0 0 5px;color:var(--ink);font-size:15px}
+.audience-card p{margin:0;color:var(--muted);font-size:11.5px;line-height:1.8}
+.about{background:var(--ink);color:#fff}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:65px}
+.about-panel{padding:35px;border:1px solid rgba(255,255,255,.1);border-radius:19px;background:linear-gradient(145deg,#14243b,#0d1524)}
+.about-panel .kicker{color:#80b4ff}
 .about-panel h2{color:#fff;font-size:32px}
-.about-panel p{color:#d1e0d6;font-size:13px;line-height:1.85;margin-bottom:0}
-.about-copy p{color:var(--muted);font-size:14px;line-height:1.9;margin:0 0 15px}
-.values{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:23px}
-.value{padding:14px;border-radius:12px;background:#fff;border:1px solid var(--line)}
-.value strong{display:block;color:var(--deep);font-size:12px}
-.value span{display:block;margin-top:3px;color:var(--muted);font-size:10px}
-.cta-section{padding-top:12px;padding-bottom:80px}
-.cta-panel{max-width:1160px;margin:auto;padding:42px 45px;border-radius:22px;background:#eaf3ed;display:flex;align-items:center;justify-content:space-between;gap:28px}
-.cta-panel h2{margin:0 0 7px;font-size:29px}
-.cta-panel p{margin:0;color:var(--muted);font-size:13px}
-footer{background:#fff;border-top:1px solid var(--line);padding:25px 24px}
-.footer-inner{max-width:1160px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;color:#89958e;font-size:10px}
-.footer-brand{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1px}
-@media(max-width:800px){.nav{min-height:66px;padding:9px 18px}.nav-links{gap:15px}.hero{padding-top:55px;grid-template-columns:1fr;gap:35px}.hero-visual{min-height:330px}.service-grid{grid-template-columns:1fr}.about-grid{grid-template-columns:1fr;gap:28px}.cta-panel{padding:32px;align-items:flex-start;flex-direction:column}}
-@media(max-width:600px){.brand img{width:70px;height:42px}.brand-copy strong{font-size:16px}.brand-copy span{font-size:8px;letter-spacing:1.4px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:65px;left:0;right:0;padding:18px 22px 22px;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:17px}.nav-links.open{display:flex}.nav-cta{text-align:center}.hero{padding:48px 20px 55px}.hero h1{letter-spacing:-1.6px}.hero-copy{font-size:14px}.hero-visual{min-height:300px;padding:18px}.visual-card{padding:19px}.section{padding:58px 20px}.about-panel{padding:27px}.values{grid-template-columns:1fr 1fr}.cta-section{padding:0 20px 58px}.cta-panel{padding:27px 23px}.footer-inner{align-items:flex-start;flex-direction:column;gap:8px}}
+.about-panel p{margin-bottom:0;color:#b2bfd1;font-size:12px;line-height:1.9}
+.about-copy h2{color:#fff}
+.about-copy>p{color:#aebbd0;font-size:12.5px;line-height:1.95;margin:0 0 14px}
+.values{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:22px}
+.value{padding:13px;border:1px solid rgba(255,255,255,.12);border-radius:11px;background:rgba(255,255,255,.035)}
+.value strong{display:block;color:#fff;font-size:10px}
+.value span{display:block;margin-top:3px;color:#91a0b6;font-size:9px}
+.cta-section{padding:0 25px 78px;background:var(--ink)}
+.cta-panel{max-width:1190px;margin:auto;padding:37px 42px;border:1px solid rgba(112,166,255,.2);border-radius:18px;background:linear-gradient(110deg,#142b4a,#101d31);display:flex;align-items:center;justify-content:space-between;gap:25px}
+.cta-panel h2{margin:0 0 6px;color:#fff;font-size:27px}
+.cta-panel p{margin:0;color:#aab9ce;font-size:11.5px}
+footer{background:#050912;border-top:1px solid rgba(255,255,255,.08);padding:24px 25px}
+.footer-inner{max-width:1190px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px;color:#718096;font-size:9px}
+.footer-brand{color:#fff;font-size:10px;font-weight:850;letter-spacing:1.2px}
+.footer-links{display:flex;gap:18px}
+.footer-links a:hover{color:#fff}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:22px;padding-top:65px}.hero-art{min-height:340px}.service-grid{grid-template-columns:1fr 1fr}.about-grid{grid-template-columns:1fr;gap:28px}.nav-links{gap:17px}}
+@media(max-width:620px){.nav{min-height:66px;padding:8px 17px}.brand img{width:69px;height:44px}.brand-copy strong{font-size:16px}.brand-copy span{font-size:8px;letter-spacing:1.4px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:65px;left:0;right:0;padding:18px 20px 22px;background:#080d18;border-top:1px solid rgba(255,255,255,.08);flex-direction:column;align-items:stretch;gap:17px}.nav-links.open{display:flex}.nav-cta{text-align:center}.hero{padding:53px 20px 58px;gap:14px}.hero h1{letter-spacing:-1.7px}.hero-copy{font-size:13px}.hero-art{min-height:305px}.platform-card{padding:19px}.floating-tag{right:0;bottom:13px}.section{padding:58px 20px}.service-grid,.audience-grid{grid-template-columns:1fr}.service-card{min-height:0}.about-panel{padding:27px}.values{grid-template-columns:1fr 1fr}.cta-section{padding:0 20px 55px}.cta-panel{padding:27px 23px;align-items:flex-start;flex-direction:column}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="site-header">
   <nav class="nav" aria-label="Main navigation">
     <a class="brand" href="#home" aria-label="PowerPlay ES home">
-      <img src="assets/powerplay-logo.png" alt="PowerPlay logo">
+      <img src="assets/powerplay-logo.png" alt="PowerPlay ES logo">
       <span class="brand-copy"><strong>PowerPlay ES</strong><span>Education Software</span></span>
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
     <div class="nav-links" id="navLinks">
       <a href="#home">Home</a>
-      <a href="#services">Our Services</a>
-      <a href="#about">About PowerPlay</a>
+      <a href="#services">Services</a>
+      <a href="#who-its-for">Who It's For</a>
+      <a href="#about">About</a>
       <a class="nav-cta" href="login.html">Learner Sign In</a>
     </div>
   </nav>
 </header>
 
 <main id="home">
-  <section class="hero">
-    <div>
-      <span class="eyebrow">Education, supported by technology</span>
-      <h1>Learning made more accessible. Teaching made more powerful.</h1>
-      <p class="hero-copy">Welcome to PowerPlay ES — an education software platform bringing learning resources, assessment support and digital tools together in one place.</p>
-      <div class="hero-actions">
-        <a class="button" href="login.html">Sign In to PowerPlay</a>
-        <a class="button secondary" href="#services">Explore our services</a>
+  <div class="hero-wrap">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">A smarter way to support education</span>
+        <h1>Education moves forward with <span>PowerPlay.</span></h1>
+        <p class="hero-copy">PowerPlay ES brings digital learning resources and practical education tools together — supporting learners as they study and educators as they teach.</p>
+        <div class="hero-actions">
+          <a class="button" href="login.html">Enter Learner Portal</a>
+          <a class="button outline" href="#services">Discover PowerPlay</a>
+        </div>
+        <p class="hero-caption">POWERPLAY ES · EDUCATION SOFTWARE</p>
       </div>
-      <p class="hero-note">A connected learning space for learners and educators.</p>
-    </div>
-    <div class="hero-visual" aria-label="Overview of PowerPlay learning services">
-      <div class="visual-card">
-        <div class="visual-top"><span class="visual-brand">POWERPLAY ES</span><span class="status">LEARN · GROW · ACHIEVE</span></div>
-        <div class="visual-title">Your learning space</div>
-        <div class="visual-sub">Tools and resources to support the learning journey.</div>
-        <div class="visual-row"><span class="visual-icon">▤</span><span><strong>Learning resources</strong><small>Explore materials and subject support</small></span></div>
-        <div class="visual-row"><span class="visual-icon">✓</span><span><strong>Practice and assessment</strong><small>Build understanding through practice</small></span></div>
-        <div class="visual-row"><span class="visual-icon">✦</span><span><strong>Educator tools</strong><small>Digital support for teaching and assessment</small></span></div>
+      <div class="hero-art" aria-label="Illustration of the PowerPlay education platform">
+        <div class="art-glow"></div>
+        <div class="platform-card">
+          <div class="platform-head"><span class="platform-brand">POWERPLAY ES</span><span class="live-pill">LEARNING PLATFORM</span></div>
+          <div class="platform-title">One connected space.</div>
+          <p class="platform-sub">Digital support for the education journey.</p>
+          <div class="platform-item"><span class="platform-icon">▤</span><span><strong>Learning resources</strong><small>Study materials and subject support</small></span></div>
+          <div class="platform-item"><span class="platform-icon">✓</span><span><strong>Practice and assessment</strong><small>Activities that support understanding</small></span></div>
+          <div class="platform-item"><span class="platform-icon">✦</span><span><strong>Educator tools</strong><small>Practical support for teaching</small></span></div>
+        </div>
+        <div class="floating-tag">Built around <span>education.</span></div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <section class="section services" id="services">
     <div class="section-inner">
       <div class="section-heading">
-        <span class="kicker">What PowerPlay offers</span>
-        <h2>Services designed around education</h2>
-        <p>Discover a growing collection of digital services and resources created to support learning, teaching and educational development.</p>
+        <span class="kicker">The PowerPlay ecosystem</span>
+        <h2>Tools and resources for better learning experiences</h2>
+        <p>Explore the areas PowerPlay is bringing together to make educational support more accessible and useful.</p>
       </div>
       <div class="service-grid">
         <article class="service-card">
           <div class="service-icon" aria-hidden="true">⌂</div>
-          <h3>Learner Space</h3>
-          <p>A dedicated digital space for learners to access educational materials, practise key concepts and engage with learning resources.</p>
+          <h3>Learner Portal</h3>
+          <p>A dedicated online space for learners to access their learning environment, engage with available study materials and use learning support tools.</p>
+          <span class="service-label">For learners</span>
         </article>
         <article class="service-card">
           <div class="service-icon" aria-hidden="true">▣</div>
-          <h3>Educator Tools</h3>
-          <p>Digital tools to support teachers with assessment preparation, educational content and everyday teaching activities.</p>
+          <h3>Assessment &amp; Teaching Tools</h3>
+          <p>Digital tools designed to help educators prepare assessments, organise teaching materials and support classroom practice.</p>
+          <span class="service-label">For educators</span>
         </article>
         <article class="service-card">
           <div class="service-icon" aria-hidden="true">▤</div>
-          <h3>Educational Resources</h3>
-          <p>Learning and teaching materials, revision support and assessment resources to help make quality education more accessible.</p>
+          <h3>Learning Resources</h3>
+          <p>Curated educational materials, revision support and downloadable resources to help learners study and educators prepare.</p>
+          <span class="service-label">For learning and teaching</span>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section" id="about">
+  <section class="section audience" id="who-its-for">
+    <div class="section-inner">
+      <div class="section-heading">
+        <span class="kicker">Who PowerPlay serves</span>
+        <h2>Supporting the people at the heart of education</h2>
+        <p>PowerPlay is being developed around the needs of the wider education community.</p>
+      </div>
+      <div class="audience-grid">
+        <article class="audience-card"><div class="audience-mark" aria-hidden="true">◉</div><div><h3>Learners</h3><p>Access a focused digital learning space and use available resources to support your studies.</p></div></article>
+        <article class="audience-card"><div class="audience-mark" aria-hidden="true">✎</div><div><h3>Educators</h3><p>Explore practical digital tools and resources designed to support lesson preparation and assessment.</p></div></article>
+        <article class="audience-card"><div class="audience-mark" aria-hidden="true">⌂</div><div><h3>Schools</h3><p>Discover the potential for connected digital services that can support teaching, learning and school activity.</p></div></article>
+        <article class="audience-card"><div class="audience-mark" aria-hidden="true">▣</div><div><h3>Education Partners</h3><p>Connect around useful educational content, resources and technology-led learning support.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about" id="about">
     <div class="section-inner about-grid">
       <div class="about-panel">
-        <span class="kicker">About us</span>
-        <h2>Introducing PowerPlay ES</h2>
-        <p>PowerPlay ES is an education software initiative focused on bringing useful educational services and digital learning experiences into one connected platform.</p>
+        <span class="kicker">About PowerPlay ES</span>
+        <h2>Technology with an educational purpose.</h2>
+        <p>PowerPlay ES is an education software initiative focused on making useful digital learning services and teaching tools easier to access.</p>
       </div>
       <div class="about-copy">
-        <h2>More than a learning portal</h2>
-        <p>PowerPlay brings together the learner experience, educator support and educational resources. Our aim is to make it easier for learners to engage with their studies and for educators to access practical digital tools.</p>
-        <p>As the platform develops, PowerPlay will continue expanding its services to respond to the needs of the education community.</p>
+        <h2>Built to bring education closer</h2>
+        <p>We believe technology should make learning and teaching more practical. PowerPlay brings the learner experience, educator support and educational resources into one developing platform.</p>
+        <p>Our focus is on creating accessible, purposeful tools that can grow with the needs of learners, educators and schools.</p>
         <div class="values">
-          <div class="value"><strong>Accessible learning</strong><span>Resources within reach</span></div>
-          <div class="value"><strong>Practical technology</strong><span>Tools with a purpose</span></div>
-          <div class="value"><strong>Educational support</strong><span>Designed around teaching and learning</span></div>
-          <div class="value"><strong>Continuous growth</strong><span>A platform built to develop</span></div>
+          <div class="value"><strong>Access</strong><span>Making support easier to reach</span></div>
+          <div class="value"><strong>Practicality</strong><span>Useful tools for real needs</span></div>
+          <div class="value"><strong>Progress</strong><span>Supporting continuous development</span></div>
+          <div class="value"><strong>Education first</strong><span>Technology guided by learning</span></div>
         </div>
       </div>
     </div>
@@ -173,14 +214,18 @@ footer{background:#fff;border-top:1px solid var(--line);padding:25px 24px}
 
   <section class="cta-section">
     <div class="cta-panel">
-      <div><h2>Ready to continue learning?</h2><p>Sign in to access your existing PowerPlay learner space.</p></div>
+      <div><h2>Your PowerPlay learning space is one step away.</h2><p>Existing learners can sign in using their learner ID and access code.</p></div>
       <a class="button" href="login.html">Go to Learner Sign In</a>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="footer-inner"><span class="footer-brand">POWERPLAY ES · EDUCATION SOFTWARE</span><span>© <span id="year"></span> PowerPlay. All rights reserved.</span></div>
+  <div class="footer-inner">
+    <span class="footer-brand">POWERPLAY ES · EDUCATION SOFTWARE</span>
+    <span>© <span id="year"></span> PowerPlay ES. All rights reserved.</span>
+    <span class="footer-links"><a href="#services">Services</a><a href="#about">About</a><a href="mailto:powerplay01@gmail.com">Contact</a><a href="login.html">Learner Sign In</a></span>
+  </div>
 </footer>
 <script>
 const menuToggle=document.getElementById("menuToggle");
